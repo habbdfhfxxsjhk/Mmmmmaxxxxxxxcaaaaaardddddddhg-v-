@@ -12,23 +12,24 @@ with sync_playwright() as p:
         page.locator('#winLauncher [data-page="salary"]').click()
         assert page.locator('form[data-form="salary"]').is_visible()
         for sel,val in [('#salaryTotal','100'),('#salaryProviderPct','3.5'),('#salaryProfitPct','1.5'),('#salarySham','0')]:page.locator(sel).fill(val)
-        assert page.locator('#salaryNet').inner_text()=='−$2.00',page.locator('#salaryNet').inner_text()
-        assert page.locator('#salaryLiveLoss').inner_text()=='$2.00'
-        assert page.locator('#salaryLiveGain').inner_text()=='$0.00'
-        assert page.locator('#salaryNetStatus').inner_text()=='خسارة متوقعة'
-        assert 'أعلى من' in page.locator('#salaryAnalysisTitle').inner_text()
-        assert page.locator('#salaryBreakEvenPct').inner_text()=='3.50%'
-        assert page.locator('#salaryFinal').get_attribute('data-outcome')=='loss'
+        assert page.locator('#salaryNet').inner_text()=='+$1.50',page.locator('#salaryNet').inner_text()
+        assert page.locator('#salaryLiveLoss').inner_text()=='$0.00'
+        assert page.locator('#salaryLiveGain').inner_text()=='$1.50'
+        assert page.locator('#salaryNetStatus').inner_text()=='ربح متوقع'
+        assert 'ربحاً' in page.locator('#salaryAnalysisTitle').inner_text()
+        assert page.locator('#salaryBreakEvenPct').inner_text()=='0.00%'
+        assert page.locator('#salaryFinal').get_attribute('data-outcome')=='profit'
+        assert 'ليست خسارة' in page.locator('.salary-kpi-grid').inner_text()
         # Changing a single input must update outcome without any submit, blur, or delay.
         page.locator('#salaryProfitPct').fill('7')
         page.locator('#salarySham').fill('2')
-        assert page.locator('#salaryNet').inner_text()=='+$1.50',page.locator('#salaryNet').inner_text()
-        assert page.locator('#salaryLiveGain').inner_text()=='$1.50'
+        assert page.locator('#salaryNet').inner_text()=='+$5.00',page.locator('#salaryNet').inner_text()
+        assert page.locator('#salaryLiveGain').inner_text()=='$5.00'
         assert page.locator('#salaryLiveLoss').inner_text()=='$0.00'
         assert page.locator('#salaryNetStatus').inner_text()=='ربح متوقع'
-        assert page.locator('#salaryBreakEvenPct').inner_text()=='5.50%'
+        assert page.locator('#salaryBreakEvenPct').inner_text()=='2.00%'
         # Breakeven and invalid inputs.
-        page.locator('#salaryProfitPct').fill('5.5')
+        page.locator('#salaryProfitPct').fill('2')
         assert page.locator('#salaryNetStatus').inner_text()=='نقطة تعادل'
         assert page.locator('#salaryLiveGain').inner_text()=='$0.00'
         assert page.locator('#salaryLiveLoss').inner_text()=='$0.00'
@@ -39,11 +40,11 @@ with sync_playwright() as p:
         assert page.locator('form[data-form="salary"] button[type="submit"]').is_visible()
         page.locator('form[data-form="salary"] button[type="submit"]').click()
         assert 'سجل عمليات سحب الرواتب' in page.locator('#view').inner_text()
-        assert '−$2.00' not in page.locator('#view .salary-live-card.gain').inner_text()
+        assert '+$5.00' not in page.locator('#view .salary-live-card.loss').inner_text()
         if errors:raise AssertionError((width,errors))
         body_w=page.evaluate('document.body.scrollWidth');vw=page.evaluate('window.innerWidth')
         assert body_w<=vw+3,(width,body_w,vw)
         page.screenshot(path=str(root/f'salary_live_{width}.png'),full_page=True)
-        print('PASS',width,'live loss/profit/breakeven/invalid, save, no errors, width',body_w)
+        print('PASS',width,'provider not loss, live gain/loss/breakeven/invalid, save, width',body_w)
         ctx.close()
     browser.close()

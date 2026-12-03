@@ -30,3 +30,5 @@ GitHub Settings → Pages → Source **GitHub Actions**, push to `main`. The exi
 **Caution:** Browser localStorage only. No server database, multi-device sync, or tamper-proof security. Back up JSON frequently and never commit private accounting data to public GitHub. The Windows look is a web simulation, not a native operating system.
 
 The salary withdrawal preview now computes and distinguishes **live profit vs loss**, warns about uncovered provider/Sham fees, and calculates the minimum site commission for breakeven; its preview does not post to the ledger until submission.
+
+Salary settlement correction: provider commission % is INFORMATIONAL ONLY and is NOT deducted from site profit. Net salary profit = withdrawal * site profit % / 100 - fixed Sham Cash USD purchase charge. Pre-correction saved operations are preserved until explicitly revised in an open cycle.

@@ -16,7 +16,8 @@ function percent(n){const v=nonNegative(n,100);return v}
 /* New percentage-based salary withdrawal settlement.
    Provider fee = withdrawal * provider commission %.
    Site commission = withdrawal * profit commission %.
-   Net = site fee - provider fee - fixed USD Sham Cash purchase fee.
+   Provider fee is INFORMATIVE ONLY: it does not reduce the site's profit.
+   Net = site fee - fixed USD Sham Cash purchase fee.
    Round each actual money leg to cents before netting to prevent floating drift. */
 function calculateSalary(fields){
  const totalCents=cents(fields.total,{allowZero:false});
@@ -25,11 +26,11 @@ function calculateSalary(fields){
  const shamCents=cents(fields.sham);
  const providerFeeCents=Math.round(totalCents*providerPct/100);
  const siteFeeCents=Math.round(totalCents*profitPct/100);
- const beforeShamCents=siteFeeCents-providerFeeCents;
+ const beforeShamCents=siteFeeCents; // Provider fee belongs to provider, not our expenses
  const netProfitCents=beforeShamCents-shamCents;
  if(![providerFeeCents,siteFeeCents,beforeShamCents,netProfitCents].every(Number.isSafeInteger))throw Error('قيمة حساب الرواتب خارج الحدود');
  return {totalCents,providerPct,profitPct,providerFeeCents,siteFeeCents,beforeShamCents,shamCents,netProfitCents,
- data:{totalCents,providerPct,profitPct,providerFeeCents,siteFeeCents,beforeShamCents,shamCents}};
+ data:{totalCents,providerPct,profitPct,providerFeeCents,siteFeeCents,beforeShamCents,shamCents,calculationVersion:2}};
 }
 
 
@@ -39,7 +40,7 @@ function calculateSalary(fields){
 function analyzeSalary(fields){
  const c=calculateSalary(fields);
  const gainCents=Math.max(0,c.netProfitCents),lossCents=Math.max(0,-c.netProfitCents);
- const neededFeeCents=c.providerFeeCents+c.shamCents;
+ const neededFeeCents=c.shamCents;
  let breakEvenPct=null;
  if(neededFeeCents<=c.totalCents){
   let lo=0,hi=10000;
@@ -49,8 +50,7 @@ function analyzeSalary(fields){
   breakEvenPct=lo/100;
  }
  const outcome=c.netProfitCents>0?'profit':c.netProfitCents<0?'loss':'even';
- const reason= c.siteFeeCents<c.providerFeeCents?'provider-exceeds-site':
-    c.shamCents>c.beforeShamCents?'sham-not-covered':
+ const reason=c.shamCents>c.beforeShamCents?'sham-not-covered':
     c.netProfitCents===0?'break-even':'covered';
  const coveragePct=c.shamCents===0?(c.beforeShamCents>=0?100:0):Math.max(0,Math.min(100,Math.round(c.beforeShamCents/c.shamCents*100)));
  return {...c,gainCents,lossCents,outcome,reason,breakEvenPct,coveragePct,
