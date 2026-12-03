@@ -32,3 +32,6 @@ GitHub Settings → Pages → Source **GitHub Actions**, push to `main`. The exi
 The salary withdrawal preview now computes and distinguishes **live profit vs loss**, warns about uncovered provider/Sham fees, and calculates the minimum site commission for breakeven; its preview does not post to the ledger until submission.
 
 Salary settlement correction: provider commission % is INFORMATIONAL ONLY and is NOT deducted from site profit. Net salary profit = withdrawal * site profit % / 100 - fixed Sham Cash USD purchase charge. Pre-correction saved operations are preserved until explicitly revised in an open cycle.
+
+## UI upgrade / fonts
+Cairo for Arabic, Inter for Latin numerals/text (Google Fonts), and optional pinned Lucide Icons with bundled inline SVG fallbacks. The source loads fonts non-blockingly; the accounting system renders without third-party dependencies. New settings control wallpaper line styles/intensity, accent colours, button glow/3D, font size, dashboard shortcuts/favourites, date defaults, presentation compactness, and financial configuration. Data remains browser-local.

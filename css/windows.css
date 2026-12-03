@@ -213,3 +213,139 @@ tbody tr:hover{background:#8769c41c}
 .salary-intel p.salary-preview-note{border-top:1px solid #9c8db132;padding-top:11px;margin-top:14px;margin-bottom:0;font-size:10px;color:#c4b9d7}
 @media(max-width:540px){.salary-live-compare{padding:0 9px 11px;gap:8px}.salary-live-card{padding:13px 10px}.salary-live-card strong{font-size:23px}.salary-live-card-title{font-size:11px}.salary-intel{padding:13px}.salary-intel-stats{grid-template-columns:1fr}.salary-intel-stats span{min-height:0}.salary-intel-stats strong{text-align:right;margin-top:3px}}
 @media(prefers-reduced-motion:reduce){.salary-live-card,.salary-coverage-track>div{transition:none}}
+
+/* Rebuild polish — section-colored 3D controls, professional line background, stronger settings control center. */
+body:before{
+ opacity:.36;
+ background:
+ linear-gradient(to bottom,rgba(255,255,255,.04),transparent 14%,transparent 86%,rgba(0,0,0,.24)),
+ repeating-linear-gradient(90deg,transparent 0 119px,rgba(222,228,255,.028) 120px 121px),
+ repeating-linear-gradient(0deg,transparent 0 119px,rgba(161,139,233,.022) 120px 121px),
+ repeating-linear-gradient(118deg,transparent 0 88px,rgba(138,139,232,.065) 89px 90px);
+}
+body:after{
+ content:"";position:fixed;inset:-8% -14% 0;pointer-events:none;z-index:-1;
+ background:
+ radial-gradient(ellipse 31% 21% at 84% 19%,#7d6ce03a,transparent 62%),
+ radial-gradient(ellipse 29% 23% at 22% 72%,#ba5fd73b,transparent 58%),
+ linear-gradient(115deg,transparent 0 44%,rgba(255,255,255,.03) 49%,transparent 54%);
+ filter:blur(32px);
+}
+.nav-btn,.feature-btn,.control-link{
+ position:relative;isolation:isolate;overflow:hidden;
+ --navTone:#8b61dc;
+ border-color:color-mix(in srgb,var(--navTone),#ffffff 35%);
+ box-shadow:inset 0 1px rgba(255,255,255,.32),inset 0 -10px 16px rgba(0,0,0,.18),0 8px 18px color-mix(in srgb,var(--navTone),transparent 80%);
+}
+.nav-btn::before,.feature-btn::before,.control-link::before{
+ content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;z-index:-1;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--navTone),#ffffff 16%) 0%,color-mix(in srgb,var(--navTone),#10131d 68%) 100%);
+ opacity:.22;
+}
+.nav-btn::after,.feature-btn::after,.control-link::after{
+ content:"";position:absolute;left:10px;right:10px;top:1px;height:36%;pointer-events:none;border-radius:999px;
+ background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,0));opacity:.55;
+}
+.nav-btn:hover,.nav-btn.active,.feature-btn:hover,.control-link:hover{
+ transform:translateY(-2px);
+ border-color:color-mix(in srgb,var(--navTone),#ffffff 48%);
+ box-shadow:inset 0 1px rgba(255,255,255,.35),inset 0 -12px 18px rgba(0,0,0,.22),0 16px 28px color-mix(in srgb,var(--navTone),transparent 76%);
+}
+.nav-btn.active{color:#fff}
+.nav-btn[data-page="dashboard"],.control-link[data-page="dashboard"],.feature-btn[data-page="dashboard"]{--navTone:#60aef9}
+.nav-btn[data-page="deposits"],.control-link[data-page="deposits"],.feature-btn[data-page="deposits"]{--navTone:#5fd995}
+.nav-btn[data-page="expenses"],.control-link[data-page="expenses"],.feature-btn[data-page="expenses"]{--navTone:#f3a07d}
+.nav-btn[data-page="capital"],.control-link[data-page="capital"],.feature-btn[data-page="capital"]{--navTone:#e8c56d}
+.nav-btn[data-page="audit"],.control-link[data-page="audit"],.feature-btn[data-page="audit"]{--navTone:#b48eff}
+.nav-btn[data-page="reports"],.control-link[data-page="reports"],.feature-btn[data-page="reports"]{--navTone:#79d8ff}
+.nav-btn[data-page="settings"],.control-link[data-page="settings"],.feature-btn[data-page="settings"]{--navTone:#d494ff}
+.nav-btn[data-page="help"],.control-link[data-page="help"],.feature-btn[data-page="help"]{--navTone:#f0bc82}
+.nav-btn[data-page="charge"],.control-link[data-page="charge"],.feature-btn[data-page="charge"],#sitesToggle{--navTone:#7a92ff}
+.nav-btn[data-page="salary"],.control-link[data-page="salary"],.feature-btn[data-page="salary"]{--navTone:#66dfb8}
+.nav-btn[data-page="receivable"],.control-link[data-page="receivable"],.feature-btn[data-page="receivable"],
+.nav-btn[data-page="payable"],.control-link[data-page="payable"],.feature-btn[data-page="payable"],#debtsToggle{--navTone:#f091bc}
+.metric{box-shadow:inset 0 1px rgba(255,255,255,.20),inset 0 -10px 18px rgba(0,0,0,.18),0 12px 24px rgba(4,8,16,.28)}
+.metric:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 34%)}
+.settings-quickgrid,.settings-mini-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.control-link{display:flex;align-items:center;gap:12px;text-align:right;padding:14px 15px;border-radius:12px;background:linear-gradient(155deg,#231f37db,#171a2bdc);color:#fff;min-height:88px}
+.control-link .icon-tile{flex:none;height:42px;width:42px}
+.control-link span:last-child{display:block;min-width:0}
+.control-link strong{display:block;font-size:13px;margin-bottom:6px}
+.control-link small{display:block;font-size:11px;line-height:1.7;color:#cbc7d8}
+.smart-status{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.config-stack{display:grid;gap:10px}
+.settings-mini-list .control-link{min-height:78px}
+.archive-row .btn{white-space:nowrap}
+@media(max-width:900px){.settings-quickgrid,.settings-mini-list{grid-template-columns:1fr}}
+@media(max-width:760px){.nav-btn:hover,.nav-btn.active,.feature-btn:hover,.control-link:hover{transform:none}.control-link{padding:12px}.smart-status{margin-top:12px}}
+
+/* DEC 2026 — finance workspace design system: color-coded 3D tiles and editable desktop wallpaper. */
+:root{--accent-color:#b681ff;--lines-alpha:.44;--glow-transparency:35%}
+body{background:
+ radial-gradient(ellipse 47% 47% at 77% 17%,color-mix(in srgb,var(--accent-color),transparent 79%),transparent 86%),
+ radial-gradient(ellipse 55% 60% at 18% 74%,#391d6569,transparent 78%),
+ linear-gradient(140deg,#090b19 0%,#151028 55%,#0a101f 100%)}
+body:before{z-index:0;opacity:var(--lines-alpha);inset:0;
+ background:
+ repeating-linear-gradient(115deg,transparent 0 83px,#b5b0ea25 84px 85px,transparent 86px 168px),
+ repeating-linear-gradient(0deg,transparent 0 99px,#849bd013 100px 101px,transparent 102px 200px),
+ linear-gradient(transparent,#0506114f)}
+body:after{z-index:0;opacity:.6}
+body[data-wallpaper="grid"]:before{background:repeating-linear-gradient(0deg,transparent 0 79px,#b9add524 80px 81px),repeating-linear-gradient(90deg,transparent 0 79px,#aaa8e624 80px 81px)}
+body[data-wallpaper="soft"]:before{background:linear-gradient(130deg,transparent 25%,#aca1ea1b 26%,transparent 30%,transparent 70%,#7c8ee11b 72%,transparent 76%)}
+body[data-wallpaper="none"]:before{display:none}
+body>.app,body>.win-taskbar,body>.win-launcher,body>.window-dialog,body>.toast{position:relative;z-index:1}
+/* On every KPI, its own --tone is used for both icon and the full card edge. */
+.metric{border-color:color-mix(in srgb,var(--tone,#b681ff),transparent 57%);background:
+ linear-gradient(140deg,color-mix(in srgb,var(--tone,#b681ff),transparent 88%),rgba(18,20,39,.9) 56%),
+ linear-gradient(180deg,#25243d,#121622);
+ box-shadow:inset 0 1px rgba(255,255,255,.26),inset 0 -12px 24px #02061666,0 14px 30px #02051155,0 2px 17px color-mix(in srgb,var(--tone,#b681ff),transparent var(--glow-transparency))}
+.metric:before{height:120px;width:130px;left:-55px;bottom:-65px;filter:blur(38px);opacity:.32}
+.metric .icon-tile{color:color-mix(in srgb,var(--tone),white 26%);border-color:color-mix(in srgb,var(--tone),transparent 24%);
+ background:linear-gradient(155deg,color-mix(in srgb,var(--tone),white 16%),color-mix(in srgb,var(--tone),#161325 69%));
+ box-shadow:inset 0 2px rgba(255,255,255,.47),inset 0 -5px 8px #0005,0 9px 17px color-mix(in srgb,var(--tone),transparent 66%);}
+.metric strong{position:relative;z-index:1;overflow-wrap:anywhere}
+.feature-btn,.control-link{background:linear-gradient(145deg,color-mix(in srgb,var(--navTone),transparent 85%),#121527e8)}
+.feature-btn .icon-tile,.control-link .icon-tile{color:#fff;background:linear-gradient(155deg,color-mix(in srgb,var(--tone),#ffffff 18%),color-mix(in srgb,var(--tone),#0c142b 61%));
+ border-color:color-mix(in srgb,var(--tone),#ffffff 21%);box-shadow:inset 0 2px #ffffff77,inset 0 -6px #0003,0 10px 19px color-mix(in srgb,var(--tone),transparent 64%)}
+.nav-btn{transition:transform .17s ease,box-shadow .17s ease,background .17s ease}
+.nav-btn svg{color:color-mix(in srgb,var(--navTone,#c9b9e9),#ffffff 40%)}
+.btn.primary{border-color:color-mix(in srgb,var(--accent-color),white 28%);background:linear-gradient(150deg,var(--accent-color),color-mix(in srgb,var(--accent-color),#201430 55%));color:#130d27;text-shadow:0 1px #fff4}
+.panel-head h2:before{background:linear-gradient(var(--accent-color),color-mix(in srgb,var(--accent-color),#262347 58%))}
+.settings-quickgrid,.settings-mini-list{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.settings-form{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}
+.settings-form .field input[type=range]{min-height:42px;accent-color:var(--accent-color);cursor:ew-resize}
+.settings-form .field label strong{color:var(--accent-color);margin-inline-start:6px}
+.settings-checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.settings-check{display:flex;align-items:center;gap:11px;padding:14px;border-radius:13px;cursor:pointer;
+ border:1px solid #80709f80;background:linear-gradient(140deg,#2d294d7c,#141a2d7a);box-shadow:inset 0 1px #ffffff20}
+.settings-check input{accent-color:var(--accent-color);height:21px;width:21px;flex-shrink:0}
+.settings-check strong,.settings-check small{display:block}
+.settings-check strong{font-size:12px;color:#f4ecff}
+.settings-check small{font-size:10px;line-height:1.8;margin-top:4px;color:var(--muted)}
+.settings-quickgrid .control-link{min-height:93px}
+.dashboard-favorite{max-width:390px;margin:12px 0}
+.dashboard-favorite .control-link{border-color:var(--accent-color);box-shadow:inset 0 1px #ffffff45,0 9px 34px color-mix(in srgb,var(--accent-color),transparent 67%)}
+.smart-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.smart-summary-row{display:flex;gap:12px;align-items:center;padding:15px;border:1px solid #9881c65e;border-radius:12px;background:linear-gradient(140deg,#2a244973,#141827b6);font-size:12px;line-height:1.85}
+.smart-summary-row .icon-tile{width:38px;height:38px;flex-shrink:0}
+body.large-type .metric-label,body.large-type .field label,body.large-type .nav-btn,body.large-type .btn,body.large-type .control-link strong,body.large-type .smart-summary-row{font-size:14px}
+body.large-type .metric small,body.large-type .control-link small,body.large-type .settings-check small{font-size:12px}
+body.flat-buttons .nav-btn,body.flat-buttons .feature-btn,body.flat-buttons .control-link,body.flat-buttons .metric{box-shadow:none!important;transform:none!important;filter:none!important}
+body.flat-buttons .nav-btn:after,body.flat-buttons .feature-btn:after,body.flat-buttons .control-link:after{display:none}
+@media(max-width:1040px){.settings-form{grid-template-columns:repeat(2,minmax(0,1fr))}.settings-checks{grid-template-columns:1fr 1fr}.smart-summary{grid-template-columns:1fr}}
+@media(max-width:580px){.settings-form{grid-template-columns:1fr}.settings-checks{grid-template-columns:1fr}.settings-quickgrid,.settings-mini-list{grid-template-columns:1fr}.dashboard-favorite{max-width:none}.nav{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.nav-btn,.control-link,.feature-btn,.metric{transition:none!important}}
+@media print{body:before,body:after,.dashboard-favorite,.smart-summary{display:none!important}}
+
+
+/* Typography: Cairo for Arabic, Inter for numerals / English; safe local fallbacks. */
+:root{--font-ar:'Cairo',Tahoma,'Segoe UI',Arial,sans-serif;--font-latin:'Inter','Segoe UI','Cairo',Arial,sans-serif;font-family:var(--font-ar)}
+html,body,button,input,textarea,select,option{font-family:var(--font-ar)}
+.brand-name,.window-label,.window-label-sub,.section-overline,.eyebrow,.mode-tag .en,.win-app-name{font-family:var(--font-latin)}
+.metric strong,.result strong,.salary-mini strong,.salary-final strong,.salary-live-compare strong,.breakdown strong,.bar-slot strong,
+.salary-live-metric strong,.numeric,.taskbar-clock,.workspace-sync,th[dir="ltr"],td[dir="ltr"],input[type="number"],input[type="date"],input[type="month"]{
+ font-family:var(--font-latin);font-variant-numeric:tabular-nums;}
+input,textarea,select{font-weight:500}
+.hero h1,.panel h2,.panel-head h2{line-height:1.55}
+.nav-btn,.btn,.control-link strong,.feature-btn{font-weight:700}
