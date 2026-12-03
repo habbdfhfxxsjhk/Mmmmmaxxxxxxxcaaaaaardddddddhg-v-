@@ -39,4 +39,15 @@ test('monthly ranking reports true month totals',()=>{const s=fresh();E.addEntry
 test('backup validates and accepts parsed JSON',()=>{const s=fresh();E.addEntry(s,'charge',D,{sales:50,cost:30});assert(E.validateImport(JSON.parse(JSON.stringify(s))))});
 test('import rejects duplicate event IDs',()=>{const s=fresh();E.addEntry(s,'charge',D,{sales:50,cost:30});s.movements[0].id=s.entries[0].id;assert.throws(()=>E.validateImport(s))});
 test('rejects impossible dates',()=>{const s=fresh();assert.throws(()=>E.addEntry(s,'charge','2026-02-30',{sales:10,cost:9}))});
+
+// Intelligent live preview must be strictly read-only and match ledger cents.
+test('live salary loss reproduces the screenshot exactly',()=>{const x=E.analyzeSalary({total:100,providerPct:3.5,profitPct:1.5,sham:0});assert.equal(x.netProfitCents,-200);assert.equal(x.lossCents,200);assert.equal(x.gainCents,0);assert.equal(x.outcome,'loss');assert.equal(x.reason,'provider-exceeds-site');assert.equal(x.breakEvenPct,3.5)});
+test('live salary profit separates positive amount from loss',()=>{const x=E.analyzeSalary({total:100,providerPct:3,profitPct:7,sham:2});assert.equal(x.netProfitCents,200);assert.equal(x.gainCents,200);assert.equal(x.lossCents,0);assert.equal(x.breakEvenPct,5);assert.equal(x.outcome,'profit')});
+test('live salary break-even shows zero profit and zero loss',()=>{const x=E.analyzeSalary({total:100,providerPct:3,profitPct:5,sham:2});assert.equal(x.netProfitCents,0);assert.equal(x.gainCents,0);assert.equal(x.lossCents,0);assert.equal(x.outcome,'even');assert.equal(x.coveragePct,100)});
+test('intelligent alert highlights Sham Cash not covered',()=>{const x=E.analyzeSalary({total:100,providerPct:3,profitPct:4,sham:2});assert.equal(x.lossCents,100);assert.equal(x.reason,'sham-not-covered');assert.equal(x.coveragePct,50);assert.equal(x.breakEvenPct,5)});
+test('intelligent break-even handles impossible >100% commission',()=>{const x=E.analyzeSalary({total:100,providerPct:100,profitPct:20,sham:1});assert.equal(x.breakEvenPct,null);assert.equal(x.outcome,'loss')});
+test('intelligent preview cannot modify accounting data',()=>{const st=fresh();const original=JSON.stringify(st);const x=E.analyzeSalary({total:100,providerPct:3,profitPct:7,sham:2});assert.equal(x.netProfitCents,200);assert.equal(JSON.stringify(st),original);assert.equal(st.entries.length,0);assert.equal(st.movements.length,0)});
+test('intelligent preview uses identical cents to stored operation',()=>{const f={total:11.13,providerPct:2.5,profitPct:7.5,sham:0.01};const x=E.analyzeSalary(f);const st=fresh();const e=E.addEntry(st,'salary',D,f);assert.equal(x.netProfitCents,54);assert.equal(e.profitCents,x.netProfitCents)});
+test('intelligent preview rejects incomplete or invalid fees',()=>{for(const f of [{total:100,providerPct:'',profitPct:7,sham:1},{total:100,providerPct:101,profitPct:7,sham:1},{total:100,providerPct:3,profitPct:7,sham:''}])assert.throws(()=>E.analyzeSalary(f))});
+
 console.log('\n'+checks+' accounting regression checks passed');

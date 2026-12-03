@@ -169,3 +169,46 @@ tbody tr:hover{background:#8769c41c}
  .metric-label,.muted,.panel-head p,.hero p{color:#4b5565!important}
  .table-scroll{overflow:visible!important}table{min-width:0!important}th,td{color:#121526!important;border-color:#c3cbd6!important}
 }
+
+
+/* Salary instant intelligence — always separate positive gain from actual loss. */
+.salary-live-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding:0 15px 15px}
+.salary-live-card{position:relative;min-width:0;padding:18px 20px;border-radius:12px;border:1px solid #7d79a258;background:#11182cc4;transition:background .16s ease,border-color .16s ease,box-shadow .16s ease}
+.salary-live-card.gain{border-color:#6cebb43a;background:linear-gradient(120deg,#153f3749,#101729bb)}
+.salary-live-card.loss{border-color:#fb8ca849;background:linear-gradient(120deg,#4a263d51,#111729bb)}
+.salary-live-card.gain.is-active{border-color:#55d8a49e;box-shadow:inset 0 1px #a5fbe328,0 0 24px #39d69a15}
+.salary-live-card.loss.is-active{border-color:#ff92b0bb;box-shadow:inset 0 1px #ffd6df32,0 0 24px #eb648e28}
+.salary-live-card-title{display:flex;align-items:center;gap:9px;color:#d6d4e6;font-size:12px;font-weight:650}
+.salary-live-card-title svg{height:19px;width:19px}
+.salary-live-card.gain .salary-live-card-title svg{color:#65e6b3}
+.salary-live-card.loss .salary-live-card-title svg{color:#ff98b2}
+.salary-live-card strong{display:block;font-size:clamp(24px,3vw,37px);font-weight:750;direction:ltr;text-align:right;letter-spacing:.25px;font-variant-numeric:tabular-nums;margin:9px 0 5px}
+.salary-live-card.gain strong{color:#78e7bb}
+.salary-live-card.loss strong{color:#ffa1b9}
+.salary-live-card small{color:#abb1c8;font-size:11px;line-height:1.5}
+.salary-final[data-outcome="profit"]{background:linear-gradient(110deg,#23655266,#182f3b78);border-color:#65eac357}
+.salary-final[data-outcome="loss"]{background:linear-gradient(110deg,#7c3a5d77,#292338c2);border-color:#ef8aa76c}
+.salary-final[data-outcome="even"]{background:linear-gradient(110deg,#5e4a936b,#292640c2);border-color:#ac91ee66}
+.salary-final strong.salary-zero{color:#efdbff}
+.salary-final[data-outcome="profit"] .salary-result-status{border-color:#63c89d;color:#a6f5d5;background:#2b725149}
+.salary-final[data-outcome="loss"] .salary-result-status{border-color:#ee8da9;color:#ffbdcd;background:#7a2f4e66}
+.salary-intel{padding:16px 19px;background:linear-gradient(120deg,#1a1e32ba,#211a36c9);border-top:1px solid #a99bd23d}
+.salary-intel-heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.salary-intel-heading>div{flex:1;min-width:0}
+.salary-intel-heading strong{font-size:13px;color:#e9def8;display:block}
+.salary-intel-heading small{font-size:10px;color:#aeb2c8;display:block;margin-top:5px}
+.salary-intel-icon{width:34px;height:34px;display:grid;place-items:center;border:1px solid #ab7ce8a6;border-radius:10px;background:#69409a88;color:#dec5ff;flex:none}
+.salary-intel-icon svg{width:19px;height:19px}
+.salary-intel-tag{padding:6px 10px;border:1px solid #bda1dc69;background:#9b77c22a;border-radius:7px;color:#f0ddff;font-size:10px}
+.salary-intel-title{display:block;color:#f0e8ff;font-size:15px;margin:0 0 8px}
+.salary-intel p{font-size:12px;line-height:1.85;color:#c5c8db;margin:0 0 14px}
+.salary-coverage-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:11px 0 8px;color:#c3bbd7;font-size:11px}
+.salary-coverage-track{height:10px;width:100%;background:#0c1121;border-radius:99px;border:1px solid #74639a8b;overflow:hidden}
+.salary-coverage-track>div{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#9663e3,#6ce2b7);transition:width .15s ease}
+.salary-intel-stats{margin:15px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.salary-intel-stats>div{padding:12px;background:#0d1429a8;border-radius:9px;border:1px solid #8471ae5c;min-width:0}
+.salary-intel-stats span{font-size:10px;line-height:1.55;color:#aaaec6;display:block;min-height:28px}
+.salary-intel-stats strong{font-size:clamp(12px,1.4vw,18px);display:block;color:#e8d7ff;margin-top:8px;direction:ltr;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.salary-intel p.salary-preview-note{border-top:1px solid #9c8db132;padding-top:11px;margin-top:14px;margin-bottom:0;font-size:10px;color:#c4b9d7}
+@media(max-width:540px){.salary-live-compare{padding:0 9px 11px;gap:8px}.salary-live-card{padding:13px 10px}.salary-live-card strong{font-size:23px}.salary-live-card-title{font-size:11px}.salary-intel{padding:13px}.salary-intel-stats{grid-template-columns:1fr}.salary-intel-stats span{min-height:0}.salary-intel-stats strong{text-align:right;margin-top:3px}}
+@media(prefers-reduced-motion:reduce){.salary-live-card,.salary-coverage-track>div{transition:none}}

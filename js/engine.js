@@ -32,6 +32,32 @@ function calculateSalary(fields){
  data:{totalCents,providerPct,profitPct,providerFeeCents,siteFeeCents,beforeShamCents,shamCents}};
 }
 
+
+/* Live salary assessment: read-only and calculated from the exact settlement
+   used by addEntry. Break-even is searched in 0.01%-steps using cents,
+   so the advice follows the same rounding as the financial ledger. */
+function analyzeSalary(fields){
+ const c=calculateSalary(fields);
+ const gainCents=Math.max(0,c.netProfitCents),lossCents=Math.max(0,-c.netProfitCents);
+ const neededFeeCents=c.providerFeeCents+c.shamCents;
+ let breakEvenPct=null;
+ if(neededFeeCents<=c.totalCents){
+  let lo=0,hi=10000;
+  while(lo<hi){const mid=Math.floor((lo+hi)/2);
+   if(Math.round(c.totalCents*mid/10000)>=neededFeeCents)hi=mid;else lo=mid+1;
+  }
+  breakEvenPct=lo/100;
+ }
+ const outcome=c.netProfitCents>0?'profit':c.netProfitCents<0?'loss':'even';
+ const reason= c.siteFeeCents<c.providerFeeCents?'provider-exceeds-site':
+    c.shamCents>c.beforeShamCents?'sham-not-covered':
+    c.netProfitCents===0?'break-even':'covered';
+ const coveragePct=c.shamCents===0?(c.beforeShamCents>=0?100:0):Math.max(0,Math.min(100,Math.round(c.beforeShamCents/c.shamCents*100)));
+ return {...c,gainCents,lossCents,outcome,reason,breakEvenPct,coveragePct,
+  netMarginPct:c.netProfitCents*100/c.totalCents,
+  gapCents:lossCents};
+}
+
 function id(){return (global.crypto?.randomUUID?.()||('mc'+Date.now()+Math.random().toString(16).slice(2)))}
 function makeState(start=localToday()){const ym=start.slice(0,7);const y=Number(ym.slice(0,4)),m=Number(ym.slice(5));return {schema:VERSION,createdAt:isoNow(),startingCapitalCents:DEFAULT_CAPITAL,currentCycle:{start:ym+'-01',end:localToday(new Date(y,m,0))},cycles:[],entries:[],debts:[],movements:[],audit:[],settings:{currencies:[{code:'JOD',name:'دينار أردني'},{code:'EGP',name:'جنيه مصري'},{code:'IQD',name:'دينار عراقي'},{code:'LBP',name:'ليرة لبنانية'}],reminderHour:1,defaultSiteFee:3,glass:16,compact:false,motion:true}}}
 function assertDate(s,now=localToday()){parseDate(s);if(s>now)throw Error('لا يمكن تسجيل عملية بتاريخ مستقبلي')}
@@ -86,7 +112,7 @@ function validateImport(st){if(!st||st.schema!==VERSION||!Array.isArray(st.entri
  for(const d of st.debts){if(!['receivable','payable'].includes(d.kind)||!Number.isSafeInteger(d.amountCents)||!Number.isSafeInteger(d.repaidCents)||!Number.isSafeInteger(d.waivedCents)||d.repaidCents+d.waivedCents>d.amountCents||!Array.isArray(d.payments)||!Array.isArray(d.waivers))throw Error('دين غير صالح')}
  parseDate(st.currentCycle.start);parseDate(st.currentCycle.end);for(const c of st.cycles){parseDate(c.start);parseDate(c.end);if(c.end<c.start||!Number.isSafeInteger(c.closingCapitalCents))throw Error('دورة مؤرشفة غير صالحة')}
  return true}
-const api={VERSION,makeState,localToday,parseDate,plusDays,diffDays,cents,round,positive,percent,calculateSalary,addEntry,calculateDeposit,replaceEntry,voidEntry,addDebt,remainingDebt,repayDebt,waiveDebt,entriesIn,movementsIn,ledger,capitalAsOf,closeCycle,advanceCycles,setCycle,monthSummary,isArchived,assertWritable,validateImport,id};
+const api={VERSION,makeState,localToday,parseDate,plusDays,diffDays,cents,round,positive,percent,calculateSalary,analyzeSalary,addEntry,calculateDeposit,replaceEntry,voidEntry,addDebt,remainingDebt,repayDebt,waiveDebt,entriesIn,movementsIn,ledger,capitalAsOf,closeCycle,advanceCycles,setCycle,monthSummary,isArchived,assertWritable,validateImport,id};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 global.MCFinance=api;
 })(typeof window!=='undefined'?window:globalThis);

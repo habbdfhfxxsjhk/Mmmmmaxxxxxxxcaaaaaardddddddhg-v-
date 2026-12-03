@@ -28,3 +28,5 @@ node tests/check-files.cjs
 GitHub Settings → Pages → Source **GitHub Actions**, push to `main`. The existing `.github/workflows/pages.yml` handles deployment.
 
 **Caution:** Browser localStorage only. No server database, multi-device sync, or tamper-proof security. Back up JSON frequently and never commit private accounting data to public GitHub. The Windows look is a web simulation, not a native operating system.
+
+The salary withdrawal preview now computes and distinguishes **live profit vs loss**, warns about uncovered provider/Sham fees, and calculates the minimum site commission for breakeven; its preview does not post to the ledger until submission.

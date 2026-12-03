@@ -72,7 +72,17 @@ function salaryForm(entry=null){
  '<div class="salary-mini"><span>قيمة العمولة الربحية</span><strong id="salarySiteValue" class="positive">—</strong><small>المبلغ × العمولة الربحية %</small></div>'+
  '<div class="salary-mini"><span>الربح قبل شام كاش</span><strong id="salaryBeforeSham">—</strong><small>عمولة ربحية − عمولة مزود</small></div>'+
  '<div class="salary-mini"><span>تكلفة شام كاش بالدولار</span><strong id="salaryShamValue" class="negative">—</strong><small>مبلغ ثابت وليس نسبة</small></div></div>'+
- '<div class="salary-final"><div><span>صافي الربح النهائي</span><small>يُسجّل في لوحة التحكم ورأس المال مرة واحدة فقط</small></div><strong id="salaryNet" aria-live="polite">—</strong><span class="salary-result-status" id="salaryNetStatus">جاهز للحساب</span></div>'+
+ '<div class="salary-live-compare" role="group" aria-label="معاينة الربح والخسارة الفورية">'+
+ '<div class="salary-live-card gain"><span class="salary-live-card-title">'+icon('chart')+' الربح المتوقع</span><strong id="salaryLiveGain">—</strong><small>يظهر فقط عندما يكون الصافي موجباً</small></div>'+
+ '<div class="salary-live-card loss"><span class="salary-live-card-title">'+icon('receipt')+' الخسارة المتوقعة</span><strong id="salaryLiveLoss">—</strong><small>يظهر فقط عندما يكون الصافي سالباً</small></div></div>'+
+ '<div class="salary-final" id="salaryFinal"><div><span>صافي النتيجة الفورية</span><small>معاينة فقط · لا تتغير الحسابات إلا بعد حفظ الجرد</small></div><strong id="salaryNet" aria-live="polite">—</strong><span class="salary-result-status" id="salaryNetStatus" role="status">بانتظار البيانات</span></div>'+
+ '<div class="salary-intel"><div class="salary-intel-heading"><span class="salary-intel-icon">'+icon('spark')+'</span><div><strong>التحليل الذكي للعملية</strong><small>تنبيه فوري مبني على المبالغ والعمولات الحالية</small></div><span class="salary-intel-tag" id="salaryAnalysisBadge">معاينة</span></div>'+
+ '<strong class="salary-intel-title" id="salaryAnalysisTitle">أدخل بيانات السحب</strong><p id="salaryAnalysisText">سنوضح لك الربح والخسارة ومصدر الفرق فور إدخال الحقول.</p>'+
+ '<div class="salary-coverage-head"><span>تغطية تكلفة شام كاش من هامش العمولات</span><span id="salaryCoverageLabel">—</span></div>'+
+ '<div class="salary-coverage-track" role="progressbar" aria-label="تغطية تكلفة شام كاش" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="salaryCoverageTrack"><div id="salaryCoverageFill"></div></div>'+
+ '<div class="salary-intel-stats"><div><span>عمولة الموقع المطلوبة للتعادل</span><strong id="salaryBreakEvenPct">—</strong></div><div><span>هامش الربح الصافي من السحب</span><strong id="salaryEffectiveRate">—</strong></div><div><span>مقدار النقص للوصول للتعادل</span><strong id="salaryBreakEvenGap">—</strong></div></div>'+
+ '<p class="salary-preview-note">كل الأرقام أعلاه تُحسب لحظياً ولا تُسجَّل قبل الضغط على «تسجيل جرد سحب الرواتب».</p></div>'+
+
  '<p class="salary-formula">الصافي = (المبلغ × العمولة الربحية ÷ 100) − (المبلغ × عمولة المزود ÷ 100) − عمولة شراء شام كاش بالدولار.</p></section>'+
  (legacy?'<p class="wide notice warning">هذا سجل قديم بطريقة المبالغ. تم عرض ما يعادل ربحه بالنسبة مؤقتاً؛ راجع النسب قبل حفظ التعديل. السجل الأصلي لا يتغير إلا بعد التأكيد.</p>':'')+
  '<div class="wide actions salary-submit"><button type="submit" class="btn primary">'+icon('check')+(entry?'حفظ تعديل الجرد':'تسجيل جرد سحب الرواتب')+'</button><button type="button" class="btn" data-page="dashboard">'+icon('dashboard')+' لوحة التحكم</button></div></form>';
@@ -133,7 +143,58 @@ function pageSettings(){const c=st.currentCycle;const currencies=st.settings.cur
 function pageHelp(){const topics=[['dashboard','لوحة التحكم','اختر المدة واضغط على بطاقة الأرباح أو رأس المال لعرض أسباب كل زيادة ونقص.'],['cart','جرد موقع الشحن','أدخل مجموع المشتريات ومجموع المبيعات بتاريخك، ويُحسب الربح الفرق بينهما.'],['briefcase','سحب الرواتب','أدخل المبلغ، عمولة المزود %، العمولة الربحية %، ثم قيمة عمولة شراء شام كاش دولار بالدولار. الربح النهائي = فرق العمولتين ناقص عمولة شام كاش.'],['deposit','الإيداعات','في الليرة أدخل سعر صرف الموقع وسعر شراء الدولار، وفي الدولار وUSDT أدخل نسب العمولات.'],['debt','الديون للموقع','لا يتأثر رأس المال عند تسجيل الدين. عند تسديد جزء منه تضاف قيمة القبض فقط. الباقي يمكن إبقاؤه أو إسقاطه.'],['wallet','الديون على الموقع','تُخصم عند تسجيلها مرة واحدة وفق آلية المشروع المطلوبة؛ السداد لاحقاً لا يكرر الخصم.'],['database','الجرد والأرشيف','أغلق الدورة عند اكتمالها، وافتح أي فترة سابقة من الجرد الشامل أو الأرشيف.'],['history','تعديل السجلات','التعديل المتاح قبل الإغلاق يسجل نسخة سابقة في سجل المراجعة؛ بعد إغلاق الدورة يلزم تصحيح بعملية منفصلة بتاريخ مفتوح.'],['download','النسخ الاحتياطية','صدّر ملف JSON قبل تغيير المتصفح أو حذف بيانات الجهاز. تحقق من النسخ دورياً.'],['help','تذكير الساعة 1 ليلاً','المتصفح وحده لا يضمن إرسال تذكير عند إغلاقه. هذه الميزة تحتاج تطبيق Android أصلي أو خدمة إشعارات متصلة.']];return hero('HELP CENTER','مركز التعليمات','دليل مختصر لكل جزء من النظام، يشرح مصدر الحسابات والأمان وسلوك الدورة المالية.','help')+'<div class="columns"><div>'+panel('دليل الاستخدام',topics.map(t=>'<div class="help-card"><span class="icon-tile">'+icon(t[0])+'</span><div><strong>'+t[1]+'</strong><p>'+t[2]+'</p></div></div>').join(''))+'</div><div>'+panel('قواعد محاسبية ثابتة','<div class="notice success">صافي ربح سحب الرواتب = مبلغ السحب × (عمولة الربح % − عمولة المزود %) ÷ 100 − عمولة شام كاش بالدولار.</div><div class="notice">قيمة الإيداع المستلمة ليست كلها ربحاً. يُحسب فرق الصرف أو فرق العمولات فقط.</div><div class="notice warning">النسخة مخصصة للاستخدام المحلي التجريبي وتحتاج نشر آمن وتخزيناً خادمياً وقواعد صلاحيات قبل التعامل معها كنظام إنتاج مالي متعدد الأجهزة.</div>')+'</div></div>'}
 function render(){try{if(E.advanceCycles(st)>0)filter={...st.currentCycle};save()}catch(e){console.warn('Cycle update',e)}$('#liveClock').textContent=prettyDate(E.localToday());updateWindowStatus();document.documentElement.style.setProperty('--blur',st.settings.glass+'px');document.body.classList.toggle('scale-tight',!!st.settings.compact);document.body.classList.toggle('no-motion',!st.settings.motion);
 $$('[data-page].nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const views={dashboard:pageDashboard,charge:pageCharge,salary:pageSalary,deposits:pageDeposits,expenses:pageExpenses,receivable:()=>pageDebts('receivable'),payable:()=>pageDebts('payable'),capital:pageCapital,audit:pageAudit,reports:pageReports,settings:pageSettings,help:pageHelp};$('#view').innerHTML=(views[page]||views.dashboard)();updateComputed();}
-function updateComputed(){if(page==='charge'&&$('#chargeNet')){const a=Number(get('chargeSales')),b=Number(get('chargeCost'));$('#chargeNet').textContent=get('chargeSales')!==''&&get('chargeCost')!==''&&Number.isFinite(a-b)?signed(Math.round((a-b)*100)):'—'}$$('form[data-form="salary"]').forEach(salaryFormNode=>{const value=id=>salaryFormNode.querySelector('#'+id)?.value??'';const node=id=>salaryFormNode.querySelector('#'+id);try{const c=E.calculateSalary({total:value('salaryTotal'),providerPct:value('salaryProviderPct'),profitPct:value('salaryProfitPct'),sham:value('salarySham')});node('salaryProviderValue').textContent='−'+money(c.providerFeeCents);node('salarySiteValue').textContent='+'+money(c.siteFeeCents);node('salaryBeforeSham').textContent=signed(c.beforeShamCents);node('salaryShamValue').textContent='−'+money(c.shamCents);node('salaryNet').textContent=signed(c.netProfitCents);node('salaryNet').className=c.netProfitCents<0?'negative':'positive';node('salaryNetStatus').textContent=c.netProfitCents<0?'خسارة مسجلة':'ربح محسوب'}catch(error){for(const id of ['salaryProviderValue','salarySiteValue','salaryBeforeSham','salaryShamValue','salaryNet'])node(id).textContent='—';node('salaryNetStatus').textContent='أكمل المبلغ والعمولات بشكل صحيح'}});if(page==='deposits'&&subDeposit==='add')updateDepositFields()}
+function updateComputed(){
+ if(page==='charge'&&$('#chargeNet')){const a=Number(get('chargeSales')),b=Number(get('chargeCost'));$('#chargeNet').textContent=get('chargeSales')!==''&&get('chargeCost')!==''&&Number.isFinite(a-b)?signed(Math.round((a-b)*100)):'—'}
+ $$('form[data-form="salary"]').forEach(form=>{
+  const value=id=>form.querySelector('#'+id)?.value??'';
+  const node=id=>form.querySelector('#'+id);
+  const text=(id,v)=>{const el=node(id);if(el)el.textContent=v};
+  const result=node('salaryFinal'),bar=node('salaryCoverageTrack'),fill=node('salaryCoverageFill');
+  try{
+   const c=E.analyzeSalary({total:value('salaryTotal'),providerPct:value('salaryProviderPct'),profitPct:value('salaryProfitPct'),sham:value('salarySham')});
+   text('salaryProviderValue','−'+money(c.providerFeeCents));text('salarySiteValue','+'+money(c.siteFeeCents));
+   text('salaryBeforeSham',signed(c.beforeShamCents));text('salaryShamValue','−'+money(c.shamCents));
+   text('salaryNet',signed(c.netProfitCents));node('salaryNet').className=c.outcome==='loss'?'negative':c.outcome==='profit'?'positive':'salary-zero';
+   text('salaryLiveGain',money(c.gainCents));text('salaryLiveLoss',money(c.lossCents));
+   if(result)result.dataset.outcome=c.outcome;
+   const labels={profit:'ربح متوقع',loss:'خسارة متوقعة',even:'نقطة تعادل'};
+   text('salaryNetStatus',labels[c.outcome]);text('salaryAnalysisBadge',labels[c.outcome]);
+   const gain=node('salaryLiveGain'),loss=node('salaryLiveLoss');
+   if(gain)gain.parentElement.classList.toggle('is-active',c.outcome==='profit');
+   if(loss)loss.parentElement.classList.toggle('is-active',c.outcome==='loss');
+   let title='',details='';
+   if(c.reason==='provider-exceeds-site'){
+    title='تنبيه: عمولة المزود أعلى من عمولة ربح الموقع';
+    details='فرق العمولتين وحده يسبب نقص '+money(c.providerFeeCents-c.siteFeeCents)+'، وتُضاف إليه تكلفة شام كاش '+money(c.shamCents)+'. إجمالي الخسارة '+money(c.lossCents)+'.';
+   }else if(c.reason==='sham-not-covered'){
+    title='تنبيه: هامش العمولات لا يغطي شام كاش';
+    details='المتبقي بعد عمولة المزود '+signed(c.beforeShamCents)+'، وتكلفة شام كاش '+money(c.shamCents)+'؛ ينقصك '+money(c.lossCents)+' للوصول إلى التعادل.';
+   }else if(c.reason==='break-even'){
+    title='العملية عند نقطة التعادل';
+    details='العمولة الربحية تغطي تكلفة المزود وشام كاش بالضبط، فلا يوجد ربح أو خسارة عند حفظ العملية.';
+   }else{
+    title='العملية تحقق ربحاً صافياً';
+    details='بعد خصم '+money(c.providerFeeCents)+' للمزود و'+money(c.shamCents)+' لشام كاش من عمولة الموقع '+money(c.siteFeeCents)+'، يتبقى ربح '+money(c.gainCents)+'.';
+   }
+   text('salaryAnalysisTitle',title);text('salaryAnalysisText',details);
+   text('salaryCoverageLabel',c.shamCents===0?'لا توجد تكلفة شام كاش':c.coveragePct+'% مغطّى');
+   if(fill)fill.style.width=c.coveragePct+'%';if(bar)bar.setAttribute('aria-valuenow',String(c.coveragePct));
+   text('salaryBreakEvenPct',c.breakEvenPct===null?'غير ممكن ضمن 100%':c.breakEvenPct.toFixed(2)+'%');
+   text('salaryEffectiveRate',(c.netMarginPct>=0?'+':'−')+Math.abs(c.netMarginPct).toFixed(2)+'%');
+   text('salaryBreakEvenGap',money(c.gapCents));
+   form.dataset.outcome=c.outcome;
+  }catch(error){
+   for(const id of ['salaryProviderValue','salarySiteValue','salaryBeforeSham','salaryShamValue','salaryNet','salaryLiveGain','salaryLiveLoss','salaryCoverageLabel','salaryBreakEvenPct','salaryEffectiveRate','salaryBreakEvenGap'])text(id,'—');
+   text('salaryNetStatus','بيانات غير مكتملة');text('salaryAnalysisBadge','بانتظار الإدخال');
+   text('salaryAnalysisTitle','أكمل بيانات السحب');text('salaryAnalysisText',error.message||'تأكد من مبلغ السحب ونسب العمولات وتكلفة شام كاش.');
+   if(result)result.dataset.outcome='invalid';if(fill)fill.style.width='0%';if(bar)bar.setAttribute('aria-valuenow','0');
+   const gain=node('salaryLiveGain'),loss=node('salaryLiveLoss');
+   if(gain)gain.parentElement.classList.remove('is-active');if(loss)loss.parentElement.classList.remove('is-active');
+   form.dataset.outcome='invalid';
+  }
+ });
+ if(page==='deposits'&&subDeposit==='add')updateDepositFields();
+}
 function go(p){page=p;editingId=null;if(p==='deposits')subDeposit='add';hideMenus();if(workspaceMode==='minimized'||workspaceMode==='closed')workspace('normal');render();window.scrollTo({top:0,behavior:'smooth'})}
 function hideMenus(){for(const n of ['sitesOptions','debtsOptions']){const e=$('#'+n);if(e)e.hidden=true}for(const b of ['sitesToggle','debtsToggle'])$('#'+b)?.setAttribute('aria-expanded','false')}
 function toggleMenu(which){const menu=$('#'+which+'Options'),btn=$('#'+which+'Toggle');const opening=menu.hidden;hideMenus();if(opening){menu.hidden=false;btn.setAttribute('aria-expanded','true');const rect=btn.getBoundingClientRect();menu.style.position='fixed';menu.style.top=Math.min(rect.bottom+8,window.innerHeight-130)+'px';menu.style.right=Math.max(7,window.innerWidth-rect.right)+'px';menu.style.zIndex='150';}}
