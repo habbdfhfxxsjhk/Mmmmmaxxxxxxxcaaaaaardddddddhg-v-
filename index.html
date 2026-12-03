@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0817"><meta name="description" content="MAX CARD FINANCE PRO - مركز الجرد والمحاسبة المالية التفاعلي لمتجر ماكس كارد."><title>MAX CARD FINANCE PRO | Windows Workspace</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0817"><meta name="description" content="MAX CARD FINANCE PRO - مركز الجرد والمحاسبة المالية التفاعلي لمتجر ماكس كارد."><title>MAX CARD FINANCE PRO | Windows Workspace · Dark Neon Glass System</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -356,6 +356,98 @@ html,body,button,input,textarea,select,option{font-family:var(--font-ar)}
 input,textarea,select{font-weight:500}
 .hero h1,.panel h2,.panel-head h2{line-height:1.55}
 .nav-btn,.btn,.control-link strong,.feature-btn{font-weight:700}
+
+
+/* MAX CARD FINANCE PRO — Dark Neon Glass System (2026-12)
+   Stable dark tech identity. Pure CSS visual upgrade; finance engine untouched. */
+:root{
+  color-scheme:dark;
+  --tech-background:#080915;
+  --tech-depth:#101025;
+  --tech-surface:rgba(22,20,41,.80);
+  --tech-surface-raised:rgba(36,26,63,.84);
+  --tech-line:rgba(190,136,255,.22);
+  --tech-muted:#b9b2cf;
+  --tech-light:#faf6ff;
+  --tech-green:#70edbd;
+  --tech-red:#ff91aa;
+}
+html{background:var(--tech-background)}
+body{
+  color:var(--tech-light);
+  background:
+    radial-gradient(ellipse 51% 33% at 77% 6%,rgba(129,60,203,.28),transparent 77%),
+    radial-gradient(ellipse 45% 37% at 2% 91%,rgba(127,49,171,.22),transparent 80%),
+    linear-gradient(155deg,#070914 0%,#111127 46%,#080915 100%);
+}
+/* Fine digital traces and perspective light-stripes, controlled by existing Wallpaper preferences. */
+body[data-wallpaper="diagonal"]:before{
+  background:
+    repeating-linear-gradient(118deg,transparent 0 94px,rgba(202,137,255,.105) 95px 96px,transparent 97px 188px),
+    repeating-linear-gradient(0deg,transparent 0 100px,rgba(117,101,188,.075) 101px 102px),
+    linear-gradient(180deg,rgba(47,23,82,.15),transparent 70%);
+}
+body[data-wallpaper="grid"]:before{
+  background:
+    repeating-linear-gradient(0deg,transparent 0 77px,rgba(189,124,255,.14) 78px 79px),
+    repeating-linear-gradient(90deg,transparent 0 77px,rgba(189,124,255,.13) 78px 79px);
+}
+.window-shell{
+ background:linear-gradient(158deg,rgba(27,22,49,.93),rgba(14,14,31,.94) 54%,rgba(24,16,40,.92));
+ border:1px solid rgba(182,123,250,.42);
+ box-shadow:0 34px 100px rgba(2,1,12,.76),0 0 34px rgba(166,70,255,.10),inset 0 1px rgba(255,255,255,.16);
+}
+.windows-titlebar{
+ background:linear-gradient(100deg,rgba(67,35,99,.86),rgba(21,19,43,.95));
+ border-bottom:1px solid rgba(199,140,255,.22);
+}
+.topbar,.nav,.windows-commandbar{
+ background:linear-gradient(105deg,rgba(41,29,68,.69),rgba(12,15,32,.71));
+ border-bottom:1px solid rgba(191,135,255,.13);
+}
+.glass,.panel{
+ border-color:rgba(195,144,248,.27);
+ background:linear-gradient(145deg,rgba(76,45,112,.24),rgba(17,18,35,.86) 57%,rgba(42,29,65,.51));
+ box-shadow:inset 0 1px rgba(255,255,255,.11),0 12px 30px rgba(2,1,12,.20);
+ backdrop-filter:blur(var(--blur));
+ -webkit-backdrop-filter:blur(var(--blur));
+}
+.hero{
+ border-color:rgba(195,143,255,.42);
+ background:radial-gradient(ellipse 55% 110% at 14% 0%,rgba(161,84,243,.26),transparent),linear-gradient(110deg,rgba(55,30,91,.82),rgba(22,18,44,.88));
+}
+.hero .orb,.brand-icon,.window-appmark{
+ background:linear-gradient(145deg,rgba(176,101,255,.82),rgba(59,32,113,.91));
+ border-color:rgba(228,179,255,.64);
+ box-shadow:inset 0 2px rgba(255,255,255,.37),0 10px 25px rgba(148,57,246,.26);
+}
+.eyebrow,.section-overline,.brand-name em{color:#dab8ff}
+.metric{
+ border-color:color-mix(in srgb,var(--tone,#b681ff),transparent 52%);
+ background:radial-gradient(ellipse 70% 110% at 98% 0%,color-mix(in srgb,var(--tone,#b681ff),transparent 82%),transparent),linear-gradient(145deg,rgba(33,29,56,.96),rgba(15,17,34,.88));
+ box-shadow:inset 0 1px rgba(255,255,255,.18),inset 0 -8px 16px rgba(0,0,0,.23),0 13px 27px rgba(3,2,13,.36),0 0 23px color-mix(in srgb,var(--tone,#b681ff),transparent var(--glow-transparency));
+}
+.metric:hover:is(button){transform:translateY(-3px) perspective(600px) rotateX(2deg);border-color:color-mix(in srgb,var(--tone,#b681ff),white 30%)}
+.metric strong,.salary-final strong,.salary-live-card strong{letter-spacing:.2px}
+.feature-btn,.control-link,.nav-btn,.btn{transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease}
+.feature-btn:focus-visible,.control-link:focus-visible,.nav-btn:focus-visible,.btn:focus-visible{outline:2px solid #e8c3ff;outline-offset:3px}
+.icon-tile{border-radius:13px}
+.nav-btn.active{color:white;text-shadow:0 0 14px rgba(209,161,255,.32)}
+.field input,.field textarea,.field select{background:rgba(9,11,26,.83);border-color:rgba(175,134,224,.48)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#d19aff;box-shadow:0 0 0 3px rgba(160,70,250,.18)}
+.window-dialog{background:linear-gradient(160deg,#271b42,#0d0e21);border-color:#bd86f5}
+.window-title{background:linear-gradient(120deg,#7441a2,#332351)}
+.tech-mode-tag{display:inline-flex;gap:7px;align-items:center;white-space:nowrap;border:1px solid rgba(194,132,255,.52);border-radius:999px;background:rgba(110,58,159,.26);padding:7px 11px;color:#e8d6ff;font-family:var(--font-latin);font-size:10px;letter-spacing:.7px;font-weight:750}
+.tech-mode-tag::before{content:"";width:6px;height:6px;flex:none;border-radius:100%;background:#ba82f2;box-shadow:0 0 12px #b76fff}
+.neon-design-preview{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1px solid rgba(191,132,251,.34);border-radius:13px;padding:15px;background:linear-gradient(130deg,rgba(86,40,143,.35),rgba(19,16,38,.71));margin-bottom:15px}
+.neon-design-preview strong{display:block;color:#f2e6ff;font-size:14px}
+.neon-design-preview small{display:block;color:#bdb0d4;line-height:1.9;margin-top:3px;font-size:11px}
+.neon-swatches{display:flex;gap:5px;margin-inline-start:auto}
+.neon-swatches i{width:18px;height:18px;display:block;border-radius:7px;box-shadow:inset 0 1px rgba(255,255,255,.48),0 2px 8px rgba(0,0,0,.26)}
+.neon-swatches i:nth-child(1){background:#b681ff}.neon-swatches i:nth-child(2){background:#75e5bb}.neon-swatches i:nth-child(3){background:#6bcaff}.neon-swatches i:nth-child(4){background:#eacb84}.neon-swatches i:nth-child(5){background:#f68bad}
+@media(max-width:600px){.neon-design-preview{padding:12px}.tech-mode-tag{font-size:9px;letter-spacing:.2px}}
+@media(prefers-reduced-motion:reduce){.metric:hover:is(button){transform:none!important}}
+@media print{.neon-design-preview{display:none!important}}
 </style>
 
 
@@ -581,7 +673,7 @@ function dashboardIntelligence(l,metrics){
  else info.push('الفترة رابحة وفق الحركات المسجلة، وليس وفق قيمة الإيداعات كاملة.');
  return panel('مساعد التحليل المالي · قراءة مباشرة','<div class="smart-summary">'+info.map((line,i)=>'<div class="smart-summary-row"><span class="icon-tile" style="--tone:'+(i===0?'#7adfba':i===1?'#bba0fd':'#f3c582')+'">'+icon(i===0?'chart':i===1?'spark':'receipt')+'</span><span>'+line+'</span></div>').join('')+'</div><div class="minor" style="margin-top:10px">تحليل آلي بقواعد حسابية واضحة، وليس نصيحة استثمارية أو مراجعة محاسب.</div>');
 }
-function settingsAppearanceForm(){const u=getUi();return '<form data-form="appearance" class="formgrid settings-form" id="appearanceForm">'+
+function settingsAppearanceForm(){const u=getUi();return '<div class="neon-design-preview"><span class="tech-mode-tag">DARK NEON GLASS</span><span><strong>هوية النظام · Modern Tech / Neon UI</strong><small>واجهة ليلية زجاجية مع خطوط هندسية وأزرار 3D ملونة. التخصيص أدناه يغير الشكل فقط، وليس الحسابات.</small></span><span class="neon-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><form data-form="appearance" class="formgrid settings-form" id="appearanceForm">'+
  formSelect('uiPattern','نمط الخلفية',[['diagonal','خطوط مائلة دقيقة'],['grid','شبكة هندسية'],['soft','هالات هادئة'],['none','خلفية صافية']],u.pattern)+
  formSelect('uiAccent','اللون الرئيسي',[['violet','موف فاخر'],['blue','أزرق ثلجي'],['emerald','زمردي'],['rose','وردي مضيء'],['gold','ذهبي هادئ']],u.accent)+
  formSelect('uiTypography','حجم خطوط النظام',[['normal','قياسي'],['large','أكبر للوضوح']],u.typography)+

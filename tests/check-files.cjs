@@ -21,5 +21,6 @@ assert(html.includes('family=Cairo') && html.includes('family=Inter'),'Google Fo
 assert(html.includes('media="print"') && html.includes('this.media'),'Fonts are nonblocking');
 assert(html.includes('LUCIDE_SYMBOLS') && html.includes('data-lucide-ref') && html.includes('lucide@0.468.0'),'Lucide icons with offline SVG fallbacks');
 assert(html.includes('settingsAppearanceForm') && html.includes('data-form="appearance"') && html.includes('financeprefs'),'Advanced settings are connected');
+assert(html.includes('Dark Neon Glass System') && html.includes('neon-design-preview') && html.includes('Modern Tech / Neon UI'),'Dark Neon Glass theme is deployed');
 assert(html.includes('dashboardIntelligence') && html.includes('control-link') && html.includes('UI_PRESETS'),'Intelligent dashboard and colour-coded navigation');
 console.log('PASS: standalone HTML, local assets, inline & source JS compilation, PWA links');

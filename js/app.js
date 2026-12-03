@@ -82,7 +82,7 @@ function dashboardIntelligence(l,metrics){
  else info.push('الفترة رابحة وفق الحركات المسجلة، وليس وفق قيمة الإيداعات كاملة.');
  return panel('مساعد التحليل المالي · قراءة مباشرة','<div class="smart-summary">'+info.map((line,i)=>'<div class="smart-summary-row"><span class="icon-tile" style="--tone:'+(i===0?'#7adfba':i===1?'#bba0fd':'#f3c582')+'">'+icon(i===0?'chart':i===1?'spark':'receipt')+'</span><span>'+line+'</span></div>').join('')+'</div><div class="minor" style="margin-top:10px">تحليل آلي بقواعد حسابية واضحة، وليس نصيحة استثمارية أو مراجعة محاسب.</div>');
 }
-function settingsAppearanceForm(){const u=getUi();return '<form data-form="appearance" class="formgrid settings-form" id="appearanceForm">'+
+function settingsAppearanceForm(){const u=getUi();return '<div class="neon-design-preview"><span class="tech-mode-tag">DARK NEON GLASS</span><span><strong>هوية النظام · Modern Tech / Neon UI</strong><small>واجهة ليلية زجاجية مع خطوط هندسية وأزرار 3D ملونة. التخصيص أدناه يغير الشكل فقط، وليس الحسابات.</small></span><span class="neon-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><form data-form="appearance" class="formgrid settings-form" id="appearanceForm">'+
  formSelect('uiPattern','نمط الخلفية',[['diagonal','خطوط مائلة دقيقة'],['grid','شبكة هندسية'],['soft','هالات هادئة'],['none','خلفية صافية']],u.pattern)+
  formSelect('uiAccent','اللون الرئيسي',[['violet','موف فاخر'],['blue','أزرق ثلجي'],['emerald','زمردي'],['rose','وردي مضيء'],['gold','ذهبي هادئ']],u.accent)+
  formSelect('uiTypography','حجم خطوط النظام',[['normal','قياسي'],['large','أكبر للوضوح']],u.typography)+
