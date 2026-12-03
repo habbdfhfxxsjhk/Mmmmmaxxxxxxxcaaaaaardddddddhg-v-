@@ -8,9 +8,9 @@ Arabic RTL financial audit app built as a single self-contained `index.html` wit
 
 Inputs: date, withdrawal amount (USD), provider commission **%**, site profit commission **%**, Sham Cash USD purchase fee **in fixed USD**.
 
-Net = round(site commission in cents) − round(provider commission in cents) − fixed Sham Cash fee in cents.
+Net = round(site commission in cents) − fixed Sham Cash USD fee in cents. Provider fee is informational only.
 
-Example: $100 × (7% − 3%) − $2 = **$2 net profit**. The result is posted once to profit and accounting capital, with detailed immutable event history for archived cycles at the application level. Legacy records remain readable without changing their historical figures.
+Example: $100 × 7% − $2 = **$5 net profit**; provider commission 3% is displayed for reference but NOT deducted. The result is posted once to profit and accounting capital, with detailed immutable event history for archived cycles at the application level. Legacy records remain readable without changing their historical figures.
 
 ## Other features
 
@@ -29,7 +29,7 @@ GitHub Settings → Pages → Source **GitHub Actions**, push to `main`. The exi
 
 **Caution:** Browser localStorage only. No server database, multi-device sync, or tamper-proof security. Back up JSON frequently and never commit private accounting data to public GitHub. The Windows look is a web simulation, not a native operating system.
 
-The salary withdrawal preview now computes and distinguishes **live profit vs loss**, warns about uncovered provider/Sham fees, and calculates the minimum site commission for breakeven; its preview does not post to the ledger until submission.
+The salary withdrawal preview now computes and distinguishes **live profit vs loss**, warns when the site fee cannot cover Sham Cash purchase cost, and calculates the minimum site commission for breakeven; its preview does not post to the ledger until submission.
 
 Salary settlement correction: provider commission % is INFORMATIONAL ONLY and is NOT deducted from site profit. Net salary profit = withdrawal * site profit % / 100 - fixed Sham Cash USD purchase charge. Pre-correction saved operations are preserved until explicitly revised in an open cycle.
 
@@ -47,3 +47,12 @@ The UI now distinguishes four button types: pill, rounded rectangle, ghost/glass
 
 ### Dashboard shell update
 RTL right sidebar on desktop; accessible mobile off-canvas drawer; sticky quick-search topbar (Ctrl+K), as-of-today local accounting capital indicator, and a recent local audit activity panel. No backend notifications or cloud sync are implied.
+
+
+## 2026-12-03 Neon Financial Command redesign
+- New financial command hero shows actual period profit and closing capital, plus profit/even/loss state.
+- Nine neon, category-coloured 3D metrics with clickable source drilldowns.
+- Four deterministic advisory cards: period result, charging gross margin, expense review, and payable exposure. Their data comes from the chosen date window; no fabricated AI predictions.
+- Four fully adjustable, dark-only skins: Obsidian Violet (default), Cyber Blue, Aurora Mint, Titan Gold. Saved in Settings > Appearance and independent of accounting.
+- Financial rules unchanged: supplier fee is informational in salary withdrawals; fixed Sham Cash USD cost is subtracted from site commission only. Historical closed cycles are never recalculated.
+- Tests: `python tests/browser_neon_finance.py` for 1366/900/390 responsive viewports, saved palette state and a real salary example; plus existing Node checks.

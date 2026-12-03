@@ -804,6 +804,196 @@ body.flat-buttons :is(.btn.btn-pill,.btn.btn-rounded,.btn.btn-glass,.btn.btn-ico
 @media(max-width:390px){.topbar-balance strong{font-size:10px}.topbar-search input::placeholder{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.side-panel{transition:none!important}}
 @media print{.side-panel,.topbar,.sidebar-backdrop,.notifications-panel,.topbar-search-results{display:none!important}.workspace-layout{display:block}.workspace-content{width:100%}}
+
+/* =====================================================================
+   MAX CARD FINANCE PRO — NEON FINANCIAL COMMAND SYSTEM 2026
+   Dark-only, colour-coded financial intelligence, spatial 3D controls.
+   All colour variants are presentation-only. Financial data is untouched.
+   ===================================================================== */
+:root{
+  --neo-purple:#b884ff;
+  --neo-blue:#73c7ff;
+  --neo-mint:#70ebbb;
+  --neo-amber:#f3c77e;
+  --neo-rose:#ff88bd;
+  --neo-ink:#070914;
+  --neo-surface:#111429;
+  --neo-line:rgba(172,144,240,.24);
+  --neo-glass:rgba(22,20,42,.83);
+  --neo-ambient1:rgba(133,63,242,.19);
+  --neo-ambient2:rgba(57,111,215,.13);
+  --neo-glow:rgba(183,120,255,.24);
+}
+body[data-neo-skin="obsidian"]{
+  --neo-purple:#bd83ff;--neo-blue:#7cbdff;--neo-mint:#66e9b8;
+  --neo-amber:#f7cb87;--neo-rose:#ff90b4;
+  --neo-ambient1:rgba(133,63,242,.22);--neo-ambient2:rgba(67,72,177,.16);
+  --neo-line:rgba(174,134,248,.26);--neo-glow:rgba(176,94,255,.28);
+}
+body[data-neo-skin="cyber"]{
+  --neo-purple:#9ba3ff;--neo-blue:#5edbff;--neo-mint:#61e8db;
+  --neo-amber:#f9ce82;--neo-rose:#ff9cbc;
+  --neo-ambient1:rgba(49,95,234,.24);--neo-ambient2:rgba(35,195,222,.15);
+  --neo-line:rgba(96,182,255,.23);--neo-glow:rgba(66,172,255,.26);
+}
+body[data-neo-skin="aurora"]{
+  --neo-purple:#b4a1ff;--neo-blue:#65cfff;--neo-mint:#4ff1b5;
+  --neo-amber:#efd18a;--neo-rose:#ffa2cb;
+  --neo-ambient1:rgba(31,162,112,.22);--neo-ambient2:rgba(64,113,211,.15);
+  --neo-line:rgba(88,213,164,.23);--neo-glow:rgba(70,228,161,.24);
+}
+body[data-neo-skin="titan"]{
+  --neo-purple:#c29bff;--neo-blue:#82bbeb;--neo-mint:#7cd7b0;
+  --neo-amber:#f5cb76;--neo-rose:#ffa1a6;
+  --neo-ambient1:rgba(145,93,189,.19);--neo-ambient2:rgba(176,132,58,.17);
+  --neo-line:rgba(216,168,109,.22);--neo-glow:rgba(227,186,98,.23);
+}
+html{background:var(--neo-ink)}
+body{color:#faf7ff;background:
+ radial-gradient(ellipse 56% 42% at 84% 6%,var(--neo-ambient1),transparent 80%),
+ radial-gradient(ellipse 40% 38% at 8% 84%,var(--neo-ambient2),transparent 79%),
+ linear-gradient(145deg,#060914,#090b1a 55%,#070914);}
+body::before{opacity:var(--lines-alpha,.44);z-index:0;background:
+ repeating-linear-gradient(90deg,transparent 0 98px,var(--neo-line) 99px 100px,transparent 101px 198px),
+ repeating-linear-gradient(0deg,transparent 0 98px,rgba(98,96,168,.15) 99px 100px,transparent 101px 198px),
+ repeating-linear-gradient(128deg,transparent 0 150px,rgba(153,97,249,.14) 151px 152px,transparent 153px 303px),
+ linear-gradient(155deg,transparent 10%,rgba(140,104,237,.12) 52%,transparent 72%);}
+body[data-wallpaper="grid"]::before{opacity:var(--lines-alpha,.44);background:
+ repeating-linear-gradient(90deg,transparent 0 86px,var(--neo-line) 87px 88px),
+ repeating-linear-gradient(0deg,transparent 0 86px,rgba(118,163,240,.20) 87px 88px),
+ linear-gradient(140deg,transparent 22%,rgba(95,107,226,.09) 46%,transparent 71%);}
+body[data-wallpaper="soft"]::before{opacity:var(--lines-alpha,.44);background:
+ linear-gradient(132deg,transparent 30%,var(--neo-line) 49%,transparent 51%),
+ linear-gradient(45deg,transparent 29%,rgba(116,138,235,.11) 49%,transparent 51%);}
+body[data-wallpaper="none"]::before{display:none}
+body::after{background:
+ radial-gradient(ellipse 35% 26% at 85% 8%,var(--neo-ambient1),transparent 79%),
+ radial-gradient(ellipse 36% 32% at 3% 80%,var(--neo-ambient2),transparent 78%);filter:blur(46px);}
+.window-shell{background:linear-gradient(146deg,rgba(16,17,38,.98),rgba(9,13,29,.98) 52%,rgba(16,11,30,.98));border-color:rgba(174,150,241,.27);box-shadow:0 35px 130px #020312bd,0 0 62px rgba(90,47,144,.11),inset 0 1px rgba(255,255,255,.12)}
+.windows-titlebar{background:linear-gradient(100deg,#1f1635ed,#141930ed 55%,#171324fa);border-bottom-color:rgba(194,164,255,.18)}
+.topbar{background:linear-gradient(105deg,rgba(16,18,38,.96),rgba(15,17,36,.98));border-bottom-color:var(--neo-line)}
+.topbar-balance{background:linear-gradient(135deg,rgba(97,74,153,.21),rgba(23,30,52,.93));border-color:rgba(238,199,126,.27)}
+.topbar-balance strong{color:var(--neo-amber)}
+.side-panel{background:linear-gradient(155deg,rgba(25,19,50,.97),rgba(11,17,37,.98) 61%,rgba(20,13,39,.97));border-color:rgba(159,117,230,.3)}
+.side-panel .sidebar-caption{color:var(--neo-purple)}
+.side-panel .nav-btn{min-height:47px;transition:transform .22s cubic-bezier(.2,1,.3,1),box-shadow .22s ease,background .22s ease,border-color .22s ease}
+.side-panel .nav-btn:hover{transform:translate3d(-3px,-1px,0)}
+.side-panel .nav-btn.active{border-color:color-mix(in srgb,var(--navTone),#fff 28%);box-shadow:inset 0 1px rgba(255,255,255,.36),0 7px 25px color-mix(in srgb,var(--navTone),transparent 78%)}
+.workspace-path{background:rgba(10,13,34,.73);border-color:rgba(139,119,212,.4)}
+.workspace-sync{color:var(--neo-mint)}
+.glass{background:linear-gradient(153deg,rgba(41,30,75,.36),rgba(18,20,43,.88) 52%,rgba(24,18,45,.89));border-color:rgba(164,143,224,.27);box-shadow:inset 0 1px rgba(255,255,255,.12),0 12px 34px rgba(3,3,16,.27);backdrop-filter:blur(var(--blur))}
+.panel{border-radius:18px;padding:20px 21px}
+.panel-head{margin-bottom:18px}
+.panel-head h2{font-size:15px;color:#f5eaff}
+.panel-head h2:before{background:linear-gradient(var(--neo-purple),var(--neo-blue));width:4px;box-shadow:0 0 10px var(--neo-glow)}
+.neon-section-hero{position:relative;border-radius:19px;border-color:color-mix(in srgb,var(--hero-tone),transparent 56%);background:
+ radial-gradient(ellipse 24% 105% at 6% 20%,color-mix(in srgb,var(--hero-tone),transparent 78%),transparent 90%),
+ linear-gradient(109deg,rgba(35,28,70,.83),rgba(16,21,44,.95) 66%,rgba(17,15,37,.98));min-height:139px}
+.neon-section-hero .eyebrow{color:var(--hero-tone)}
+.neon-section-hero .orb{background:linear-gradient(155deg,color-mix(in srgb,var(--hero-tone),#10142d 48%),#19162e);color:white;border-color:color-mix(in srgb,var(--hero-tone),transparent 27%);box-shadow:0 8px 26px color-mix(in srgb,var(--hero-tone),transparent 70%),inset 0 2px rgba(255,255,255,.31)}
+
+/* Persistent colour semantics for dashboard KPIs and controls */
+.finance-metric{border-radius:17px;min-height:152px;padding:18px 17px 19px;overflow:hidden;isolation:isolate;
+ background:radial-gradient(ellipse 120% 87% at 100% 0,color-mix(in srgb,var(--tone),transparent 84%),transparent 65%),
+ linear-gradient(150deg,rgba(36,33,65,.93),rgba(15,19,40,.95));
+ border-color:color-mix(in srgb,var(--tone),transparent 65%);box-shadow:inset 0 1px rgba(255,255,255,.2),inset 0 -10px 22px #0002,0 12px 26px #02051460;}
+.finance-metric:before{height:128px;width:128px;left:-32px;bottom:-62px;background:var(--tone);filter:blur(46px);opacity:.25;}
+.finance-metric .metric-top{position:relative;z-index:1}
+.finance-metric .icon-tile{height:46px;width:46px;border-radius:13px;color:#f9f7ff;background:linear-gradient(145deg,color-mix(in srgb,var(--tone),transparent 42%),rgba(16,15,36,.8));border-color:color-mix(in srgb,var(--tone),#ffffff 23%);box-shadow:inset 0 1px #fff7,0 7px 23px color-mix(in srgb,var(--tone),transparent 70%)}
+.finance-metric .metric-label{font-size:12px;color:#e5e0f0;font-weight:700}
+.finance-metric .metric-value{display:block;font-family:Inter,"Segoe UI",sans-serif;font-size:clamp(22px,2.3vw,30px);font-weight:750;margin-top:17px;letter-spacing:-.035em;color:#f8f6ff;direction:ltr;text-align:right;text-shadow:0 2px 12px #0005;overflow-wrap:anywhere}
+.finance-metric small{display:block;color:#b9b4cf;margin-top:9px;line-height:1.7}
+.finance-metric-edge{position:absolute;bottom:0;left:18px;right:18px;height:2px;box-shadow:0 0 18px color-mix(in srgb,var(--tone),transparent 15%);background:linear-gradient(90deg,transparent,var(--tone),transparent);opacity:.78;pointer-events:none}
+.finance-metric:hover:is(button){transform:translateY(-5px) perspective(800px) rotateX(1.3deg);box-shadow:0 18px 36px #02030e8b,0 0 24px color-mix(in srgb,var(--tone),transparent 84%),inset 0 1px #fff4;border-color:color-mix(in srgb,var(--tone),transparent 25%)}
+
+/* Financial command hero — controls visible above the fold */
+.finance-command{position:relative;isolation:isolate;overflow:hidden;min-height:233px;padding:25px 28px 22px;display:grid;grid-template-columns:minmax(240px,1fr) minmax(270px,360px);gap:16px 22px;border:1px solid rgba(190,127,255,.40);border-radius:22px;margin-bottom:17px;
+ background:radial-gradient(circle at 10% 14%,rgba(169,90,255,.25),transparent 35%),radial-gradient(circle at 92% 89%,rgba(64,120,255,.16),transparent 45%),linear-gradient(120deg,rgba(38,25,80,.95),rgba(18,19,47,.96) 58%,rgba(15,20,43,.96));box-shadow:inset 0 1px #ffffff3b,0 22px 55px #03041560,0 0 34px rgba(110,64,176,.18)}
+.finance-command:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(120deg,transparent 0 114px,#d1bcff09 115px 116px);opacity:.75}
+.finance-command:after{content:"";position:absolute;width:290px;height:290px;border:1px solid rgba(189,135,255,.13);border-radius:50%;left:-155px;bottom:-204px;pointer-events:none;box-shadow:0 0 0 32px rgba(190,141,255,.025),0 0 0 78px rgba(190,141,255,.018)}
+.finance-command-copy{position:relative;z-index:1;align-self:center;min-width:0}
+.command-overline{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:var(--neo-purple);font:700 10px Inter,sans-serif;letter-spacing:.09em;direction:ltr;justify-content:flex-end;text-transform:uppercase}
+.system-led,.command-state-dot{display:inline-block;width:7px;height:7px;flex:none;border-radius:50%;background:var(--neo-mint);box-shadow:0 0 13px var(--neo-mint)}
+.command-separator{opacity:.48}
+.finance-command h1{margin:15px 0 8px;font-size:clamp(25px,3.3vw,38px);line-height:1.35;letter-spacing:-.02em;font-weight:850}
+.finance-command h1 span{font-family:Inter,sans-serif;color:var(--neo-purple);font-size:.46em;letter-spacing:.12em;vertical-align:middle;border:1px solid rgba(184,132,255,.5);border-radius:8px;padding:5px 7px;margin-inline-start:6px}
+.finance-command p{margin:0;max-width:610px;color:#c7c0df;font-size:12px;line-height:1.9}
+.command-state{margin-top:18px;display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(123,239,193,.31);border-radius:100px;background:rgba(26,106,82,.20);padding:7px 11px;color:#a3f1d1;font-weight:700;font-size:10px}
+.command-state-count{color:#c4cfce;font-weight:400}
+.finance-command[data-finance-state="loss"] .command-state{background:rgba(143,37,74,.2);color:#ffc1d6;border-color:rgba(255,131,172,.4)}
+.finance-command[data-finance-state="loss"] .command-state-dot{background:var(--neo-rose);box-shadow:0 0 12px var(--neo-rose)}
+.finance-command[data-finance-state="even"] .command-state{color:#e1d5ff;border-color:rgba(184,143,255,.38);background:rgba(99,65,153,.2)}
+.finance-command[data-finance-state="even"] .command-state-dot{background:var(--neo-purple);box-shadow:0 0 12px var(--neo-purple)}
+.finance-command-cards{display:grid;grid-template-columns:1fr;gap:10px;min-width:0;position:relative;z-index:1}
+.command-money{position:relative;min-width:0;padding:13px 17px 14px;border:1px solid rgba(118,234,185,.39);border-radius:15px;background:linear-gradient(145deg,rgba(22,95,80,.33),rgba(12,28,46,.68));box-shadow:inset 0 1px rgba(255,255,255,.12)}
+.command-money.capital{border-color:rgba(247,207,121,.3);background:linear-gradient(145deg,rgba(108,80,34,.28),rgba(14,28,44,.64))}
+.command-money>span{color:#e8ebf1;display:block;font-size:11px;font-weight:700}
+.command-money strong{display:block;color:#a9f9d7;font:750 clamp(23px,2.3vw,29px) Inter,sans-serif;direction:ltr;text-align:right;letter-spacing:-.035em;margin:5px 0 2px}
+.command-money.capital strong{color:#fbe1a0}
+.command-money small{display:block;color:#afaebf;font-size:9px;line-height:1.6}
+.command-actions{grid-column:1/-1;display:flex;gap:9px;flex-wrap:wrap;position:relative;z-index:1}
+.command-actions .btn{min-height:40px}
+
+/* Rule-based intelligence that does not fabricate financial predictions */
+.intel-method{font:700 9px Inter,sans-serif;color:#b6a2df;border:1px solid rgba(180,147,233,.38);padding:5px 8px;border-radius:100px;vertical-align:middle;white-space:nowrap;margin-inline-start:8px}
+.intelligence-intro{display:flex;align-items:center;gap:10px;padding:0 0 17px;color:#d6cce8}
+.intelligence-intro>span{flex:none;display:grid;place-items:center;width:41px;height:41px;color:var(--neo-purple);background:rgba(163,98,255,.14);border:1px solid rgba(185,125,255,.3);border-radius:12px}
+.intelligence-intro svg{width:21px;height:21px}
+.intelligence-intro strong{display:block;margin-bottom:4px;font-size:13px}
+.intelligence-intro small{color:#aaa6c0;font-size:11px;line-height:1.7}
+.intelligence-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.intelligence-card{--intel-accent:var(--neo-purple);position:relative;display:flex;flex-direction:column;gap:11px;min-width:0;min-height:201px;padding:17px;border:1px solid color-mix(in srgb,var(--intel-accent),transparent 67%);border-radius:15px;background:radial-gradient(ellipse 130% 86% at 110% 0,color-mix(in srgb,var(--intel-accent),transparent 88%),transparent 72%),linear-gradient(142deg,rgba(30,29,58,.93),rgba(12,18,37,.98));color:#f8f6ff;text-align:right;box-shadow:inset 0 1px rgba(255,255,255,.1),0 10px 25px #05081551;cursor:pointer;transition:transform .26s cubic-bezier(.2,1,.3,1),border-color .2s ease,box-shadow .2s ease}
+.intelligence-card[data-tone="positive"]{--intel-accent:var(--neo-mint)}
+.intelligence-card[data-tone="negative"]{--intel-accent:var(--neo-rose)}
+.intelligence-card[data-tone="warning"]{--intel-accent:var(--neo-amber)}
+.intelligence-card[data-tone="info"]{--intel-accent:var(--neo-blue)}
+.intelligence-card:hover{transform:translateY(-4px);border-color:var(--intel-accent);box-shadow:0 17px 35px #03051488,0 0 20px color-mix(in srgb,var(--intel-accent),transparent 88%)}
+.intel-top{display:flex;align-items:center;gap:9px}
+.intel-symbol{display:grid;place-items:center;flex:none;width:33px;height:33px;border-radius:10px;color:var(--intel-accent);border:1px solid color-mix(in srgb,var(--intel-accent),transparent 66%);background:color-mix(in srgb,var(--intel-accent),transparent 90%)}
+.intel-symbol svg{width:19px;height:19px}
+.intel-overline{color:#d7d1e4;font-size:11px;font-weight:750}
+.intelligence-card>strong{font:750 clamp(16px,1.9vw,24px) Inter,"Segoe UI",sans-serif;text-align:right;direction:ltr;color:var(--intel-accent);overflow-wrap:anywhere}
+.intelligence-card>small{font-size:10px;line-height:1.9;color:#c4bdcf;flex:1}
+.intel-link{font-size:10px;font-weight:700;color:var(--intel-accent)}
+.intelligence-footnote{margin:13px 0 0;color:#9997b5;font-size:10px;line-height:1.8}
+.finance-empty-analysis{display:flex;align-items:center;gap:13px;flex-wrap:wrap;padding:10px 0}
+.finance-empty-analysis>div{flex:1;min-width:220px}
+.finance-empty-analysis strong{font-size:14px;color:#eacfff}
+.finance-empty-analysis p{color:#b8afd1;font-size:11px;line-height:1.8}
+.finance-empty-glyph{display:grid;place-items:center;width:55px;height:55px;border-radius:17px;color:var(--neo-purple);background:rgba(157,96,234,.14);border:1px solid rgba(195,142,255,.28)}
+
+/* Buttons: 4 clearly different spatial forms, shared accessible focus */
+.btn,.feature-btn,.control-link,.nav-btn{transition:transform .24s cubic-bezier(.16,1,.3,1),box-shadow .24s ease,border-color .2s ease,filter .2s ease;will-change:auto}
+.btn:focus-visible,.intelligence-card:focus-visible,.finance-metric:focus-visible{outline:2px solid #f0d9ff;outline-offset:3px}
+.btn.btn-pill,.btn.primary{border-radius:999px;background:linear-gradient(140deg,color-mix(in srgb,var(--accent-color),white 9%),color-mix(in srgb,var(--accent-color),#201440 55%));color:#fff;text-shadow:none;border-color:color-mix(in srgb,var(--accent-color),#fff 18%);box-shadow:0 12px 27px color-mix(in srgb,var(--accent-color),transparent 72%),inset 0 1px #ffffff74,inset 0 -9px 17px #05071a58}
+.btn.btn-rounded{border-radius:14px;background:linear-gradient(140deg,#3188c4,#204b8b);color:#fff;border-color:#8dd9ff;box-shadow:0 10px 25px #1565be51,inset 0 2px #ffffff66,inset 0 -10px #06245180}
+.btn.btn-glass{border-radius:14px;background:linear-gradient(140deg,#ffffff23,#ffffff07);border:1px solid #c8c6fa70;color:#f2edff;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);box-shadow:inset 0 1px #ffffff4a,0 9px 25px #06081361}
+.btn.btn-icon,.top-icon-btn,.mobile-nav-trigger{border-radius:14px;border-color:rgba(182,134,255,.57);background:linear-gradient(150deg,rgba(113,73,168,.73),rgba(43,36,74,.87));box-shadow:inset 0 2px #ffffff46,inset 0 -7px #05031536,0 11px 23px #08041c5c}
+.btn:hover,.btn.btn-pill:hover,.btn.btn-rounded:hover,.btn.btn-glass:hover,.btn.btn-icon:hover{transform:translateY(-3px);filter:brightness(1.1)}
+.btn:active,.btn.btn-pill:active,.btn.btn-rounded:active,.btn.btn-glass:active,.btn.btn-icon:active{transform:translateY(1px) scale(.975);box-shadow:inset 0 4px 10px #0005}
+.feature-btn{min-height:80px;--tone:var(--navTone,#ab8bf9);border-color:color-mix(in srgb,var(--navTone),transparent 51%);border-radius:15px;background:linear-gradient(144deg,color-mix(in srgb,var(--navTone),#14142c 75%),#111629)}
+.feature-btn:hover{transform:translateY(-3px)}
+.feature-btn .icon-tile{border-radius:13px}
+.button-style-card{background:linear-gradient(145deg,rgba(52,36,84,.62),rgba(11,19,42,.95));border-color:rgba(170,126,245,.28);border-radius:17px}
+
+/* Finance tables: clearer scan lines without aggressive animations */
+.table-scroll{background:rgba(9,13,31,.65);border-color:rgba(157,130,215,.28);border-radius:13px}
+.table-scroll table th{background:rgba(49,37,81,.9);color:#e8d9f6;border-bottom:1px solid rgba(168,133,229,.3)}
+.table-scroll table td{padding-block:13px;color:#e9e4f4}
+.table-scroll table tbody tr:nth-child(even){background:rgba(143,98,255,.045)}
+.table-scroll table tbody tr:hover{background:rgba(128,85,221,.14)}
+
+/* Controls settings: palette stays visible and understandable */
+.neon-design-preview{border-color:rgba(190,131,255,.44);background:linear-gradient(133deg,rgba(102,54,174,.27),rgba(19,24,48,.92))}
+.settings-quickgrid .control-link,.settings-mini-list .control-link{border-radius:15px}
+.settings-form select,.settings-form input{accent-color:var(--accent-color)}
+
+@media(max-width:1460px){.intelligence-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1170px){.finance-command{grid-template-columns:minmax(0,1fr) minmax(230px,300px)}.finance-command h1{font-size:27px}.finance-metric{min-height:140px}}
+@media(max-width:850px){.finance-command{grid-template-columns:minmax(0,1fr);padding:20px}.finance-command-cards{grid-template-columns:1fr 1fr}.finance-command h1{font-size:30px}.intelligence-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){.finance-command{padding:19px 15px;gap:14px}.finance-command h1{font-size:25px}.finance-command p{font-size:11px}.command-overline{font-size:8px}.finance-command-cards{grid-template-columns:1fr}.command-money strong{font-size:25px}.finance-metric{min-height:138px;padding:15px 12px}.finance-metric .metric-value{font-size:20px}.finance-metric .icon-tile{width:39px;height:39px}.intelligence-grid{grid-template-columns:1fr}.intelligence-card{min-height:146px;padding:13px}.finance-empty-analysis{flex-direction:column;align-items:stretch}.command-actions{gap:7px}.command-actions .btn{flex:1;font-size:10px;padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){.intelligence-card,.finance-metric,.btn,.side-panel .nav-btn{transition:none!important;transform:none!important}}
+@media print{.finance-command,.finance-metric,.intelligence-card{background:#fff!important;color:#1a1c28!important;border-color:#c6c6d0!important;box-shadow:none!important}.finance-command h1,.finance-command p,.finance-command strong,.finance-metric strong,.intelligence-card strong,.intelligence-card small{color:#1a1c28!important}.command-actions{display:none!important}}
 </style>
 
 
@@ -1021,15 +1211,15 @@ function modal(title,body,buttons=[]){$('#dialogTitle').textContent=title;$('#di
 function closeModal(){if($('#dialog').open)$('#dialog').close()}
 function ask(title,text,action,label='نعم، تأكيد'){modal(title,'<div class="notice warning">'+escape(text)+'</div>',[{label:'إلغاء',run:closeModal},{label,primary:true,run:()=>{closeModal();action()}}])}
 function badge(text,locked=false){return '<span class="tag '+(locked?'locked':'')+'">'+text+'</span>'}
-function hero(en,title,desc,ico){return '<section class="glass hero"><div><div class="eyebrow">'+en+'</div><h1>'+title+'</h1><p>'+desc+'</p></div><div class="orb">'+icon(ico)+'</div></section>'}
+function hero(en,title,desc,ico){const tone={dashboard:'#b484ff',cart:'#63b5ff',briefcase:'#62e7bb',deposit:'#70d9a2',receipt:'#ff9d8c',debt:'#ee97bd',wallet:'#f2c87c',database:'#b28fff',chart:'#83ccff',settings:'#c697ff',help:'#f3c88e'}[ico]||'#b484ff';return '<section class="glass hero neon-section-hero" style="--hero-tone:'+tone+'"><div><div class="eyebrow">'+en+'</div><h1>'+title+'</h1><p>'+desc+'</p></div><div class="orb">'+icon(ico)+'</div></section>'}
 function panel(title,body,extra=''){return '<section class="glass panel"><div class="panel-head"><h2>'+title+'</h2>'+extra+'</div>'+body+'</section>'}
 function formField(id,label,value='',type='text',more=''){return '<div class="field"><label for="'+id+'">'+label+'</label><input id="'+id+'" name="'+id+'" type="'+type+'" value="'+escape(value)+'" '+more+'></div>'}
 function formSelect(id,label,options,chosen){return '<div class="field"><label for="'+id+'">'+label+'</label><select id="'+id+'" name="'+id+'">'+options.map(o=>'<option value="'+escape(o[0])+'" '+(String(chosen)===String(o[0])?'selected':'')+'>'+escape(o[1])+'</option>').join('')+'</select></div>'}
-const UI_PRESETS={pattern:'diagonal',lineIntensity:44,accent:'violet',glow:65,typography:'normal',favorite:'salary',smartInsights:true,quickActions:true,dimensional:true,defaultRange:'cycle',motionLevel:'ultra',countUp:true,spotlight:true};
+const UI_PRESETS={skin:'obsidian',pattern:'diagonal',lineIntensity:44,accent:'violet',glow:65,typography:'normal',favorite:'salary',smartInsights:true,quickActions:true,dimensional:true,defaultRange:'cycle',motionLevel:'ultra',countUp:true,spotlight:true};
 const ACCENTS={violet:'#b681ff',blue:'#69baff',emerald:'#65e4b8',rose:'#ff9fcb',gold:'#efce82'};
 const FAVORITES={salary:['سحب الرواتب','briefcase'],charge:['موقع الشحن','cart'],deposits:['الإيداعات','deposit'],expenses:['المصاريف','receipt'],receivable:['ديون للموقع','debt'],payable:['ديون على الموقع','debt'],capital:['رأس المال','wallet'],audit:['الجرد','database'],reports:['التحليلات','chart']};
 function getUi(){return safeUi({...UI_PRESETS,...(st.settings.ui||{})})}
-function safeUi(next){return {pattern:['diagonal','grid','soft','none'].includes(next.pattern)?next.pattern:'diagonal',lineIntensity:Math.min(100,Math.max(0,Math.round(Number(next.lineIntensity)||0))),accent:ACCENTS[next.accent]?next.accent:'violet',glow:Math.min(100,Math.max(0,Math.round(Number(next.glow)||0))),typography:['normal','large'].includes(next.typography)?next.typography:'normal',favorite:FAVORITES[next.favorite]?next.favorite:'salary',smartInsights:!!next.smartInsights,quickActions:!!next.quickActions,dimensional:!!next.dimensional,defaultRange:['cycle','today','week','month','all'].includes(next.defaultRange)?next.defaultRange:'cycle',motionLevel:['ultra','balanced','minimal','off'].includes(next.motionLevel)?next.motionLevel:'ultra',countUp:next.countUp!==false,spotlight:next.spotlight!==false}}
+function safeUi(next){return {skin:['obsidian','cyber','aurora','titan'].includes(next.skin)?next.skin:'obsidian',pattern:['diagonal','grid','soft','none'].includes(next.pattern)?next.pattern:'diagonal',lineIntensity:Math.min(100,Math.max(0,Math.round(Number(next.lineIntensity)||0))),accent:ACCENTS[next.accent]?next.accent:'violet',glow:Math.min(100,Math.max(0,Math.round(Number(next.glow)||0))),typography:['normal','large'].includes(next.typography)?next.typography:'normal',favorite:FAVORITES[next.favorite]?next.favorite:'salary',smartInsights:!!next.smartInsights,quickActions:!!next.quickActions,dimensional:!!next.dimensional,defaultRange:['cycle','today','week','month','all'].includes(next.defaultRange)?next.defaultRange:'cycle',motionLevel:['ultra','balanced','minimal','off'].includes(next.motionLevel)?next.motionLevel:'ultra',countUp:next.countUp!==false,spotlight:next.spotlight!==false}}
 function rangeFor(preset){const today=E.localToday();if(preset==='cycle')return {...st.currentCycle};if(preset==='today')return {from:today,to:today};if(preset==='week')return {from:E.plusDays(today,-6),to:today};if(preset==='month')return {from:today.slice(0,7)+'-01',to:today};return {from:'',to:''}}
 function applyUi(proposed=getUi()){
  const u=safeUi(proposed),root=document.documentElement;
@@ -1037,6 +1227,7 @@ function applyUi(proposed=getUi()){
  root.style.setProperty('--lines-alpha',String(u.lineIntensity/100));
  root.style.setProperty('--glow-transparency',(100-u.glow)+'%');
  document.body.dataset.wallpaper=u.pattern;
+ document.body.dataset.neoSkin=u.skin;
  document.body.classList.toggle('large-type',u.typography==='large');
  document.body.classList.toggle('flat-buttons',!u.dimensional);
  document.body.dataset.motionLevel=u.motionLevel;
@@ -1046,18 +1237,32 @@ function applyUi(proposed=getUi()){
  root.style.setProperty('--fx-short-time',u.motionLevel==='minimal'?'120ms':u.motionLevel==='balanced'?'175ms':'220ms');
  return u;
 }
+function commandHero(l,metrics){
+ const state=l.profitCents>0?'gain':l.profitCents<0?'loss':'even';
+ const stateTitle=state==='gain'?'الفترة رابحة':state==='loss'?'تحتاج مراجعة':'الفترة متعادلة';
+ const count=metrics.operations;
+ return '<section class="finance-command glass" data-finance-state="'+state+'"><div class="finance-command-copy"><div class="command-overline"><span class="system-led"></span> FINANCIAL INTELLIGENCE DESK <span class="command-separator">/</span> MAX CARD</div><h1>مركز القيادة المالية <span>PRO</span></h1><p>راقب نتائج الجرد، وتتبع حركة رأس المال، واكتشف مؤشرات الربح والخسارة من السجلات الحقيقية.</p><div class="command-state"><span class="command-state-dot"></span>'+stateTitle+' <span class="command-state-count">· '+count+' عملية في الفترة</span></div></div><div class="finance-command-cards"><div class="command-money"><span>صافي نتيجة الفترة</span><strong class="'+(l.profitCents<0?'negative':'positive')+'">'+signed(l.profitCents)+'</strong><small>المبيعات والرواتب والإيداعات والمصاريف</small></div><div class="command-money capital"><span>رأس المال في نهاية الفترة</span><strong>'+money(l.closingCapitalCents)+'</strong><small>يشمل تغيرات رأس المال الفعلية</small></div></div><div class="command-actions"><button class="btn btn-pill" data-page="salary" type="button">'+icon('briefcase')+' جرد الرواتب</button><button class="btn btn-glass" data-page="audit" type="button">'+icon('database')+' مراجعة الحركات</button></div></section>';
+}
 function dashboardIntelligence(l,metrics){
- const {sales,cost,salaries,deposits,expense,operations}=metrics;
- if(!operations)return panel('التحليل الذكي للفترة','<div class="notice">ما في عمليات مسجلة بهاي الفترة. أول ما تضيف جرد شحن أو رواتب أو إيداع، هون رح يطلع تحليل مبني على الأرقام الفعلية.</div>');
- const sources=[['موقع الشحن',sales-cost],['سحب الرواتب',salaries],['الإيداعات',deposits]].sort((a,b)=>b[1]-a[1]);
- const info=['<strong>صافي ربح الفترة '+signed(l.profitCents)+'</strong>','أكبر مساهمة صافية من الأقسام التشغيلية: '+escape(sources[0][0])+' ('+signed(sources[0][1])+')'];
- if(expense>0)info.push('المصاريف المسجلة '+money(expense)+'، وهي محسوبة ضمن صافي الربح بالفعل.');
- if(l.profitCents<0)info.push('تنبيه: صافي الفترة سلبي. افتح بطاقة الأرباح لرؤية الحركات المسؤولة.');
- else if(l.profitCents===0)info.push('النتيجة متعادلة ضمن الفترة المحددة.');
- else info.push('الفترة رابحة وفق الحركات المسجلة، وليس وفق قيمة الإيداعات كاملة.');
- return panel('مساعد التحليل المالي · قراءة مباشرة','<div class="smart-summary">'+info.map((line,i)=>'<div class="smart-summary-row"><span class="icon-tile" style="--tone:'+(i===0?'#7adfba':i===1?'#bba0fd':'#f3c582')+'">'+icon(i===0?'chart':i===1?'spark':'receipt')+'</span><span>'+line+'</span></div>').join('')+'</div><div class="minor" style="margin-top:10px">تحليل آلي بقواعد حسابية واضحة، وليس نصيحة استثمارية أو مراجعة محاسب.</div>');
+ const {sales,cost,salaries,deposits,expense,operations,receivables,payables}=metrics;
+ if(!operations){return panel('مركز التحليل المالي الذكي','<div class="finance-empty-analysis"><span class="finance-empty-glyph">'+icon('spark')+'</span><div><strong>جاهز لتحليل أول عملية</strong><p>أضف جرد شحن أو رواتب أو إيداع، وستظهر مؤشرات مبنية على بياناتك الفعلية، دون توقعات مختلقة.</p></div><button type="button" class="btn btn-pill" data-page="charge">'+icon('plus')+' جرد جديد</button></div>');}
+ const saleProfit=sales-cost;
+ const margin=sales>0?(saleProfit/sales*100):null;
+ const sources=[['الشحن',saleProfit],['الرواتب',salaries],['الإيداعات',deposits]].sort((a,b)=>b[1]-a[1]);
+ const stat=l.profitCents<0?'negative':l.profitCents===0?'neutral':'positive';
+ const profitMessage=l.profitCents<0?'صافي الفترة سالب؛ راجع الحركات قبل إغلاق الجرد.':l.profitCents===0?'لا يوجد ربح أو خسارة صافية خلال الفترة المحددة.':'صافي الفترة موجب حسب الحركات المسجلة؛ لا يمثل ذلك الرصيد النقدي وحده.';
+ const pressure=expense>0&&sales+Math.max(0,salaries)+Math.max(0,deposits)>0?expense/(sales+Math.max(0,salaries)+Math.max(0,deposits))*100:null;
+ const debtMessage=payables>0?'عليك التزامات متبقية '+money(payables)+'؛ هذه أرقام ديون وليست خسارة إضافية.':'لا توجد ديون متبقية على الموقع بنهاية الفترة.';
+ const items=[
+  {tone:stat,icon:'chart',over:'نتيجة الفترة',title:signed(l.profitCents),desc:profitMessage,target:'profit',action:'تفصيل الأرباح'},
+  {tone:margin===null?'neutral':margin<0?'negative':'info',icon:'cart',over:'هامش موقع الشحن',title:margin===null?'لا توجد مبيعات':margin.toFixed(1)+'%',desc:margin===null?'أدخل المبيعات لحساب هامش الشحن.':'مبيعات '+money(sales)+'، مشتريات '+money(cost)+'، صافي '+signed(saleProfit)+'.',target:'sales',action:'تفاصيل الشحن'},
+  {tone:expense>0?'warning':'positive',icon:'receipt',over:'مراجعة المصاريف',title:money(expense),desc:pressure===null?'مصاريف مسجلة خلال الفترة؛ لم تُحسب نسبة الضغط لعدم كفاية بيانات الإيرادات.':'تمثل '+pressure.toFixed(1)+'% من مجموع المبيعات والربح الموجب للرواتب والإيداعات (مؤشر تقريبي فقط).',target:'expense',action:'تفصيل المصاريف'},
+  {tone:payables>0?'warning':'positive',icon:'debt',over:'التزامات بنهاية الفترة',title:money(payables),desc:debtMessage+' مستحقات الموقع: '+money(receivables)+'.',target:'debt',action:'سجل الديون'}
+ ];
+ return panel('مركز التحليل المالي الذكي <span class="intel-method">RULE-BASED · LIVE</span>','<div class="intelligence-intro"><span>'+icon('spark')+'</span><div><strong>إشارات مالية محسوبة تلقائياً</strong><small>أعلى مساهمة تشغيلية: '+escape(sources[0][0])+' ('+signed(sources[0][1])+'). التوصيات إرشادية ولا تغيّر أي سجل.</small></div></div><div class="intelligence-grid">'+items.map((item,i)=>'<button type="button" class="intelligence-card" data-detail="'+item.target+'" data-tone="'+item.tone+'"><span class="intel-top"><span class="intel-symbol">'+icon(item.icon)+'</span><span class="intel-overline">'+item.over+'</span></span><strong>'+item.title+'</strong><small>'+item.desc+'</small><span class="intel-link">'+item.action+' <span aria-hidden="true">↗</span></span></button>').join('')+'</div><p class="intelligence-footnote">كل المؤشرات مستخرجة من السجلات المحفوظة. لا يتم تغيير المعادلات المالية، وعمولة مزود سحب الرواتب تبقى معلوماتية فقط.</p>');
 }
 function settingsAppearanceForm(){const u=getUi();return '<div class="neon-design-preview"><span class="tech-mode-tag">DARK NEON GLASS</span><span><strong>هوية النظام · Modern Tech / Neon UI</strong><small>واجهة ليلية زجاجية مع خطوط هندسية وأزرار 3D ملونة. التخصيص أدناه يغير الشكل فقط، وليس الحسابات.</small></span><span class="neon-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><form data-form="appearance" class="formgrid settings-form" id="appearanceForm">'+
+ formSelect('uiSkin','نظام ألوان الواجهة',[['obsidian','Obsidian Violet · أسود وموف'],['cyber','Cyber Blue · أزرق تقني'],['aurora','Aurora Mint · أخضر زمردي'],['titan','Titan Gold · ذهبي فاخر']],u.skin)+
  formSelect('uiPattern','نمط الخلفية',[['diagonal','خطوط مائلة دقيقة'],['grid','شبكة هندسية'],['soft','هالات هادئة'],['none','خلفية صافية']],u.pattern)+
  formSelect('uiAccent','اللون الرئيسي',[['violet','موف فاخر'],['blue','أزرق ثلجي'],['emerald','زمردي'],['rose','وردي مضيء'],['gold','ذهبي هادئ']],u.accent)+
  formSelect('uiTypography','حجم خطوط النظام',[['normal','قياسي'],['large','أكبر للوضوح']],u.typography)+
@@ -1073,12 +1278,12 @@ function settingsAppearanceForm(){const u=getUi();return '<div class="neon-desig
  '<label class="settings-check"><input type="checkbox" id="uiQuick" '+(u.quickActions?'checked':'')+'><span><strong>اختصارات لوحة التحكم</strong><small>إظهار أزرار الإدخال السريع الملونة</small></span></label>'+
  '<label class="settings-check"><input type="checkbox" id="ui3d" '+(u.dimensional?'checked':'')+'><span><strong>الأزرار ثلاثية الأبعاد</strong><small>تشغيل تأثير العمق الزجاجي لكل قسم</small></span></label></div>'+
  '<div class="wide actions"><button class="btn primary" type="submit">'+icon('check')+'حفظ إعدادات المظهر</button><button class="btn" type="button" data-action="reset-ui">'+icon('history')+'استعادة الشكل الافتراضي</button></div></form>'}
-function appearanceFields(form){return {pattern:form.querySelector('#uiPattern').value,accent:form.querySelector('#uiAccent').value,typography:form.querySelector('#uiTypography').value,lineIntensity:form.querySelector('#uiLines').value,glow:form.querySelector('#uiGlow').value,favorite:form.querySelector('#uiFavorite').value,defaultRange:form.querySelector('#uiDefaultRange').value,smartInsights:form.querySelector('#uiInsights').checked,quickActions:form.querySelector('#uiQuick').checked,dimensional:form.querySelector('#ui3d').checked,motionLevel:form.querySelector('#uiMotionLevel').value,countUp:form.querySelector('#uiCountUp').checked,spotlight:form.querySelector('#uiSpotlight').checked}}
+function appearanceFields(form){return {skin:form.querySelector('#uiSkin').value,pattern:form.querySelector('#uiPattern').value,accent:form.querySelector('#uiAccent').value,typography:form.querySelector('#uiTypography').value,lineIntensity:form.querySelector('#uiLines').value,glow:form.querySelector('#uiGlow').value,favorite:form.querySelector('#uiFavorite').value,defaultRange:form.querySelector('#uiDefaultRange').value,smartInsights:form.querySelector('#uiInsights').checked,quickActions:form.querySelector('#uiQuick').checked,dimensional:form.querySelector('#ui3d').checked,motionLevel:form.querySelector('#uiMotionLevel').value,countUp:form.querySelector('#uiCountUp').checked,spotlight:form.querySelector('#uiSpotlight').checked}}
 
 function get(id){const e=$('#'+id);return e?e.value:''}
 function requireRange(from,to){if(from&&to&&from>to)throw Error('تاريخ البداية يجب ألا يتجاوز النهاية')}
 function dateRangeForm(prefix,from=filter.from,to=filter.to,button='عرض النتائج'){return '<form class="field-row range-form" data-form="'+prefix+'">'+formField(prefix+'From','من تاريخ',from,'date')+formField(prefix+'To','إلى تاريخ',to,'date')+'<button class="btn primary" type="submit">'+icon('calendar')+button+'</button></form>'}
-function metric(label,value,small,ico,tone='#b77aff',detail=''){return '<'+(detail?'button':'article')+' '+(detail?'type="button" data-detail="'+detail+'"':'')+' class="glass metric" style="--tone:'+tone+'"><div class="metric-top"><span class="metric-label">'+label+'</span><span class="icon-tile">'+icon(ico)+'</span></div><strong>'+value+'</strong><small>'+small+(detail?' · اضغط للتفاصيل':'')+'</small></'+(detail?'button':'article')+'>'}
+function metric(label,value,small,ico,tone='#b77aff',detail=''){return '<'+(detail?'button':'article')+' '+(detail?'type="button" data-detail="'+detail+'"':'')+' class="glass metric finance-metric" style="--tone:'+tone+'"><div class="metric-top"><span class="metric-label">'+label+'</span><span class="icon-tile">'+icon(ico)+'</span></div><strong class="metric-value">'+value+'</strong><small>'+small+(detail?' · اضغط للتفاصيل':'')+'</small><span class="finance-metric-edge" aria-hidden="true"></span></'+(detail?'button':'article')+'>'}
 function table(headers,rows){return '<div class="table-scroll">'+(rows.length?'<table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(cols=>'<tr>'+cols.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'<div class="empty">لا توجد عمليات مطابقة ضمن هذه الفترة</div>')+'</div>'}
 function sectionActions(buttons){return '<div class="feature-actions">'+buttons.map(b=>'<button type="button" class="feature-btn" data-page="'+b[0]+'" style="--navTone:'+b[3]+'"><span class="icon-tile" style="--tone:'+b[3]+'">'+icon(b[2])+'</span><span>'+b[1]+'</span></button>').join('')+'</div>'}
 function controlLink(pageId,label,desc,ico,tone){return '<button type="button" class="control-link" data-page="'+pageId+'" style="--navTone:'+tone+'"><span class="icon-tile" style="--tone:'+tone+'">'+icon(ico)+'</span><span><strong>'+label+'</strong><small>'+desc+'</small></span></button>'}
@@ -1097,11 +1302,11 @@ function pageDashboard(){const l=dashRange(),es=entries(filter.from,filter.to),s
 const atEnd=filter.to||E.localToday();const remAt=d=>d.date>atEnd?0:Math.max(0,d.amountCents-d.payments.filter(p=>p.date<=atEnd).reduce((a,p)=>a+p.amountCents,0)-d.waivers.filter(w=>w.date<=atEnd).reduce((a,w)=>a+w.amountCents,0));
 const rec=st.debts.filter(d=>d.kind==='receivable').reduce((v,d)=>v+remAt(d),0),pay=st.debts.filter(d=>d.kind==='payable').reduce((v,d)=>v+remAt(d),0);
 const latest=getMovements().slice(0,12);const series=[];const last=filter.to||E.localToday();for(let i=6;i>=0;i--){const dt=E.plusDays(last,-i);if((!filter.from||dt>=filter.from)&&(!filter.to||dt<=filter.to))series.push({date:dt,n:sum(E.movementsIn(st,dt,dt),'profitCents')})}const peak=Math.max(100,...series.map(x=>Math.abs(x.n)));
-return hero('LIVE FINANCIAL DASHBOARD','لوحة التحكم المالية','كل بطاقة تفتح لك تفاصيل الحركات المرتبطة فيها، وبتتغير الأرقام مع الفترة اللي تختارها.','dashboard')+
+return commandHero(l,{operations:es.length})+
 '<section class="glass panel"><div class="panel-head"><div><h2>الفترة المالية التفاعلية</h2><p>من يوم ليوم، شهر كامل، أو الدورة الحالية</p></div>'+badge(prettyDate(filter.from)+' ← '+prettyDate(filter.to))+'</div>'+dateRangeForm('dash',filter.from,filter.to,'تطبيق التاريخ')+rangeChips()+'</section>'+
 '<div class="notice success">الدورة المفتوحة: <strong>'+prettyDate(nowCycle.start)+' ← '+prettyDate(nowCycle.end)+'</strong> · رأس المال عند بداية الفترة '+money(l.openingCapitalCents)+' · التغير '+signed(l.capitalChangeCents)+' · عند نهايتها '+money(l.closingCapitalCents)+'</div>'+
 (getUi().quickActions?'<div class="dashboard-favorite">'+controlLink(getUi().favorite,'فتح اختصارك المفضل · '+FAVORITES[getUi().favorite][0],'اختصار محفوظ من مركز الإعدادات',FAVORITES[getUi().favorite][1],ACCENTS[getUi().accent])+'</div>':'')+
-'<div class="grid metrics">'+metric('رأس المال بنهاية الفترة',money(l.closingCapitalCents),'الرصيد الافتتاحي + الحركات','wallet','#c493ff','capital')+metric('صافي الربح',signed(l.profitCents),'المبيعات والإيداعات والرواتب والمصاريف','chart','#e8c378','profit')+metric('المبيعات',money(sales),'جرد موقع الشحن','cart','#6be7b0','sales')+metric('المشتريات',money(cost),'جرد موقع الشحن','receipt','#ef92b1','purchases')+metric('ربح سحب الرواتب',signed(salaries),'بعد خصم عمولة شام كاش بالدولار','briefcase','#71d2f9','salary')+metric('ربح الإيداعات',signed(deposits),'الربح فقط وليس كامل المبلغ','deposit','#d9a1f7','deposit')+metric('المصاريف',money(expense),'مصاريف مسجّلة بالفترة','receipt','#ff9d9d','expense')+metric('الديون المتبقية للموقع',money(rec),'الديون المسجلة حتى نهاية الفترة','debt','#80e2b7','debt')+metric('الديون المتبقية على الموقع',money(pay),'الديون المسجلة حتى نهاية الفترة','debt','#ffc0a0','debt')+'</div>'+(getUi().smartInsights?dashboardIntelligence(l,{sales,cost,salaries,deposits,expense,operations:es.length}):'')+
+'<div class="grid metrics">'+metric('رأس المال بنهاية الفترة',money(l.closingCapitalCents),'الرصيد الافتتاحي + الحركات','wallet','#c493ff','capital')+metric('صافي الربح',signed(l.profitCents),'المبيعات والإيداعات والرواتب والمصاريف','chart','#e8c378','profit')+metric('المبيعات',money(sales),'جرد موقع الشحن','cart','#6be7b0','sales')+metric('المشتريات',money(cost),'جرد موقع الشحن','receipt','#ef92b1','purchases')+metric('ربح سحب الرواتب',signed(salaries),'بعد خصم عمولة شام كاش بالدولار','briefcase','#71d2f9','salary')+metric('ربح الإيداعات',signed(deposits),'الربح فقط وليس كامل المبلغ','deposit','#d9a1f7','deposit')+metric('المصاريف',money(expense),'مصاريف مسجّلة بالفترة','receipt','#ff9d9d','expense')+metric('الديون المتبقية للموقع',money(rec),'الديون المسجلة حتى نهاية الفترة','debt','#80e2b7','debt')+metric('الديون المتبقية على الموقع',money(pay),'الديون المسجلة حتى نهاية الفترة','debt','#ffc0a0','debt')+'</div>'+(getUi().smartInsights?dashboardIntelligence(l,{sales,cost,salaries,deposits,expense,operations:es.length,receivables:rec,payables:pay}):'')+
 '<div class="columns"><div>'+panel('آخر الحركات المالية',table(['التاريخ','المصدر','الحركة','أثر رأس المال','أثر الربح'],latest.map(m=>[escape(prettyDate(m.date)),escape(m.source),escape(m.label),'<span class="'+(m.capitalCents>=0?'positive':'negative')+'">'+signed(m.capitalCents)+'</span>','<span class="'+(m.profitCents>=0?'positive':'negative')+'">'+signed(m.profitCents)+'</span>'])),`<button type="button" class="btn" data-page="audit">عرض الجرد الشامل</button>`)+
  panel('الأرباح في آخر 7 أيام من الفترة','<div class="bars">'+series.map(s=>'<div class="bar-slot"><strong class="'+(s.n<0?'negative':'positive')+'">'+signed(s.n)+'</strong><div class="bar '+(s.n<0?'minus':'')+'" style="--h:'+Math.max(3,Math.abs(s.n)/peak*145)+'px"></div><small>'+escape(s.date.slice(5))+'</small></div>').join('')+'</div>')+'</div><div>'+(getUi().quickActions?panel('اختصارات العمل',sectionActions([['charge','إضافة جرد موقع الشحن','cart','#ba82ff'],['salary','جرد سحب الرواتب','briefcase','#75d1f7'],['deposits','إضافة إيداع','deposit','#7de2b5'],['audit','جرد شامل','database','#f3ca8b'],['receivable','ديون للموقع','debt','#82eac3'],['expenses','المصاريف','receipt','#f7a1b6']])):'')+'</div></div>'}
 function movementDetail(title,items,profit=false){const gain=sum(items.filter(x=>x.capitalCents>0),'capitalCents'),loss=sum(items.filter(x=>x.capitalCents<0),'capitalCents'),pc=sum(items,'profitCents');return '<div class="breakdown"><div><span>زيادات رأس المال</span><strong class="positive">'+signed(gain)+'</strong></div><div><span>نواقص رأس المال</span><strong class="negative">'+signed(loss)+'</strong></div><div><span>صافي الربح</span><strong class="'+(pc<0?'negative':'positive')+'">'+signed(pc)+'</strong></div></div>'+table(['التاريخ','المصدر','التفاصيل','رأس المال','الربح'],items.map(x=>[prettyDate(x.date),escape(x.source),escape(x.label),signed(x.capitalCents),signed(x.profitCents)]))}

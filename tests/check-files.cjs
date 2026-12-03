@@ -31,4 +31,7 @@ assert(['data-wallpaper=\"diagonal\"','data-wallpaper=\"grid\"'].every(token=>ht
 assert(html.includes('function fxCountUp()') && html.includes('function animateView()') && html.includes('function refreshSpotlight()'),'Motion engine is bundled');
 assert(html.includes('uiMotionLevel') && html.includes('uiCountUp') && html.includes('uiSpotlight'),'Motion preferences are configurable');
 assert(html.includes('prefers-reduced-motion: reduce') && html.includes('fx-dialog-in') && html.includes('fx-row-in'),'Reduced-motion support, dialog and table animations');
+assert(html.includes('function commandHero(') && html.includes('function dashboardIntelligence(') && html.includes('intelligence-card'),'Neon financial command hero and rule-based insights bundled');
+assert(html.includes('uiSkin') && html.includes('data-neo-skin') && html.includes("skin:'obsidian'"),'Neon theme selection included');
+assert(html.includes('finance-metric') && html.includes('finance-command') && html.includes('neo-ambient1'),'Dark neon 3D financial dashboard tokens included');
 console.log('PASS: standalone HTML, local assets, inline & source JS compilation, PWA links');
