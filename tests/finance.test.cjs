@@ -1,0 +1,37 @@
+const assert=require('node:assert/strict');
+const E=require('../js/engine.js');
+function fresh(){const s=E.makeState('2026-12-03');s.entries=[];s.movements=[];s.debts=[];s.audit=[];s.cycles=[];return s}
+let checks=0;function test(label,fn){try{fn();checks++;console.log('PASS',label)}catch(e){console.error('FAIL',label);throw e}}
+const D='2026-12-02';
+test('opening capital $150',()=>{let s=fresh();assert.equal(E.capitalAsOf(s),15000)});
+test('charge profit exact cents',()=>{let s=fresh();E.addEntry(s,'charge',D,{cost:87.65,sales:100.25});assert.equal(E.ledger(s).profitCents,1260);assert.equal(E.capitalAsOf(s),16260)});
+test('negative charge profit',()=>{let s=fresh();E.addEntry(s,'charge',D,{cost:20,sales:15});assert.equal(E.ledger(s).profitCents,-500)});
+test('salary example $100/$96/$4/$2 = $2',()=>{let s=fresh();const a=E.addEntry(s,'salary',D,{total:100,provider:96,owner:4,sham:2});assert.equal(a.profitCents,200);assert.equal(E.capitalAsOf(s),15200)});
+test('salary sham dollar commission is fixed not percent',()=>{let s=fresh();E.addEntry(s,'salary',D,{total:100,provider:96,owner:4,sham:3});assert.equal(E.ledger(s).profitCents,100)});
+test('salary data must reconcile with provider',()=>{let s=fresh();assert.throws(()=>E.addEntry(s,'salary',D,{total:100,provider:97,owner:4,sham:2}))});
+test('Syriatel SYP exchange spread',()=>{const r=E.calculateDeposit({method:'syriatel',original:100000,siteRate:10000,buyRate:9000});assert.equal(r.data.equivalentCents,1000);assert.equal(r.profitCents,111)});
+test('Sham Cash SYP exchange spread',()=>{const r=E.calculateDeposit({method:'sham_syp',original:100000,siteRate:10000,buyRate:9000});assert.equal(r.profitCents,111)});
+test('Sham Cash USD commission with USDT premium',()=>{const r=E.calculateDeposit({method:'sham_usd',original:100,siteFee:5,providerFee:2,usdtBuyRate:1.01});assert.equal(r.profitCents,200)});
+test('USDT percent',()=>{const r=E.calculateDeposit({method:'usdt',original:50,siteFee:3,providerFee:1});assert.equal(r.profitCents,100)});
+test('custom currency exchange',()=>{const r=E.calculateDeposit({method:'other',currency:'JOD',mode:'exchange',original:100,siteRate:1.5,buyRate:1.25});assert.equal(r.profitCents,1333)});
+test('custom currency percent',()=>{const r=E.calculateDeposit({method:'other',currency:'IQD',mode:'percent',original:1000,conversionRate:100,siteFee:3,providerFee:1});assert.equal(r.profitCents,20)});
+test('deposit negative profit',()=>{const r=E.calculateDeposit({method:'usdt',original:100,siteFee:1,providerFee:3});assert.equal(r.profitCents,-200)});
+test('expense is negative in profit and capital',()=>{const s=fresh();E.addEntry(s,'expense',D,{amount:12,category:'استضافة'});assert.equal(E.ledger(s).profitCents,-1200);assert.equal(E.capitalAsOf(s),13800)});
+test('receivable creation does not affect capital',()=>{const s=fresh();E.addDebt(s,'receivable',D,{name:'علي',amount:5});assert.equal(E.capitalAsOf(s),15000)});
+test('receivable $5 paid $4 leaves $1 and adds $4 capital not profit',()=>{const s=fresh();const d=E.addDebt(s,'receivable',D,{name:'علي',amount:5});E.repayDebt(s,d.id,D,4);assert.equal(E.remainingDebt(d),100);assert.equal(E.capitalAsOf(s),15400);assert.equal(E.ledger(s).profitCents,0)});
+test('receivable waived $1 closes with no capital impact',()=>{const s=fresh();const d=E.addDebt(s,'receivable',D,{name:'علي',amount:5});E.repayDebt(s,d.id,D,4);E.waiveDebt(s,d.id,D,1);assert.equal(E.remainingDebt(d),0);assert.equal(E.capitalAsOf(s),15400)});
+test('payable $60 deducted on creation and not twice on $40 repayment',()=>{const s=fresh();const d=E.addDebt(s,'payable',D,{name:'اشتراك',amount:60});assert.equal(E.capitalAsOf(s),9000);E.repayDebt(s,d.id,D,40);assert.equal(E.capitalAsOf(s),9000);assert.equal(E.remainingDebt(d),2000)});
+test('repayment cannot exceed debt',()=>{const s=fresh();const d=E.addDebt(s,'receivable',D,{name:'علي',amount:5});assert.throws(()=>E.repayDebt(s,d.id,D,6));assert.equal(d.payments.length,0)});
+test('entry correction documents before and after and fixes financial totals',()=>{const s=fresh();const r=E.addEntry(s,'deposit',D,{method:'usdt',original:50,siteFee:3,providerFee:1});E.replaceEntry(s,r.id,D,{method:'usdt',original:50,siteFee:5,providerFee:1});assert.equal(E.ledger(s).profitCents,200);assert(s.audit.some(x=>x.action==='revise'&&x.before&&x.after));assert.equal(E.entriesIn(s).length,1)});
+test('void entry retains history without financial effect',()=>{const s=fresh();const r=E.addEntry(s,'charge',D,{sales:20,cost:10});E.voidEntry(s,r.id);assert.equal(E.ledger(s).profitCents,0);assert(s.audit.some(x=>x.action==='void'))});
+test('dates ranges respect exact month',()=>{const s=fresh();E.addEntry(s,'charge','2026-11-02',{sales:12,cost:10});E.addEntry(s,'charge','2026-12-02',{sales:13,cost:10});assert.equal(E.ledger(s,'2026-11-01','2026-11-30').profitCents,200);assert.equal(E.ledger(s,'2026-12-01','2026-12-31').profitCents,300)});
+test('capital injection not profit',()=>{const s=fresh();E.addEntry(s,'capital',D,{amount:100,note:'إضافة رصيد'});assert.equal(E.capitalAsOf(s),25000);assert.equal(E.ledger(s).profitCents,0)});
+test('capital withdrawal not profit',()=>{const s=fresh();E.addEntry(s,'capital',D,{amount:-50,note:'سحب'});assert.equal(E.capitalAsOf(s),10000);assert.equal(E.ledger(s).profitCents,0)});
+test('cycle close archives and locks old dates',()=>{const s=fresh();E.setCycle(s,'2026-12-01','2026-12-02');E.addEntry(s,'charge',D,{sales:11,cost:10});const c=E.closeCycle(s,'2026-12-03');assert.equal(c.profitCents,100);assert.equal(c.closingCapitalCents,15100);assert.equal(s.currentCycle.start,'2026-12-03');assert.throws(()=>E.addEntry(s,'charge',D,{sales:10,cost:9}))});
+test('repayment of old debt allowed in new cycle as current-dated event',()=>{const s=fresh();E.setCycle(s,'2026-12-01','2026-12-02');const d=E.addDebt(s,'receivable',D,{name:'علي',amount:5});E.closeCycle(s,'2026-12-03');E.repayDebt(s,d.id,'2026-12-03',4);assert.equal(E.ledger(s,'2026-12-03','2026-12-03').capitalChangeCents,400);assert.equal(E.remainingDebt(d),100)});
+test('archived deposit cannot be directly modified',()=>{const s=fresh();E.setCycle(s,'2026-12-01','2026-12-02');const r=E.addEntry(s,'deposit',D,{method:'usdt',original:50,siteFee:3,providerFee:1});E.closeCycle(s,'2026-12-03');assert.throws(()=>E.replaceEntry(s,r.id,'2026-12-03',{method:'usdt',original:50,siteFee:4,providerFee:1}))});
+test('monthly ranking reports true month totals',()=>{const s=fresh();E.addEntry(s,'charge','2026-11-01',{sales:10,cost:9});E.addEntry(s,'charge','2026-12-01',{sales:30,cost:2});const m=E.monthSummary(s,'2026');assert.equal(m[10].profitCents,100);assert.equal(m[11].profitCents,2800)});
+test('backup validates and accepts parsed JSON',()=>{const s=fresh();E.addEntry(s,'charge',D,{sales:50,cost:30});assert(E.validateImport(JSON.parse(JSON.stringify(s))))});
+test('import rejects duplicate event IDs',()=>{const s=fresh();E.addEntry(s,'charge',D,{sales:50,cost:30});s.movements[0].id=s.entries[0].id;assert.throws(()=>E.validateImport(s))});
+test('rejects impossible dates',()=>{const s=fresh();assert.throws(()=>E.addEntry(s,'charge','2026-02-30',{sales:10,cost:9}))});
+console.log('\n'+checks+' accounting regression checks passed');

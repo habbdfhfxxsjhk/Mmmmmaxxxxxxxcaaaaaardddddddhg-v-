@@ -1,27 +1,19 @@
-name: Finance quality checks
+name: Finance Pro checks
 on:
   push:
-    paths:
-      - 'glass-preview.html'
-      - 'tests/**'
-      - '.github/workflows/finance-tests.yml'
+    paths: ['index.html', 'js/**', 'css/**', 'assets/**', 'sw.js', 'manifest.webmanifest', 'tests/**', '.github/workflows/finance-tests.yml']
   pull_request:
-    paths:
-      - 'glass-preview.html'
-      - 'tests/**'
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
-  smoke-test:
+  finance:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:
-      contents: read
     steps:
-      - name: Checkout source
-        uses: actions/checkout@v4
-      - name: Set up Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Run financial smoke and regression tests
-        run: node tests/finance-smoke.cjs
+      - run: node tests/finance.test.cjs
+      - run: node tests/check-files.cjs

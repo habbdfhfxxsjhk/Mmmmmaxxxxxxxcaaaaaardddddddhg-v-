@@ -1,9 +1,13 @@
 # MAX CARD FINANCE PRO
 
-Arabic offline-first financial ledger prototype for MAX CARD.
+[دليل التشغيل بالعربية](README_AR.md)
 
-**WARNING:** Browser localStorage is not secure accounting storage. Use test data only. Closing is an app-level lock, not tamper-proof. No guaranteed 1 AM background notifications in a browser. No native APK in this repository. Do not upload financial backups to public GitHub.
+The entrypoint `index.html` is a self-contained Arabic RTL accounting UI (CSS and JavaScript inlined to prevent blank screens from missing assets). Source copies are in `css/` and `js/`. No build step is required.
 
-Start balance $150; accounting cycles 17th–16th; USD.
+Includes date-filtered dashboard, charging and salary withdrawal audit, deposits, expenses, debts, capital movements, archived cycles, monthly reports, CSV, browser PDF and JSON backup.
 
-To deploy: Settings > Pages > Source: GitHub Actions. Then push to main or manually run Deploy MAX CARD website.
+Run: `node tests/finance.test.cjs && node tests/check-files.cjs`
+
+Publish using repository Settings > Pages > GitHub Actions (existing `.github/workflows/pages.yml`).
+
+**Safety:** Browser-only localStorage; no server database, cross-device sync, strong tamper-proof audit locking or automatic off-device backup. Use test data until independently verified. Do not commit private accounting data to this public repository.

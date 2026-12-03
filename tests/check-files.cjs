@@ -1,0 +1,12 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const root=path.join(__dirname,'..');const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+for(const f of ['css/style.css','js/engine.js','js/app.js','assets/app-icon.svg','manifest.webmanifest','sw.js'])assert(fs.existsSync(path.join(root,f)),'Missing '+f);
+assert(html.includes('manifest.webmanifest')&&html.includes('app-icon.svg'),'PWA links');
+assert(html.includes('navigator.serviceWorker.register'),'service worker');
+assert(!/<script[^>]*\ssrc=/.test(html),'standalone JS');
+const names=[...html.split('<script>')[0].matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(names.length,new Set(names).size,'no duplicate static IDs');
+const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];assert.equal(scripts.length,2,'two inline scripts');
+for(const s of scripts)new Function(s[1]);
+for(const f of ['js/engine.js','js/app.js','sw.js'])new Function(fs.readFileSync(path.join(root,f),'utf8'));
+JSON.parse(fs.readFileSync(path.join(root,'manifest.webmanifest'),'utf8'));
+console.log('PASS standalone HTML, PWA links, static IDs, JS compilation, manifest');
