@@ -994,6 +994,154 @@ body::after{background:
 @media(max-width:570px){.finance-command{padding:19px 15px;gap:14px}.finance-command h1{font-size:25px}.finance-command p{font-size:11px}.command-overline{font-size:8px}.finance-command-cards{grid-template-columns:1fr}.command-money strong{font-size:25px}.finance-metric{min-height:138px;padding:15px 12px}.finance-metric .metric-value{font-size:20px}.finance-metric .icon-tile{width:39px;height:39px}.intelligence-grid{grid-template-columns:1fr}.intelligence-card{min-height:146px;padding:13px}.finance-empty-analysis{flex-direction:column;align-items:stretch}.command-actions{gap:7px}.command-actions .btn{flex:1;font-size:10px;padding-inline:8px}}
 @media(prefers-reduced-motion:reduce){.intelligence-card,.finance-metric,.btn,.side-panel .nav-btn{transition:none!important;transform:none!important}}
 @media print{.finance-command,.finance-metric,.intelligence-card{background:#fff!important;color:#1a1c28!important;border-color:#c6c6d0!important;box-shadow:none!important}.finance-command h1,.finance-command p,.finance-command strong,.finance-metric strong,.intelligence-card strong,.intelligence-card small{color:#1a1c28!important}.command-actions{display:none!important}}
+
+/* MAX CARD FINANCE PRO | Reference dashboard: screenshot-matched hierarchy,
+   actual account data. Scope styles to the dashboard to preserve existing forms. */
+body.dashboard-reference{
+ --ref-bg:#090612;--ref-side:#100b1c;--ref-card:#171122;--ref-card-deep:#140f1f;
+ --ref-edge:#41334f;--ref-muted:#9e91ad;--ref-lilac:#b86df8;--ref-lime:#28cba0;
+ background:radial-gradient(ellipse 58% 50% at 50% 70%,#271333 0,transparent 72%),#07050c;
+}
+body.dashboard-reference::before{opacity:.11;background:repeating-linear-gradient(90deg,transparent 0 119px,#b67cff 120px 121px),repeating-linear-gradient(0deg,transparent 0 119px,#9975d0 120px 121px)}
+body.dashboard-reference::after{opacity:.4;background:radial-gradient(circle at 44% 10%,#7a30ca33,transparent 40%),radial-gradient(circle at 68% 82%,#7b3dc71a,transparent 35%)}
+body.dashboard-reference .app{max-width:1600px;padding:14px 13px 22px}
+body.dashboard-reference .window-shell{border-radius:22px;border:1px solid #3d2a56;min-height:calc(100vh - 28px);background:linear-gradient(145deg,#0d0918,#0a0711 70%);box-shadow:0 20px 80px #000b,0 0 0 1px #8a58bd13 inset;overflow:visible}
+body.dashboard-reference .windows-titlebar{display:none}
+body.dashboard-reference .windows-commandbar{display:none}
+body.dashboard-reference .win-taskbar{display:none}
+body.dashboard-reference .window-shell>.topbar{border-radius:22px 22px 0 0}
+body.dashboard-reference .workspace-layout{grid-template-columns:275px minmax(0,1fr)}
+body.dashboard-reference .workspace-content{min-width:0}
+body.dashboard-reference .topbar{min-height:85px;padding:12px 26px;background:#0c0917f2;border-bottom:1px solid #41334c;gap:24px;box-shadow:none}
+body.dashboard-reference .topbar-heading strong{font-family:Inter,Cairo,sans-serif;font-size:12px;font-weight:800;letter-spacing:.4px}
+body.dashboard-reference .topbar-heading small{font-size:10px;color:#a696bf}
+body.dashboard-reference .topbar-glyph{width:42px;height:42px;font-size:22px;background:linear-gradient(140deg,#b44ef4,#8133c6);border:1px solid #d89bff71;border-radius:13px;box-shadow:0 5px 18px #af52f24a,inset 0 1px #ffffff7d;color:white}
+body.dashboard-reference .topbar-search-wrap{max-width:460px;margin:auto}
+body.dashboard-reference .topbar-search{background:#100d1c;border-radius:13px;border:1px solid #4e4059;box-shadow:none;min-height:45px}
+body.dashboard-reference .topbar-search input::placeholder{color:#80778b}
+body.dashboard-reference .topbar-search kbd{display:none}
+body.dashboard-reference .topbar-balance{background:linear-gradient(145deg,#21142c,#140e22);border:1px solid #4d345f;box-shadow:0 0 23px #873abb14;min-height:49px;border-radius:12px}
+body.dashboard-reference .topbar-balance strong{color:#f4edf9;font-size:15px}
+body.dashboard-reference .topbar-balance small{font-size:10px}
+body.dashboard-reference .top-icon-btn{width:44px;height:44px;border-radius:13px;background:linear-gradient(155deg,#21182d,#16101f);border-color:#543864;color:#ddd2e9}
+body.dashboard-reference .top-icon-btn:hover{background:#3a254e;border-color:#9567bc}
+.ref-profile{display:none}
+body.dashboard-reference .ref-profile{display:flex;flex:none;align-items:center;gap:10px;min-width:130px;padding-inline-start:13px;border-inline-start:1px solid #493750;direction:rtl}
+.ref-profile .ref-avatar{width:37px;height:37px;display:grid;place-items:center;border-radius:11px;background:#f3f1ff;border:2px solid #a675e8;color:#9056c4;font:800 13px Inter,sans-serif;box-shadow:0 0 19px #a96df13a}
+.ref-profile strong{display:block;font-size:12px;color:#f7f2fc;white-space:nowrap}
+.ref-profile small{display:block;font-size:10px;color:#a499b2;margin-top:2px}
+body.dashboard-reference .side-panel{top:85px;min-height:calc(100vh - 118px);max-height:calc(100vh - 118px);padding:19px 14px 118px;background:#110c1ef2;border-inline-end:1px solid #3e2d4c;box-shadow:inset 1px 0 #ffffff04;overflow-y:auto}
+body.dashboard-reference .sidebar-brand{padding:4px 7px 23px;border-color:#46334f}
+body.dashboard-reference .sidebar-brand .brand-icon{width:47px;height:47px;border-radius:12px;background:linear-gradient(135deg,#aa52f2,#7e36b8);box-shadow:0 4px 19px #9e3fed30}
+body.dashboard-reference .sidebar-brand .brand-name{font-size:13px;color:#f4e5ff}
+body.dashboard-reference .sidebar-brand .identity small{color:#a889c7;font-size:9px}
+body.dashboard-reference .sidebar-caption{font-size:11px;color:#998da5;margin:21px 8px 10px}
+body.dashboard-reference .sidebar-caption span{display:none}
+body.dashboard-reference .side-panel .nav{gap:4px;padding:3px 0}
+body.dashboard-reference .side-panel .nav-btn{
+ --navTone:#a36ce3;min-height:49px;padding:12px 14px;border:1px solid transparent;
+ border-radius:12px;background:transparent;color:#a89bb8;font-size:13px;font-weight:600;
+ box-shadow:none!important;transform:none!important;transition:color .2s ease,background .2s ease,border .2s ease!important;
+}
+body.dashboard-reference .side-panel .nav-btn::before,body.dashboard-reference .side-panel .nav-btn::after{display:none}
+body.dashboard-reference .side-panel .nav-btn svg{width:19px;height:19px;color:#b3a8c4}
+body.dashboard-reference .side-panel .nav-btn.active{color:#fff!important;background:linear-gradient(95deg,#36204db8,#201331e8)!important;border-color:#70439c!important;box-shadow:inset -3px 0 0 #b66bff,0 0 15px #7936c020!important;text-shadow:none}
+body.dashboard-reference .side-panel .nav-btn.active svg{color:#c084ff}
+body.dashboard-reference .side-panel .nav-btn:hover{background:#281835;color:#f4edff}
+body.dashboard-reference .side-panel .sidebar-foot{display:block;position:absolute;bottom:18px;inset-inline:14px;padding:19px 14px;border:1px solid #4f355f;border-radius:14px;background:linear-gradient(140deg,#21152f,#140e20);line-height:1.8;color:#aaa0b7}
+body.dashboard-reference .side-panel .sidebar-foot::before{content:"● النظام المحلي يعمل";display:block;color:#65d5ae;font-weight:700;margin-bottom:5px}
+body.dashboard-reference .workspace-content .main{padding:33px clamp(22px,2.3vw,37px) 12px;background:linear-gradient(165deg,#0f0a18 0,#0b0712 85%)}
+body.dashboard-reference .foot{background:#0b0712;border-top:1px solid #46315134}
+.ref-dashboard{display:block;color:#f9f5ff}
+.ref-dashboard-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:1px 0 27px}
+.ref-dashboard-intro h1{font-size:clamp(25px,2.5vw,33px);font-weight:800;line-height:1.35;letter-spacing:-.4px;margin:3px 0 4px;color:#fbf6ff}
+.ref-dashboard-intro p{color:#91869f;font-size:12px;line-height:1.8;margin:0}
+.ref-overline{font:700 9px Inter,Cairo,sans-serif;letter-spacing:1.35px;color:#9865c2;margin-bottom:9px}
+.ref-online-dot{display:inline-block;width:6px;height:6px;border-radius:99px;background:#70d6ae;box-shadow:0 0 11px #60e9b4;margin-inline-end:5px}
+.ref-dashboard-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ref-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:9px 16px;font:700 12px Cairo,sans-serif;white-space:nowrap;border-radius:13px;border:1px solid #51405e;transition:transform .2s ease,box-shadow .2s ease,background .2s ease;cursor:pointer}
+.ref-action:hover{transform:translateY(-2px)}
+.ref-action svg{width:17px;height:17px}
+.ref-action-main{background:linear-gradient(110deg,#b351f5,#823ce1);border-color:#b76cfb;color:white;box-shadow:0 10px 27px #9c3af44b,inset 0 1px #ffffff39}
+.ref-action-secondary{background:linear-gradient(145deg,#251a31,#171021);border-color:#5c4769;color:#dcd0ec;box-shadow:inset 0 1px #ffffff0e}
+.ref-action-secondary:hover{border-color:#906cb0;background:#30203c}
+.ref-card{border:1px solid #453750;background:linear-gradient(145deg,#1a1328,#140f1f);border-radius:17px;box-shadow:0 10px 28px #00000017,inset 0 1px #ffffff0a;min-width:0}
+.ref-kpi-grid,.ref-secondary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.ref-kpi{padding:21px 19px;min-height:172px;text-align:right;color:inherit;cursor:pointer;transition:transform .23s ease,border-color .23s ease,box-shadow .23s ease}
+.ref-kpi:hover{transform:translateY(-4px);border-color:#8b58ae;box-shadow:0 15px 38px #6b268d23,inset 0 1px #ffffff14}
+.ref-kpi-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.ref-kpi-head>div{min-width:0}
+.ref-kpi-head small{color:#a99ab8;font-size:11px;line-height:1.7;display:block}
+.ref-kpi-value{display:block;direction:ltr;text-align:right;white-space:nowrap;font:800 clamp(20px,2.1vw,29px) Inter,sans-serif;margin-top:12px;letter-spacing:-.5px;color:#fdfaff;font-variant-numeric:tabular-nums}
+.ref-kpi-icon{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;flex:none;background:#4e2b7755;border:1px solid #9965cd45;color:#c784ff}
+.ref-kpi-icon svg{width:24px;height:24px}
+.ref-kpi-green .ref-kpi-icon{background:#104c405e;border-color:#236d5c;color:#47d9b5}
+.ref-kpi-amber .ref-kpi-icon{background:#684a1d6b;border-color:#85642b;color:#f4bf4d}
+.ref-kpi-cyan .ref-kpi-icon{background:#12506765;border-color:#266d7b;color:#3ac6e1}
+.ref-kpi-pink .ref-kpi-icon{background:#60233c6b;border-color:#a43f6e;color:#fb84b2}
+.ref-kpi-foot{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:20px}
+.ref-kpi-foot small{color:#95879f;font-size:9px;line-height:1.5}
+.ref-kpi-chip{font-size:10px;padding:4px 9px;border-radius:7px;font-weight:700;white-space:nowrap;background:#134c405b;color:#5fe1b7}
+.ref-kpi-amber .ref-kpi-chip{background:#4d36185a;color:#f6c25b}
+.ref-kpi-pink .ref-kpi-chip{background:#57203965;color:#fc9dc2}
+.ref-kpi-cyan .ref-kpi-chip{background:#123c4f62;color:#4bcadd}
+.ref-analytics{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(265px,1fr);gap:20px;margin:29px 0 22px}
+.ref-line-card,.ref-donut-card{padding:23px 23px 16px;min-height:399px}
+.ref-card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ref-card-heading h2{font-size:18px;line-height:1.6;margin:0;font-weight:800;color:#f6f1ff}
+.ref-card-heading small{font-size:11px;line-height:1.65;color:#9489a6}
+.ref-chart-tabs{display:inline-flex;gap:4px;border-radius:13px;border:1px solid #4d3a5f;padding:4px;background:#100c1b;direction:rtl}
+.ref-chart-tabs button{border:0;min-height:30px;padding:4px 12px;color:#a99ab9;background:transparent;border-radius:8px;cursor:pointer;font:700 11px Cairo,sans-serif}
+.ref-chart-tabs button.active{color:#fff;background:linear-gradient(110deg,#b152ec,#8135d8);box-shadow:0 0 18px #b152ef56}
+.ref-chart-legend{display:flex;gap:17px;justify-content:flex-start;flex-wrap:wrap;color:#b8a9cb;font-size:10px;margin:14px 0 0}
+.ref-chart-legend span{display:flex;gap:6px;align-items:center}
+.ref-legend-swatch{width:11px;height:11px;border:2px solid var(--legend);border-radius:50%}
+.ref-chart-canvas{height:280px;position:relative;overflow:hidden;margin-top:2px}
+.ref-trend-svg{width:100%;height:100%;display:block;overflow:visible;direction:ltr}
+.ref-chart-empty{position:absolute;top:43%;left:50%;transform:translate(-50%,-50%);color:#a68cbd;font-size:12px;border:1px solid #5a3c755e;border-radius:9px;padding:10px 15px;background:#120d20e8;white-space:nowrap;max-width:90%;text-align:center}
+.ref-donut-card .ref-card-heading{display:block;text-align:right}
+.ref-donut-wrap{display:grid;place-items:center;min-height:257px;margin-top:2px}
+.ref-donut{width:226px;height:226px;max-width:100%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 1px #b471ff28,0 0 30px #542f8227;position:relative}
+.ref-donut::after{content:"";position:absolute;inset:27px;border-radius:50%;background:#161020;box-shadow:inset 0 0 22px #06020de8}
+.ref-donut>div{position:relative;z-index:2;text-align:center;display:grid;gap:4px}
+.ref-donut strong{font:800 23px Inter,sans-serif;direction:ltr;color:#f6efff}
+.ref-donut small{font-size:10px;color:#a89ab6}
+.ref-donut-legend{display:grid;gap:8px;margin:1px 0 0}
+.ref-donut-legend>div{display:flex;align-items:center;gap:9px;font-size:10px;color:#b5a7c5}
+.ref-donut-legend>div strong{margin-inline-start:auto;font:700 10px Inter,sans-serif;direction:ltr;color:#e9dff7}
+.ref-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.ref-data-note{margin:12px 0 0;font-size:9px;line-height:1.7;color:#8e809f}
+.ref-filter{padding:18px 21px;margin-bottom:21px}
+.ref-filter-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.ref-filter h2{margin:0;font-size:15px;color:#f7eeff;display:flex;align-items:center;gap:9px}
+.ref-filter h2 svg{width:19px;color:#b97ef7}
+.ref-filter p{margin:5px 0 0;color:#9286a4;font-size:11px}
+.ref-filter-date{color:#c69bf1;border:1px solid #633f7c;background:#39214d5c;border-radius:99px;padding:5px 10px;font-size:10px;white-space:nowrap}
+.ref-filter .range-form{margin-bottom:8px}
+.ref-filter .mini-chips{margin-top:10px!important}
+.ref-secondary-grid{margin:0 0 22px}
+.ref-secondary-grid .ref-kpi{min-height:140px;padding:17px}
+.ref-secondary-grid .ref-kpi-value{font-size:21px}
+.ref-secondary-grid .ref-kpi-foot{margin-top:9px}
+.ref-smart-panel{margin-bottom:21px}
+.ref-recent{padding:21px;margin-top:2px;margin-bottom:21px}
+.ref-recent-head{margin-bottom:17px}
+.ref-recent .table-scroll{border:1px solid #3e2e52;border-radius:12px;background:#0e0a19}
+.ref-recent th{background:#22152e;color:#9e93af}
+.ref-recent td{border-bottom:1px solid #35263f;color:#ded3e9}
+.ref-recent tbody tr:hover{background:#3b214746}
+.ref-footer-links{margin-bottom:17px}
+.ref-footer-links .feature-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.ref-footer-links .feature-btn{min-height:65px;background:linear-gradient(160deg,#261b35,#16101f);border:1px solid #523862;border-radius:12px}
+.ref-data-assurance{display:flex;align-items:center;gap:9px;font-size:10px;color:#9789a6;border:1px solid #4c355d55;background:#150e20;padding:11px 15px;border-radius:11px}
+.ref-data-assurance svg{width:16px;height:16px;color:#b987ed}
+.ref-new-hint{color:#c8bbd8;background:#231730;padding:17px;border:1px solid #5e416f;border-radius:11px;font-size:12px;line-height:1.9}
+@media(max-width:1230px){body.dashboard-reference .workspace-layout{grid-template-columns:240px minmax(0,1fr)}.ref-kpi-grid,.ref-secondary-grid{gap:10px}.ref-kpi{padding:16px 12px}.ref-kpi-value{font-size:20px}.ref-kpi-icon{width:41px;height:41px}.ref-analytics{grid-template-columns:minmax(0,1.6fr) minmax(245px,1fr);gap:11px}.ref-line-card,.ref-donut-card{padding:17px}.ref-donut{width:200px;height:200px}}
+@media(max-width:1000px){body.dashboard-reference .workspace-layout{grid-template-columns:225px minmax(0,1fr)}.ref-kpi-grid,.ref-secondary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ref-analytics{grid-template-columns:1fr}.ref-donut-card{min-height:unset}.ref-donut-wrap{min-height:235px}.ref-donut{width:206px;height:206px}.ref-dashboard-head{align-items:flex-start}.ref-dashboard-intro h1{font-size:27px}}
+@media(max-width:900px){body.dashboard-reference .app{padding:8px 8px 22px}body.dashboard-reference .workspace-layout{display:block}body.dashboard-reference .side-panel{top:0;right:0;bottom:0;max-height:none;min-height:100dvh;height:100dvh;width:min(300px,86vw);transform:translateX(104%);z-index:1331;border-radius:0}body.dashboard-reference .side-panel.is-open{transform:translateX(0)}body.dashboard-reference .topbar{min-height:66px;padding:10px 11px;gap:8px;border-radius:19px 19px 0 0}body.dashboard-reference .ref-profile{display:none}body.dashboard-reference .workspace-content .main{padding:22px 14px 15px}body.dashboard-reference .topbar-heading{display:none}body.dashboard-reference .topbar-search-wrap{max-width:none;min-width:0}body.dashboard-reference .topbar-right{gap:5px}body.dashboard-reference .topbar-balance{padding:6px 9px;min-height:40px}body.dashboard-reference .topbar-balance small{display:none}}
+@media(max-width:600px){body.dashboard-reference .app{padding:5px 4px 16px}body.dashboard-reference .window-shell{border-radius:14px}body.dashboard-reference .topbar{border-radius:13px 13px 0 0}body.dashboard-reference .workspace-content .main{padding:20px 10px 13px}.ref-dashboard-head{flex-direction:column;align-items:stretch;gap:17px;margin-bottom:18px}.ref-dashboard-intro h1{font-size:26px}.ref-dashboard-actions{justify-content:flex-start}.ref-kpi-grid,.ref-secondary-grid{gap:9px}.ref-kpi{min-height:140px;padding:12px}.ref-kpi-head small{font-size:10px}.ref-kpi-value{font-size:18px!important;white-space:normal;overflow-wrap:anywhere}.ref-kpi-icon{width:36px;height:36px;border-radius:11px}.ref-kpi-icon svg{width:18px;height:18px}.ref-kpi-foot{flex-wrap:wrap;gap:5px;margin-top:13px}.ref-kpi-foot small{font-size:9px}.ref-kpi-chip{font-size:9px;padding:4px 7px}.ref-analytics{gap:12px;margin:18px 0}.ref-line-card,.ref-donut-card{padding:16px 12px;min-height:unset}.ref-card-heading h2{font-size:16px}.ref-line-title{flex-wrap:wrap}.ref-chart-canvas{height:240px}.ref-donut-wrap{min-height:230px}.ref-filter{padding:14px}.ref-filter-head{flex-direction:column;align-items:flex-start}.ref-secondary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ref-secondary-grid .ref-kpi{min-height:136px}.ref-footer-links .feature-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.ref-data-assurance{line-height:1.8}}
+@media(prefers-reduced-motion:reduce){.ref-action,.ref-kpi{transition:none!important;transform:none!important}}
+@media print{body.dashboard-reference .side-panel,body.dashboard-reference .ref-dashboard-actions,body.dashboard-reference .ref-filter .btn{display:none!important}body.dashboard-reference .workspace-layout{display:block}body.dashboard-reference .ref-card{break-inside:avoid;background:white!important;color:#151020!important;border:1px solid #ddd!important}}
 </style>
 
 
@@ -1014,6 +1162,7 @@ body::after{background:
    <section class="notifications-panel" id="notificationsPanel" aria-label="آخر النشاط المالي" hidden><div class="notifications-title"><strong>آخر النشاط</strong><small>السجل المحلي</small></div><div id="notificationsList" class="notifications-list"></div><button class="btn btn-glass" type="button" data-page="audit">عرض الجرد الشامل</button></section></div>
   <button id="quickBackup" type="button" class="top-icon-btn" title="تنزيل نسخة احتياطية" aria-label="تنزيل نسخة احتياطية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 18v3h16v-3"/></svg></button>
  </div>
+ <div class="ref-profile" aria-label="حساب المدير المالي"><span class="ref-avatar">MC</span><span><strong>مسؤول النظام</strong><small>المدير المالي</small></span></div>
 </header>
 <div class="workspace-layout">
  <aside class="side-panel" id="sidePanel" aria-label="القائمة الجانبية الرئيسية">
@@ -1162,6 +1311,7 @@ global.MCFinance=api;
 (function(){'use strict';
 const E=window.MCFinance,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const STORAGE='max_card_finance_pro_glass_2026_v4';
+let dashboardChartMode='week';
 let st=load(),page='dashboard',subDeposit='add',filter={from:st.currentCycle.start,to:st.currentCycle.end},auditKind='all',auditQuery='',debtHistory=false,debtFilter={from:'',to:''},selectedMethod='all',reportYear=Number(E.localToday().slice(0,4)),editingId=null;
 const icons={dashboard:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',layers:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M7 10h10m-10 5h7"/>',chevron:'<path d="m6 9 6 6 6-6"/>',cart:'<circle cx="9" cy="20" r="1"/><circle cx="19" cy="20" r="1"/><path d="M2 4h3l2.5 12h12l2.5-9H6"/>',briefcase:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12c6 4 12 4 18 0"/>',deposit:'<path d="M12 3v14m-5-5 5 5 5-5"/><path d="M4 19v2h16v-2"/>',receipt:'<path d="M5 3v18l4-3 3 3 3-3 4 3V3H5Z"/><path d="M8 8h8M8 12h8"/>',debt:'<circle cx="12" cy="12" r="9"/><path d="M8 14h8M8 10h8M12 6v12"/>',wallet:'<rect x="3" y="6" width="18" height="15" rx="2"/><path d="M3 9V5a2 2 0 0 1 2-2h13M16 13h5v5h-5a2 2 0 0 1 0-5Z"/>',database:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/>',chart:'<path d="M4 20V4M4 20h17M8 16l4-5 3 2 5-7"/>',settings:'<path d="M12 2v3m0 14v3M4.9 4.9 7 7m10 10 2.1 2.1M2 12h3m14 0h3M4.9 19.1 7 17m10-10 2.1-2.1"/><circle cx="12" cy="12" r="4"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.8c-1.3.5-1 2-1 2M12 17h.01"/>',download:'<path d="M12 3v13m-5-5 5 5 5-5M4 18v3h16v-3"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18M7 14h4"/>',plus:'<path d="M12 4v16M4 12h16"/>',minus:'<path d="M4 12h16"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',edit:'<path d="m4 18 1-5L16 2l6 6-11 11-5 1Z"/>',lock:'<rect x="5" y="10" width="14" height="12" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/>',check:'<path d="M4 12l5 5 11-11"/>',search:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',print:'<path d="M6 9V3h12v6M6 18H3v-7h18v7h-3M6 15h12v7H6Z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>',spark:'<path d="m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6Z"/>',upload:'<path d="M12 20V7m-5 5 5-5 5 5M4 4h16"/>',history:'<path d="M3 12a9 9 0 1 0 3-7M3 3v6h6M12 7v6l4 2"/>'};
 /* Lucide Icons (pinned UMD, progressive enhancement); inline SVG fallback works offline. */
@@ -1298,17 +1448,122 @@ function entries(from='',to='',kind=''){return E.entriesIn(st,from,to).filter(x=
 function getMovements(){return E.movementsIn(st,filter.from,filter.to).sort((a,b)=>b.date.localeCompare(a.date)||b.createdAt.localeCompare(a.createdAt))}
 function dashRange(){return E.ledger(st,filter.from,filter.to)}
 function rangeChips(){const items=[['cycle','الدورة الحالية'],['today','اليوم'],['week','آخر 7 أيام'],['month','هذا الشهر'],['all','كل السجلات']];return '<div class="mini-chips" style="margin-top:12px">'+items.map(i=>'<button type="button" class="btn" data-preset="'+i[0]+'">'+i[1]+'</button>').join('')+'</div>'}
-function pageDashboard(){const l=dashRange(),es=entries(filter.from,filter.to),sales=sum(es.filter(x=>x.kind==='charge').map(x=>x.data),'salesCents'),cost=sum(es.filter(x=>x.kind==='charge').map(x=>x.data),'costCents'),salaries=sum(es.filter(x=>x.kind==='salary'),'profitCents'),deposits=sum(es.filter(x=>x.kind==='deposit'),'profitCents'),expense=sum(es.filter(x=>x.kind==='expense').map(x=>x.data),'amountCents'),nowCycle=st.currentCycle;
-const atEnd=filter.to||E.localToday();const remAt=d=>d.date>atEnd?0:Math.max(0,d.amountCents-d.payments.filter(p=>p.date<=atEnd).reduce((a,p)=>a+p.amountCents,0)-d.waivers.filter(w=>w.date<=atEnd).reduce((a,w)=>a+w.amountCents,0));
-const rec=st.debts.filter(d=>d.kind==='receivable').reduce((v,d)=>v+remAt(d),0),pay=st.debts.filter(d=>d.kind==='payable').reduce((v,d)=>v+remAt(d),0);
-const latest=getMovements().slice(0,12);const series=[];const last=filter.to||E.localToday();for(let i=6;i>=0;i--){const dt=E.plusDays(last,-i);if((!filter.from||dt>=filter.from)&&(!filter.to||dt<=filter.to))series.push({date:dt,n:sum(E.movementsIn(st,dt,dt),'profitCents')})}const peak=Math.max(100,...series.map(x=>Math.abs(x.n)));
-return commandHero(l,{operations:es.length})+
-'<section class="glass panel"><div class="panel-head"><div><h2>الفترة المالية التفاعلية</h2><p>من يوم ليوم، شهر كامل، أو الدورة الحالية</p></div>'+badge(prettyDate(filter.from)+' ← '+prettyDate(filter.to))+'</div>'+dateRangeForm('dash',filter.from,filter.to,'تطبيق التاريخ')+rangeChips()+'</section>'+
-'<div class="notice success">الدورة المفتوحة: <strong>'+prettyDate(nowCycle.start)+' ← '+prettyDate(nowCycle.end)+'</strong> · رأس المال عند بداية الفترة '+money(l.openingCapitalCents)+' · التغير '+signed(l.capitalChangeCents)+' · عند نهايتها '+money(l.closingCapitalCents)+'</div>'+
-(getUi().quickActions?'<div class="dashboard-favorite">'+controlLink(getUi().favorite,'فتح اختصارك المفضل · '+FAVORITES[getUi().favorite][0],'اختصار محفوظ من مركز الإعدادات',FAVORITES[getUi().favorite][1],ACCENTS[getUi().accent])+'</div>':'')+
-'<div class="grid metrics">'+metric('رأس المال بنهاية الفترة',money(l.closingCapitalCents),'الرصيد الافتتاحي + الحركات','wallet','#c493ff','capital')+metric('صافي الربح',signed(l.profitCents),'المبيعات والإيداعات والرواتب والمصاريف','chart','#e8c378','profit')+metric('المبيعات',money(sales),'جرد موقع الشحن','cart','#6be7b0','sales')+metric('المشتريات',money(cost),'جرد موقع الشحن','receipt','#ef92b1','purchases')+metric('ربح سحب الرواتب',signed(salaries),'بعد خصم عمولة شام كاش بالدولار','briefcase','#71d2f9','salary')+metric('ربح الإيداعات',signed(deposits),'الربح فقط وليس كامل المبلغ','deposit','#d9a1f7','deposit')+metric('المصاريف',money(expense),'مصاريف مسجّلة بالفترة','receipt','#ff9d9d','expense')+metric('الديون المتبقية للموقع',money(rec),'الديون المسجلة حتى نهاية الفترة','debt','#80e2b7','debt')+metric('الديون المتبقية على الموقع',money(pay),'الديون المسجلة حتى نهاية الفترة','debt','#ffc0a0','debt')+'</div>'+(getUi().smartInsights?dashboardIntelligence(l,{sales,cost,salaries,deposits,expense,operations:es.length,receivables:rec,payables:pay}):'')+
-'<div class="columns"><div>'+panel('آخر الحركات المالية',table(['التاريخ','المصدر','الحركة','أثر رأس المال','أثر الربح'],latest.map(m=>[escape(prettyDate(m.date)),escape(m.source),escape(m.label),'<span class="'+(m.capitalCents>=0?'positive':'negative')+'">'+signed(m.capitalCents)+'</span>','<span class="'+(m.profitCents>=0?'positive':'negative')+'">'+signed(m.profitCents)+'</span>'])),`<button type="button" class="btn" data-page="audit">عرض الجرد الشامل</button>`)+
- panel('الأرباح في آخر 7 أيام من الفترة','<div class="bars">'+series.map(s=>'<div class="bar-slot"><strong class="'+(s.n<0?'negative':'positive')+'">'+signed(s.n)+'</strong><div class="bar '+(s.n<0?'minus':'')+'" style="--h:'+Math.max(3,Math.abs(s.n)/peak*145)+'px"></div><small>'+escape(s.date.slice(5))+'</small></div>').join('')+'</div>')+'</div><div>'+(getUi().quickActions?panel('اختصارات العمل',sectionActions([['charge','إضافة جرد موقع الشحن','cart','#ba82ff'],['salary','جرد سحب الرواتب','briefcase','#75d1f7'],['deposits','إضافة إيداع','deposit','#7de2b5'],['audit','جرد شامل','database','#f3ca8b'],['receivable','ديون للموقع','debt','#82eac3'],['expenses','المصاريف','receipt','#f7a1b6']])):'')+'</div></div>'}
+/* Screenshot-inspired Finance Pro dashboard. No fabricated orders or revenue: every KPI and chart reads the real ledger. */
+function dashboardPeriodPoints(mode){
+ const end=filter.to||E.localToday();
+ const ranges=[];
+ if(mode==='month'){
+  const endDate=E.parseDate(end);
+  for(let i=5;i>=0;i--){
+   const d=new Date(endDate.getFullYear(),endDate.getMonth()-i,1),yy=d.getFullYear(),mm=String(d.getMonth()+1).padStart(2,'0');
+   const first=yy+'-'+mm+'-01',last=E.localToday(new Date(yy,d.getMonth()+1,0));
+   const from=filter.from&&filter.from>first?filter.from:first;
+   const to=filter.to&&filter.to<last?filter.to:last;
+   if(from<=to)ranges.push({label:mm+'/'+String(yy).slice(-2),from,to});
+  }
+ }else{
+  for(let i=6;i>=0;i--){
+   const date=E.plusDays(end,-i);
+   if((!filter.from||date>=filter.from)&&(!filter.to||date<=filter.to))ranges.push({label:date.slice(5).replace('-','/'),from:date,to:date});
+  }
+ }
+ return ranges.map(r=>{
+  const data=E.entriesIn(st,r.from,r.to);
+  const sales=sum(data.filter(x=>x.kind==='charge').map(x=>x.data),'salesCents');
+  const net=E.ledger(st,r.from,r.to).profitCents;
+  return {...r,sales,profit:net};
+ });
+}
+function graphCurve(points){
+ if(!points.length)return '';
+ if(points.length===1)return `M${points[0][0].toFixed(2)},${points[0][1].toFixed(2)}`;
+ let out=`M${points[0][0].toFixed(2)},${points[0][1].toFixed(2)}`;
+ for(let i=0;i<points.length-1;i++){
+  const p=points[i],next=points[i+1],dx=(next[0]-p[0])*.42;
+  out+=` C${(p[0]+dx).toFixed(2)},${p[1].toFixed(2)} ${(next[0]-dx).toFixed(2)},${next[1].toFixed(2)} ${next[0].toFixed(2)},${next[1].toFixed(2)}`;
+ }
+ return out;
+}
+function dashboardTrendChart(){
+ const list=dashboardPeriodPoints(dashboardChartMode),W=710,H=270,L=59,R=23,T=19,B=38;
+ const values=list.flatMap(x=>[x.sales,x.profit]);
+ let high=Math.max(100,...values),low=Math.min(0,...values);
+ const step=Math.max(100,Math.ceil((high-low)/400)/1*100);
+ high=Math.ceil(high/step)*step;low=Math.floor(low/step)*step;
+ if(high===low)high+=step;
+ const yOf=c=>T+(high-c)/(high-low)*(H-T-B);
+ const xOf=i=>L+(list.length===1?(W-L-R)/2:(W-L-R)*i/Math.max(1,list.length-1));
+ const salesPts=list.map((d,i)=>[xOf(i),yOf(d.sales)]),profitPts=list.map((d,i)=>[xOf(i),yOf(d.profit)]);
+ const salesPath=graphCurve(salesPts),profitPath=graphCurve(profitPts);
+ const floorY=yOf(0);
+ const fillPath=salesPts.length>1?salesPath+` L${salesPts.at(-1)[0].toFixed(2)},${floorY.toFixed(2)} L${salesPts[0][0].toFixed(2)},${floorY.toFixed(2)} Z`:'';
+ const guide=Array.from({length:5},(_,i)=>{
+  const value=high-(high-low)*i/4,y=yOf(value);
+  const txt=value===0?'$0':(value<0?'−':'')+'$'+Math.abs(value/100).toLocaleString('en-US',{maximumFractionDigits:0});
+  return `<line x1="${L}" y1="${y.toFixed(2)}" x2="${W-R}" y2="${y.toFixed(2)}" stroke="#756593" stroke-opacity=".16" stroke-dasharray="4 7"/><text x="${L-11}" y="${(y+4).toFixed(2)}" font-size="11" fill="#8f879e" text-anchor="end">${txt}</text>`;
+ }).join('');
+ const labels=list.map((r,i)=>`<text x="${xOf(i).toFixed(2)}" y="${H-9}" text-anchor="middle" fill="#aea5c1" font-size="11">${r.label}</text>`).join('');
+ const points=salesPts.map(([x,y])=>`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="4.4" fill="#171125" stroke="#bc71ff" stroke-width="2.8"/>`).join('');
+ const profitPoints=profitPts.map(([x,y])=>`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="3" fill="#171125" stroke="#39bddb" stroke-width="2"/>`).join('');
+ const empty=values.every(x=>x===0);
+ return '<svg class="ref-trend-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="رسم بياني فعلي للمبيعات وصافي الربح خلال '+(dashboardChartMode==='week'?'أيام الفترة':'أشهر الفترة')+'">'+
+ '<defs><linearGradient id="refAreaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#9b4cea" stop-opacity=".43"/><stop offset="100%" stop-color="#7034c2" stop-opacity=".035"/></linearGradient></defs>'+
+ guide+labels+(fillPath?`<path d="${fillPath}" fill="url(#refAreaFill)"/>`:'')+
+ (salesPts.length>1?`<path d="${salesPath}" stroke="#aa5ef1" stroke-width="3.2" stroke-linecap="round" fill="none"/>`:'')+
+ (profitPts.length>1?`<path d="${profitPath}" stroke="#38bcd7" stroke-width="2.3" stroke-dasharray="6 7" stroke-linecap="round" fill="none"/>`:'')+
+ (empty?'':points+profitPoints)+
+ '</svg>'+(empty?'<div class="ref-chart-empty">ما في حركات مالية ضمن الفترة المحددة بعد</div>':'');
+}
+function dashboardProfitDonut({charge,salaries,deposits}){
+ const values=[Math.max(0,charge),Math.max(0,salaries),Math.max(0,deposits)],total=values.reduce((a,b)=>a+b,0);
+ const labels=['ربح موقع الشحن','ربح سحب الرواتب','ربح الإيداعات'];
+ const palette=['#ac5cf0','#29bad8','#29ca98'];
+ let position=0;
+ const stops=values.map((value,i)=>{
+  if(!value)return '';
+  const a=position/total*100;position+=value;const b=position/total*100;
+  return `${palette[i]} ${a.toFixed(3)}% ${b.toFixed(3)}%`;
+ }).filter(Boolean);
+ const bg=total?`conic-gradient(${stops.join(',')})`:'conic-gradient(#443359 0 30%,#2e2440 30% 66%,#312444 66% 100%)';
+ return `<section class="ref-card ref-donut-card"><div class="ref-card-heading"><h2>توزيع مصادر الربح</h2><small>الأرباح الموجبة المسجلة حسب نوع العملية</small></div><div class="ref-donut-wrap"><div class="ref-donut" style="background:${bg}" role="img" aria-label="${total?'إجمالي الربح من المصادر الموجبة '+money(total):'لا توجد أرباح مسجلة'}"><div><small>إجمالي المصادر</small><strong>${total?money(total):'—'}</strong><small>${total?'100% من الأرباح الموجبة':'لا توجد بيانات'}</small></div></div></div><div class="ref-donut-legend">${labels.map((label,i)=>`<div><span class="ref-dot" style="background:${palette[i]}"></span><span>${label}</span><strong>${money(values[i])}</strong></div>`).join('')}</div><p class="ref-data-note">المصاريف والخسائر تظهر بصافي الربح، ولا تعتبر جزءاً من توزيع مصادر الربح الموجبة.</p></section>`;
+}
+function dashboardRefKpi(label,value,sub,iconName,tone,detail,chip){
+ return '<button class="ref-card ref-kpi ref-kpi-'+tone+'" type="button" data-detail="'+detail+'"><div class="ref-kpi-head"><div><small>'+label+'</small><strong class="ref-kpi-value">'+value+'</strong></div><span class="ref-kpi-icon">'+icon(iconName)+'</span></div><div class="ref-kpi-foot"><span class="ref-kpi-chip">'+chip+'</span><small>'+sub+'</small></div></button>';
+}
+function dashboardRefPage(){
+ const l=dashRange(),es=entries(filter.from,filter.to),moves=getMovements();
+ const charges=es.filter(x=>x.kind==='charge'),salaries=es.filter(x=>x.kind==='salary'),deposits=es.filter(x=>x.kind==='deposit');
+ const sales=sum(charges.map(x=>x.data),'salesCents'),cost=sum(charges.map(x=>x.data),'costCents');
+ const salaryProfit=sum(salaries,'profitCents'),depositProfit=sum(deposits,'profitCents');
+ const chargeProfit=sales-cost,expenses=sum(es.filter(x=>x.kind==='expense').map(x=>x.data),'amountCents');
+ const net=l.profitCents;
+ const dateLabel=filter.from&&filter.to?prettyDate(filter.from)+' — '+prettyDate(filter.to):'جميع السجلات';
+ const positive=net>0,negative=net<0;
+ const latest=moves.slice(0,10);
+ const localSources={charge:'موقع الشحن',salary:'سحب الرواتب',deposit:'الإيداعات',expense:'المصاريف',capital:'رأس المال',payable_create:'ديون على الموقع',repayment:'تسديد دين',debt_waiver:'إسقاط دين'};
+ return '<div class="ref-dashboard">'+
+ '<header class="ref-dashboard-head"><div class="ref-dashboard-intro"><div class="ref-overline"><span class="ref-online-dot"></span> MAX CARD · FINANCIAL OVERVIEW</div><h1>نظرة عامة على الأعمال</h1><p>مرحباً، هنا ملخص أدائك المالي وجميع عمليات الجرد المسجلة خلال الفترة.</p></div><div class="ref-dashboard-actions"><button type="button" class="ref-action ref-action-main" data-action="ref-new">'+icon('plus')+'عملية جديدة</button><button type="button" class="ref-action ref-action-secondary" data-action="print">'+icon('download')+'تصدير التقرير</button></div></header>'+
+ '<div class="ref-kpi-grid">'+
+ dashboardRefKpi('إجمالي مبيعات الشحن',money(sales),'موقع الشحن','cart','purple','sales','إجمالي الفترة')+
+ dashboardRefKpi('صافي الربح',signed(net),'بعد المصاريف والعمولات','chart',negative?'pink':'green','profit',positive?'ربح محقق':negative?'خسارة مسجلة':'قيد المتابعة')+
+ dashboardRefKpi('أرباح سحب الرواتب',signed(salaryProfit),'المزود للعرض فقط','briefcase','amber','salary',salaries.length+' عمليات')+
+ dashboardRefKpi('رأس المال بنهاية الفترة',money(l.closingCapitalCents),'يشمل تغيّرات رأس المال','wallet','cyan','capital','الرصيد المحاسبي')+
+ '</div>'+
+ '<div class="ref-analytics">'+
+ '<section class="ref-card ref-line-card"><div class="ref-card-heading ref-line-title"><div><h2>تحليل المبيعات والأرباح</h2><small>مقارنة المبيعات مع صافي الربح حسب سجلاتك الفعلية</small></div><div class="ref-chart-tabs" role="group" aria-label="تغيير فترة المخطط"><button type="button" data-chart-period="week" class="'+(dashboardChartMode==='week'?'active':'')+'" aria-pressed="'+(dashboardChartMode==='week')+'">أسبوعي</button><button type="button" data-chart-period="month" class="'+(dashboardChartMode==='month'?'active':'')+'" aria-pressed="'+(dashboardChartMode==='month')+'">شهري</button></div></div><div class="ref-chart-legend"><span><i class="ref-legend-swatch" style="--legend:#b16af3"></i>مبيعات موقع الشحن ($)</span><span><i class="ref-legend-swatch" style="--legend:#36bfdb"></i>صافي الأرباح ($)</span></div><div class="ref-chart-canvas">'+dashboardTrendChart()+'</div></section>'+
+ dashboardProfitDonut({charge:chargeProfit,salaries:salaryProfit,deposits:depositProfit})+'</div>'+
+ '<section class="ref-card ref-filter"><div class="ref-filter-head"><div><h2>'+icon('calendar')+' الفترة المالية المحددة</h2><p>غيّر التاريخ أو اختَر فترة سريعة؛ جميع البطاقات والرسوم تتحدث حسب السجلات.</p></div><span class="ref-filter-date">'+escape(dateLabel)+'</span></div>'+dateRangeForm('dash',filter.from,filter.to,'تطبيق التاريخ')+rangeChips()+'</section>'+
+ '<div class="ref-secondary-grid">'+
+ dashboardRefKpi('المشتريات',money(cost),'مشتريات الشحن','receipt','pink','purchases','التكلفة المسجلة')+
+ dashboardRefKpi('ربح الإيداعات',signed(depositProfit),'الربح فقط وليس كامل الإيداع','deposit','green','deposit',deposits.length+' عمليات')+
+ dashboardRefKpi('المصاريف',money(expenses),'إجمالي المصاريف المسجلة','receipt','amber','expense','خصم من الأرباح')+
+ dashboardRefKpi('عدد العمليات',String(es.length),'عمليات الجرد والإيداع والمصاريف','database','cyan','profit','في الفترة المحددة')+'</div>'+
+ (getUi().smartInsights?'<div class="ref-smart-panel">'+dashboardIntelligence(l,{sales,cost,salaries:salaryProfit,deposits:depositProfit,expense:expenses,operations:es.length,receivables:0,payables:0})+'</div>':'')+
+ '<section class="ref-card ref-recent"><div class="ref-card-heading ref-recent-head"><div><h2>آخر العمليات المالية</h2><small>سجل مباشر للحركات المسجلة في الفترة المحددة</small></div><button type="button" class="ref-action ref-action-secondary" data-page="audit">عرض السجل الكامل '+icon('eye')+'</button></div>'+table(['التاريخ','القسم','الحركة المالية','أثر الربح','أثر رأس المال'],latest.map(m=>[prettyDate(m.date),escape(localSources[m.source]||m.source),escape(m.label),'<span class="'+(m.profitCents<0?'negative':'positive')+'">'+signed(m.profitCents)+'</span>','<span class="'+(m.capitalCents<0?'negative':'positive')+'">'+signed(m.capitalCents)+'</span>']))+'</section>'+
+ '<div class="ref-footer-links">'+sectionActions([['charge','جرد موقع الشحن','cart','#8d73ee'],['salary','سحب الرواتب','briefcase','#40c9a5'],['deposits','إضافة إيداع','deposit','#3cadca'],['receivable','ديون للموقع','debt','#e78ebc'],['capital','إدارة رأس المال','wallet','#e5b66d'],['reports','التقارير','chart','#ab72f0']])+'</div>'+
+ '<div class="ref-data-assurance">'+icon('lock')+'كل الأرقام من السجلات المحفوظة على هذا المتصفح فقط، بدون أرقام أو بيانات وهمية. تذكّر تنزيل نسخة احتياطية JSON.</div></div>';
+}
+function pageDashboard(){return dashboardRefPage()}
 function movementDetail(title,items,profit=false){const gain=sum(items.filter(x=>x.capitalCents>0),'capitalCents'),loss=sum(items.filter(x=>x.capitalCents<0),'capitalCents'),pc=sum(items,'profitCents');return '<div class="breakdown"><div><span>زيادات رأس المال</span><strong class="positive">'+signed(gain)+'</strong></div><div><span>نواقص رأس المال</span><strong class="negative">'+signed(loss)+'</strong></div><div><span>صافي الربح</span><strong class="'+(pc<0?'negative':'positive')+'">'+signed(pc)+'</strong></div></div>'+table(['التاريخ','المصدر','التفاصيل','رأس المال','الربح'],items.map(x=>[prettyDate(x.date),escape(x.source),escape(x.label),signed(x.capitalCents),signed(x.profitCents)]))}
 function showMetric(type){const typeSource={sales:['charge'],purchases:['charge'],salary:['salary'],deposit:['deposit'],expense:['expense'],debt:['payable_create','repayment','debt_waiver'],capital:null,profit:null};let arr=getMovements().filter(x=>!typeSource[type]||typeSource[type].includes(x.source));let title={sales:'تفاصيل المبيعات',purchases:'تفاصيل المشتريات',salary:'تفاصيل سحب الرواتب',deposit:'تفاصيل الإيداعات',expense:'تفاصيل المصاريف',debt:'تفاصيل حركات الديون',capital:'سجل رأس المال',profit:'تفاصيل الأرباح'}[type]||'تفاصيل العمليات';
  if(type==='sales')arr=arr.filter(x=>x.source==='charge');if(type==='purchases')arr=arr.filter(x=>x.source==='charge');
@@ -1423,7 +1678,7 @@ function formattedCounter(raw){
 }
 function fxCountUp(){
  if(!motionEnabled()||!getUi().countUp)return;
- for(const node of document.querySelectorAll('#view .metric strong')){
+ for(const node of document.querySelectorAll('#view .metric strong, #view .ref-kpi-value')){
   const raw=node.textContent.trim(),spec=formattedCounter(raw);
   if(!spec||spec.number===0||spec.number>1e12)continue;
   node.setAttribute('aria-label',raw);node.dataset.finalValue=raw;
@@ -1440,7 +1695,7 @@ function fxCountUp(){
 function animateView(){
  if(entranceObserver){entranceObserver.disconnect();entranceObserver=null}
  if(!motionEnabled())return;
- const candidates=[...document.querySelectorAll('#view .hero,#view .panel,#view .metric,#view .feature-btn,#view .control-link')].slice(0,100);
+ const candidates=[...document.querySelectorAll('#view .hero,#view .panel,#view .metric,#view .feature-btn,#view .control-link,#view .ref-card,#view .ref-kpi')].slice(0,100);
  if(typeof IntersectionObserver!=='undefined'){
   let shown=0;
   entranceObserver=new IntersectionObserver(items=>{
@@ -1468,7 +1723,7 @@ document.addEventListener('pointermove',event=>{
 document.addEventListener('pointerleave',()=>{spotlightNode?.classList.remove('fx-spotlight');spotlightNode=null});
 reducedMotionMedia?.addEventListener?.('change',()=>{spotlightNode?.classList.remove('fx-spotlight');spotlightNode=null;applyUi();});
 
-function render(){try{if(E.advanceCycles(st)>0)filter={...st.currentCycle};save()}catch(e){console.warn('Cycle update',e)}if($('#liveClock'))$('#liveClock').textContent=prettyDate(E.localToday());updateWindowStatus();document.documentElement.style.setProperty('--blur',st.settings.glass+'px');document.body.classList.toggle('scale-tight',!!st.settings.compact);document.body.classList.toggle('no-motion',!st.settings.motion);applyUi();
+function render(){document.body.classList.toggle('dashboard-reference',page==='dashboard');try{if(E.advanceCycles(st)>0)filter={...st.currentCycle};save()}catch(e){console.warn('Cycle update',e)}if($('#liveClock'))$('#liveClock').textContent=prettyDate(E.localToday());updateWindowStatus();document.documentElement.style.setProperty('--blur',st.settings.glass+'px');document.body.classList.toggle('scale-tight',!!st.settings.compact);document.body.classList.toggle('no-motion',!st.settings.motion);applyUi();
 $$('[data-page].nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const views={dashboard:pageDashboard,charge:pageCharge,salary:pageSalary,deposits:pageDeposits,expenses:pageExpenses,receivable:()=>pageDebts('receivable'),payable:()=>pageDebts('payable'),capital:pageCapital,audit:pageAudit,reports:pageReports,settings:pageSettings,help:pageHelp};$('#view').innerHTML=(views[page]||views.dashboard)();updateComputed();animateView();}
 function updateComputed(){
  if(page==='charge'&&$('#chargeNet')){const a=Number(get('chargeSales')),b=Number(get('chargeCost'));$('#chargeNet').textContent=get('chargeSales')!==''&&get('chargeCost')!==''&&Number.isFinite(a-b)?signed(Math.round((a-b)*100)):'—'}
@@ -1556,6 +1811,7 @@ function clickHandler(e){const b=e.target.closest('button,[data-action]');if(!b)
  if(b.hasAttribute('data-page')){go(b.dataset.page);return}
  if(b.id==='sitesToggle'){toggleMenu('sites');return}if(b.id==='debtsToggle'){toggleMenu('debts');return}
  if(b.dataset.preset){preset(b.dataset.preset);return}
+ if(b.dataset.chartPeriod){dashboardChartMode=b.dataset.chartPeriod==='month'?'month':'week';render();return}
  if(b.dataset.detail){showMetric(b.dataset.detail);return}
  if(b.dataset.depositTab){subDeposit=b.dataset.depositTab;editingId=null;render();return}
  if(b.dataset.depositMethod){const method=b.dataset.depositMethod;const arr=getMovements().filter(x=>x.source==='deposit'&&st.entries.some(e=>e.id===x.sourceId&&e.data.methodLabel===method));modal('سجل إيداعات '+method,movementDetail(method,arr),[{label:'إغلاق',run:closeModal}]);return}
@@ -1567,7 +1823,7 @@ function clickHandler(e){const b=e.target.closest('button,[data-action]');if(!b)
  if(b.dataset.year){reportYear+=Number(b.dataset.year);render();return}
  if(b.dataset.archive){const c=st.cycles.find(x=>x.id===b.dataset.archive);if(c){filter={from:c.start,to:c.end};go('audit')}return}
  if(b.dataset.removeCurrency){const code=b.dataset.removeCurrency;if(st.entries.some(e=>e.kind==='deposit'&&e.data.currency===code))return notify('العملة مستخدمة في عمليات مالية ولا يمكن حذفها',true);ask('إزالة عملة','حذف '+code+' من الخيارات؟',()=>{st.settings.currencies=st.settings.currencies.filter(x=>x.code!==code);save();render()});return}
- switch(b.dataset.action){case 'reset-ui':ask('إعادة ضبط شكل الواجهة','سيتم إعادة المظهر والخطوط والتخصيصات الافتراضية فقط، دون حذف أي سجل مالي.',()=>{st.settings.ui={...UI_PRESETS};save();render();notify('تمت استعادة مظهر الواجهة')});break;case 'backup':backup();break;case 'csv':exportCsv();break;case 'print':printReport();break;case 'cancel-edit':editingId=null;render();break;case 'close-cycle':ask('إغلاق الجرد المالي','هل تؤكد إغلاق دورة '+prettyDate(st.currentCycle.start)+' إلى '+prettyDate(st.currentCycle.end)+' نهائياً؟ لن تستطيع تعديل سجلاتها مباشرة.',()=>{const end=st.currentCycle.end;transact(()=>E.closeCycle(st,E.localToday(),true));filter={...st.currentCycle};notify('تم إغلاق الدورة وأرشفتها')});break;}
+ switch(b.dataset.action){case 'ref-new':modal('تسجيل حركة مالية جديدة','<div class="ref-new-hint">اختَر نوع العملية اللي بدك تسجلها؛ الحسابات تُحفظ بعد تأكيد النموذج فقط.</div>',[{label:'جرد موقع الشحن',primary:true,run:()=>{closeModal();go('charge')}},{label:'سحب الرواتب',run:()=>{closeModal();go('salary')}},{label:'إيداع جديد',run:()=>{closeModal();go('deposits')}},{label:'إغلاق',run:closeModal}]);break;case 'reset-ui':ask('إعادة ضبط شكل الواجهة','سيتم إعادة المظهر والخطوط والتخصيصات الافتراضية فقط، دون حذف أي سجل مالي.',()=>{st.settings.ui={...UI_PRESETS};save();render();notify('تمت استعادة مظهر الواجهة')});break;case 'backup':backup();break;case 'csv':exportCsv();break;case 'print':printReport();break;case 'cancel-edit':editingId=null;render();break;case 'close-cycle':ask('إغلاق الجرد المالي','هل تؤكد إغلاق دورة '+prettyDate(st.currentCycle.start)+' إلى '+prettyDate(st.currentCycle.end)+' نهائياً؟ لن تستطيع تعديل سجلاتها مباشرة.',()=>{const end=st.currentCycle.end;transact(()=>E.closeCycle(st,E.localToday(),true));filter={...st.currentCycle};notify('تم إغلاق الدورة وأرشفتها')});break;}
 }
 document.addEventListener('click',clickHandler);
 document.addEventListener('submit',e=>{if(e.target?.dataset.form){e.preventDefault();submitForm(e.target)}});
