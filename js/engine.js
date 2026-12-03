@@ -1,4 +1,3 @@
-
 /* MAX CARD FINANCE PRO - pure, deterministic accounting core.  No external dependencies. */
 (function (global) {
 'use strict';
@@ -13,6 +12,26 @@ function cents(n,{allowZero=true,allowNegative=false,max=1e10}={}){if(n===''||n=
 function positive(n,max=1e12){const v=Number(n);if(n===''||n===null||n===undefined||!Number.isFinite(v)||v<=0||v>max)throw Error('المبلغ أو سعر الصرف غير صالح');return v}
 function nonNegative(n,max=1e10){const v=Number(n);if(n===''||n===null||n===undefined||!Number.isFinite(v)||v<0||v>max)throw Error('المبلغ غير صالح');return v}
 function percent(n){const v=nonNegative(n,100);return v}
+
+/* New percentage-based salary withdrawal settlement.
+   Provider fee = withdrawal * provider commission %.
+   Site commission = withdrawal * profit commission %.
+   Net = site fee - provider fee - fixed USD Sham Cash purchase fee.
+   Round each actual money leg to cents before netting to prevent floating drift. */
+function calculateSalary(fields){
+ const totalCents=cents(fields.total,{allowZero:false});
+ const providerPct=percent(fields.providerPct);
+ const profitPct=percent(fields.profitPct);
+ const shamCents=cents(fields.sham);
+ const providerFeeCents=Math.round(totalCents*providerPct/100);
+ const siteFeeCents=Math.round(totalCents*profitPct/100);
+ const beforeShamCents=siteFeeCents-providerFeeCents;
+ const netProfitCents=beforeShamCents-shamCents;
+ if(![providerFeeCents,siteFeeCents,beforeShamCents,netProfitCents].every(Number.isSafeInteger))throw Error('قيمة حساب الرواتب خارج الحدود');
+ return {totalCents,providerPct,profitPct,providerFeeCents,siteFeeCents,beforeShamCents,shamCents,netProfitCents,
+ data:{totalCents,providerPct,profitPct,providerFeeCents,siteFeeCents,beforeShamCents,shamCents}};
+}
+
 function id(){return (global.crypto?.randomUUID?.()||('mc'+Date.now()+Math.random().toString(16).slice(2)))}
 function makeState(start=localToday()){const ym=start.slice(0,7);const y=Number(ym.slice(0,4)),m=Number(ym.slice(5));return {schema:VERSION,createdAt:isoNow(),startingCapitalCents:DEFAULT_CAPITAL,currentCycle:{start:ym+'-01',end:localToday(new Date(y,m,0))},cycles:[],entries:[],debts:[],movements:[],audit:[],settings:{currencies:[{code:'JOD',name:'دينار أردني'},{code:'EGP',name:'جنيه مصري'},{code:'IQD',name:'دينار عراقي'},{code:'LBP',name:'ليرة لبنانية'}],reminderHour:1,defaultSiteFee:3,glass:16,compact:false,motion:true}}}
 function assertDate(s,now=localToday()){parseDate(s);if(s>now)throw Error('لا يمكن تسجيل عملية بتاريخ مستقبلي')}
@@ -22,7 +41,7 @@ function audit(st,action,entity,entityId,date,message,before=null,after=null){st
 function movement(st,source,sourceId,date,label,profitCents,capitalCents,meta={}){const obj={id:id(),source,sourceId,date,label,profitCents,capitalCents,meta,createdAt:isoNow(),voided:false};st.movements.push(obj);return obj}
 function addEntry(st,kind,date,fields){assertWritable(st,date);let data,profit=0,capital=0,label='';
  if(kind==='charge'){const salesCents=cents(fields.sales,{allowZero:true}),costCents=cents(fields.cost,{allowZero:true});if(salesCents+costCents<=0)throw Error('أدخل مبيعات أو مشتريات');profit=salesCents-costCents;capital=profit;data={salesCents,costCents,note:String(fields.note||'').slice(0,200)};label='جرد موقع الشحن';}
- else if(kind==='salary'){const totalCents=cents(fields.total,{allowZero:false}),providerCents=cents(fields.provider),ownerCents=cents(fields.owner),shamCents=cents(fields.sham);if(providerCents>totalCents||ownerCents>totalCents)throw Error('مبلغ المزود أو الربح أكبر من قيمة السحب');if(Math.abs((totalCents-providerCents)-ownerCents)>1)throw Error('ربحك قبل شام كاش يجب أن يساوي مبلغ السحب ناقص مبلغ المزود');profit=ownerCents-shamCents;capital=profit;data={totalCents,providerCents,ownerCents,shamCents};label='جرد سحب الرواتب';}
+ else if(kind==='salary'){const calc=calculateSalary(fields);profit=calc.netProfitCents;capital=profit;data=calc.data;label='جرد سحب الرواتب';}
  else if(kind==='deposit'){const calc=calculateDeposit(fields);data=calc.data;profit=calc.profitCents;capital=profit;label='إيداع '+calc.data.methodLabel;}
  else if(kind==='expense'){const amountCents=cents(fields.amount,{allowZero:false});profit=-amountCents;capital=-amountCents;data={amountCents,category:String(fields.category||'عام').slice(0,80),note:String(fields.note||'').slice(0,400)};label='مصروف: '+data.category;}
  else if(kind==='capital'){const adjustmentCents=cents(fields.amount,{allowNegative:true,allowZero:false});if(adjustmentCents===0)throw Error('التعديل لا يمكن أن يكون صفراً');data={adjustmentCents,note:String(fields.note||'').slice(0,300)};capital=adjustmentCents;label=adjustmentCents>0?'إضافة رأس مال':'سحب رأس مال';}
@@ -67,8 +86,7 @@ function validateImport(st){if(!st||st.schema!==VERSION||!Array.isArray(st.entri
  for(const d of st.debts){if(!['receivable','payable'].includes(d.kind)||!Number.isSafeInteger(d.amountCents)||!Number.isSafeInteger(d.repaidCents)||!Number.isSafeInteger(d.waivedCents)||d.repaidCents+d.waivedCents>d.amountCents||!Array.isArray(d.payments)||!Array.isArray(d.waivers))throw Error('دين غير صالح')}
  parseDate(st.currentCycle.start);parseDate(st.currentCycle.end);for(const c of st.cycles){parseDate(c.start);parseDate(c.end);if(c.end<c.start||!Number.isSafeInteger(c.closingCapitalCents))throw Error('دورة مؤرشفة غير صالحة')}
  return true}
-const api={VERSION,makeState,localToday,parseDate,plusDays,diffDays,cents,round,positive,percent,addEntry,calculateDeposit,replaceEntry,voidEntry,addDebt,remainingDebt,repayDebt,waiveDebt,entriesIn,movementsIn,ledger,capitalAsOf,closeCycle,advanceCycles,setCycle,monthSummary,isArchived,assertWritable,validateImport,id};
+const api={VERSION,makeState,localToday,parseDate,plusDays,diffDays,cents,round,positive,percent,calculateSalary,addEntry,calculateDeposit,replaceEntry,voidEntry,addDebt,remainingDebt,repayDebt,waiveDebt,entriesIn,movementsIn,ledger,capitalAsOf,closeCycle,advanceCycles,setCycle,monthSummary,isArchived,assertWritable,validateImport,id};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 global.MCFinance=api;
 })(typeof window!=='undefined'?window:globalThis);
-

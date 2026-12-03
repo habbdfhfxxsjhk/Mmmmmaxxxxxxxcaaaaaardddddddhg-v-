@@ -1,13 +1,30 @@
-# MAX CARD FINANCE PRO
+# MAX CARD FINANCE PRO — Windows Workspace
 
 [دليل التشغيل بالعربية](README_AR.md)
 
-The entrypoint `index.html` is a self-contained Arabic RTL accounting UI (CSS and JavaScript inlined to prevent blank screens from missing assets). Source copies are in `css/` and `js/`. No build step is required.
+Arabic RTL financial audit app built as a single self-contained `index.html` with an interactive Windows 11-inspired shell, taskbar, Start-style launcher, and working window controls. CSS and JS source copies also live in `css/` and `js/`, but the main entrypoint does not load them externally.
 
-Includes date-filtered dashboard, charging and salary withdrawal audit, deposits, expenses, debts, capital movements, archived cycles, monthly reports, CSV, browser PDF and JSON backup.
+## Salary withdrawal settlement
 
-Run: `node tests/finance.test.cjs && node tests/check-files.cjs`
+Inputs: date, withdrawal amount (USD), provider commission **%**, site profit commission **%**, Sham Cash USD purchase fee **in fixed USD**.
 
-Publish using repository Settings > Pages > GitHub Actions (existing `.github/workflows/pages.yml`).
+Net = round(site commission in cents) − round(provider commission in cents) − fixed Sham Cash fee in cents.
 
-**Safety:** Browser-only localStorage; no server database, cross-device sync, strong tamper-proof audit locking or automatic off-device backup. Use test data until independently verified. Do not commit private accounting data to this public repository.
+Example: $100 × (7% − 3%) − $2 = **$2 net profit**. The result is posted once to profit and accounting capital, with detailed immutable event history for archived cycles at the application level. Legacy records remain readable without changing their historical figures.
+
+## Other features
+
+Date-filtered dashboard; charging audit; deposits in Syrian Pound, Sham Cash USD, USDT and user-defined currencies; expense ledger; receivables/payables with partial repayments; capital movements; archived periods; monthly comparison; CSV and print-to-PDF reports; JSON backup/restore.
+
+## Checks
+
+```bash
+node tests/finance.test.cjs
+node tests/check-files.cjs
+```
+
+## Deploy
+
+GitHub Settings → Pages → Source **GitHub Actions**, push to `main`. The existing `.github/workflows/pages.yml` handles deployment.
+
+**Caution:** Browser localStorage only. No server database, multi-device sync, or tamper-proof security. Back up JSON frequently and never commit private accounting data to public GitHub. The Windows look is a web simulation, not a native operating system.
