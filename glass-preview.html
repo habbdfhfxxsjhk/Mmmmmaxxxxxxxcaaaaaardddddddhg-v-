@@ -184,7 +184,7 @@ body:before{content:'';pointer-events:none;position:fixed;inset:0;background:lin
 (()=>{'use strict';
 const root=document.getElementById('mc-preview');if(root.dataset.ready)return;root.dataset.ready='1';
 const $=id=>root.querySelector('#'+id);const q=sel=>root.querySelector(sel);const qa=sel=>[...root.querySelectorAll(sel)];
-const todayDate=new Date();function dayISO(shift=0){const d=new Date(todayDate.getFullYear(),todayDate.getMonth(),todayDate.getDate()+shift);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function dayISO(shift=0){const todayDate=new Date();const d=new Date(todayDate.getFullYear(),todayDate.getMonth(),todayDate.getDate()+shift);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function shortDate(date){const p=date.split('-');return p[2]+'/'+p[1]}
 const usd=v=>'$'+(Number(v)||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});const fmtSigned=v=>(v>=0?'+':'−')+usd(Math.abs(v));const clean=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let inventory=[],deposits=[],debts=[],salaryAudits=[],closed=new Set(),debtKind='receivable',archivedCycles=[],cycle=null;let reportPeriod='week',activeDetail='profit',detailMethod='USDT';const tones={sales:'#7ee8b6',cost:'#ffaa8b',profit:'#e9c785',capital:'#bc8cff',cyan:'#7cc6ec',expense:'#f795af'};
@@ -311,7 +311,9 @@ const latest=[
 ...a.inventory.map(r=>({id:r.id,date:r.date,profit:r.sales-r.cost,label:r.note||'جرد الشحن'})),
 ...a.salaries.map(r=>({id:r.id,date:r.date,profit:r.netProfit,label:'سحب الرواتب'})),
 ...a.deposits.map(r=>({id:r.id,date:r.date,profit:r.profit,label:'إيداع '+r.wallet})),
-...a.debts.map(r=>({id:r.id,date:r.date,profit:r.kind==='payable'?-r.amount:0,label:r.kind==='receivable'?'دين للموقع: '+r.name:'دين على الموقع: '+r.name}))
+...a.debts.map(r=>({id:r.id,date:r.date,profit:r.kind==='payable'?-r.amount:0,label:r.kind==='receivable'?'دين للموقع: '+r.name:'دين على الموقع: '+r.name})),
+...debts.flatMap(d=>(d.payments||[]).filter(p=>dashInRange(p.date)).map(p=>({id:p.id||d.id,date:p.date,profit:d.kind==='receivable'?p.amount:0,label:d.kind==='receivable'?'استلام تسديد من '+d.name:'تسديد دين على الموقع: '+d.name}))),
+...debts.filter(d=>d.waived>0&&d.closedAt&&dashInRange(d.closedAt)).map(d=>({id:d.id,date:d.closedAt,profit:0,label:'إسقاط باقي دين: '+d.name}))
 ].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).slice(0,8);
 $('recentTable').innerHTML=latest.length?'<table><thead><tr><th>التاريخ</th><th>العملية</th><th>أثرها</th></tr></thead><tbody>'+
 latest.map(r=>'<tr><td>'+clean(r.date)+'</td><td>'+clean(r.label)+'</td><td class="'+(r.profit<0?'negative':'positive')+'">'+fmtSigned(r.profit)+'</td></tr>').join('')+'</tbody></table>':'<div class="empty">لا يوجد سجلات بالفترة المختارة</div>';
@@ -368,7 +370,7 @@ function resetDepositEdit(){editingDepositId=null;$('depositEditorTitle').textCo
 $('depositCancelEdit').addEventListener('click',resetDepositEdit);
 function editDeposit(id){
 const r=deposits.find(d=>String(d.id)===String(id));if(!r)return;
-if(closed.has(r.date)){toast('اليوم مؤرشف ولا يمكن تعديله من المعاينة');return}
+if(closed.has(r.date)||archivedDate(r.date)){toast('الإيداع بدورة مقفلة، لا يمكن تعديله مباشرة');return}
 editingDepositId=r.id;$('depDate').value=r.date;$('depType').value=r.type||'usdt';$('depMode').value=r.mode||'percent';
 if(r.currencyCode&&currencies.some(c=>c.code===r.currencyCode))$('depCurrency').value=r.currencyCode;
 for(const [id,value] of Object.entries({depAmount:r.originalAmount,depRate:r.rate,depSiteRate:r.siteRate,depBuyRate:r.buyRate,depSiteFee:r.siteFee,depProviderFee:r.providerFee,depUsdtRate:r.usdtRate})){if(value!==null&&value!==undefined)$(id).value=value}
@@ -386,7 +388,7 @@ function filteredDeposits(from,to){return deposits.filter(r=>(!from||r.date>=fro
 function renderDepositReview(){
 const rows=filteredDeposits($('reviewFrom').value,$('reviewTo').value);
 $('depositReviewTable').innerHTML=rows.length?'<table><thead><tr><th>التاريخ</th><th>طريقة الإيداع</th><th>المبلغ المستلم</th><th>المعادل USD</th><th>الربح</th><th>تعديل</th></tr></thead><tbody>'+
-rows.map(r=>'<tr><td>'+clean(r.date)+'</td><td>'+clean(r.wallet)+'</td><td>'+Number(r.originalAmount||r.amount).toLocaleString('en-US')+' '+clean(r.currencyCode)+'</td><td>'+usd(r.amount)+'</td><td>'+fmtSigned(r.profit)+'</td><td><button type="button" class="btn soft" data-edit-deposit="'+r.id+'" '+(closed.has(r.date)?'disabled':'')+'>تعديل</button></td></tr>').join('')+'</tbody></table>':'<div class="empty">لا توجد إيداعات بالفترة المختارة</div>';
+rows.map(r=>'<tr><td>'+clean(r.date)+'</td><td>'+clean(r.wallet)+'</td><td>'+Number(r.originalAmount||r.amount).toLocaleString('en-US')+' '+clean(r.currencyCode)+'</td><td>'+usd(r.amount)+'</td><td>'+fmtSigned(r.profit)+'</td><td><button type="button" class="btn soft" data-edit-deposit="'+r.id+'" '+(closed.has(r.date)||archivedDate(r.date)?'disabled':'')+'>تعديل</button></td></tr>').join('')+'</tbody></table>':'<div class="empty">لا توجد إيداعات بالفترة المختارة</div>';
 }
 $('reviewApply').addEventListener('click',renderDepositReview);
 $('depositReviewTable').addEventListener('click',e=>{const b=e.target.closest('[data-edit-deposit]');if(b)editDeposit(b.dataset.editDeposit)});
@@ -477,7 +479,9 @@ const records=[
 ...inventory.map(r=>({id:r.id,date:r.date,kind:'charge',source:'موقع الشحن',detail:r.note||'جرد مشتريات ومبيعات',input:r.sales,cost:r.cost,profit:r.sales-r.cost,archived:false})),
 ...salaryAudits.map(r=>({id:r.id,date:r.date,kind:'salary',source:'موقع سحب الرواتب',detail:'السحب '+usd(r.total)+' · المزود '+usd(r.provider)+' · عمولة شام '+usd(r.shamFee),input:r.total,cost:r.provider,profit:r.netProfit,archived:false})),
 ...deposits.map(r=>({id:r.id,date:r.date,kind:'deposit',source:'إيداع / '+r.wallet,detail:'المستلم '+Number(r.originalAmount||r.amount).toLocaleString('en-US',{maximumFractionDigits:4})+' '+(r.currencyCode||'USD'),input:r.amount,cost:null,profit:r.profit,archived:false})),
-...debts.map(r=>({id:r.id,date:r.date||'',kind:'debt',source:r.kind==='receivable'?'دين للموقع':'دين على الموقع',detail:r.name+' · المتبقي '+usd(r.amount-r.paid),input:r.amount,cost:null,profit:null,archived:false}))
+...debts.map(r=>({id:r.id,date:r.date||'',kind:'debt',source:r.kind==='receivable'?'تسجيل دين للموقع':'تسجيل دين على الموقع',detail:r.name+' · المبلغ '+usd(r.amount),input:r.amount,cost:null,profit:null,archived:archivedDate(r.date)})),
+...debts.flatMap(r=>(r.payments||[]).map(p=>({id:p.id||r.id,date:p.date||r.date,kind:'debt',source:r.kind==='receivable'?'استلام تسديد دين للموقع':'تسديد دين على الموقع',detail:r.name+' · دفعة '+usd(p.amount),input:p.amount,cost:null,profit:null,archived:archivedDate(p.date||r.date)}))),
+...debts.filter(r=>r.waived>0).map(r=>({id:r.id,date:r.closedAt||r.date,kind:'debt',source:'إسقاط باقي دين',detail:r.name+' · إسقاط '+usd(r.waived)+' دون حركة نقدية',input:r.waived,cost:null,profit:null,archived:archivedDate(r.closedAt||r.date)}))
 ];
 return records.sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.id-a.id);
 }
@@ -493,7 +497,7 @@ $('globalAuditCount').textContent=filtered.length+' سجلات';
 $('globalAuditTable').innerHTML=filtered.length?'<table class="global-history"><thead><tr><th>التاريخ</th><th>القسم</th><th>العملية</th><th>المبلغ الأساسي</th><th>المشتريات/المزود</th><th>الأثر على الربح</th></tr></thead><tbody>'+filtered.map(r=>'<tr><td>'+clean(r.date||'غير محدد')+'</td><td>'+clean(r.source)+'</td><td>'+clean(r.detail)+'</td><td>'+usd(r.input)+'</td><td>'+(r.cost===null?'—':usd(r.cost))+'</td><td class="'+(r.profit===null?'muted':r.profit>=0?'positive':'negative')+'">'+(r.profit===null?'ليس ربحاً':fmtSigned(r.profit))+'</td></tr>').join('')+'</tbody></table>':'<div class="empty">لا توجد عمليات في هذه الفترة أو التصنيف</div>';
 }
 function updateAuditInputs(){ $('globalFrom').value=auditFilter.from;$('globalTo').value=auditFilter.to;$('globalKind').value=auditFilter.kind;renderGlobalAudit()}
-function setAuditPeriod(days,months){const d=new Date(todayDate.getFullYear(),todayDate.getMonth(),todayDate.getDate());const from=new Date(d);if(days){from.setDate(from.getDate()-days+1)}else{from.setMonth(from.getMonth()-months);from.setDate(from.getDate()+1)}
+function setAuditPeriod(days,months){const todayDate=new Date();const d=new Date(todayDate.getFullYear(),todayDate.getMonth(),todayDate.getDate());const from=new Date(d);if(days){from.setDate(from.getDate()-days+1)}else{from.setMonth(from.getMonth()-months);from.setDate(from.getDate()+1)}
 const iso=dt=>[dt.getFullYear(),String(dt.getMonth()+1).padStart(2,'0'),String(dt.getDate()).padStart(2,'0')].join('-');
 auditFilter.from=iso(from);auditFilter.to=iso(d);updateAuditInputs()}
 $('globalAuditForm').addEventListener('submit',e=>{e.preventDefault();const from=$('globalFrom').value,to=$('globalTo').value;if(from&&to&&from>to){toast('تاريخ البداية لازم يكون قبل النهاية');return}auditFilter={from,to,kind:$('globalKind').value};qa('[data-history-days],[data-history-months]').forEach(b=>b.setAttribute('aria-pressed','false'));renderGlobalAudit()});
@@ -567,7 +571,11 @@ restorePacket(p);refreshCurrencies();resetDepositEdit();closePastCycles();render
 function renderReports(){const since=reportPeriod==='week'?dayISO(-6):reportPeriod==='month'?dayISO(-29):'0000-01-01';const rows=inventory.filter(r=>r.date>=since),salaries=salaryAudits.filter(r=>r.date>=since),sales=rows.reduce((a,r)=>a+r.sales,0),cost=rows.reduce((a,r)=>a+r.cost,0),fee=deposits.filter(r=>r.date>=since).reduce((a,r)=>a+r.profit,0),salaryProfit=salaries.reduce((a,r)=>a+r.netProfit,0);$('reportMetrics').innerHTML=metric('المبيعات',usd(sales),'الفترة المحددة','🛒',tones.sales)+metric('المشتريات',usd(cost),'الفترة المحددة','📦',tones.cost)+metric('ربح الجرد',usd(sales-cost),'قبل الإيداعات','📈',tones.profit)+metric('ربح سحب الرواتب',usd(salaryProfit),'بعد خصم عمولة شام كاش بالدولار','💵',tones.cyan)+metric('الربح الكلي',usd(sales-cost+fee+salaryProfit),'شامل سحب الرواتب والإيداعات','💎',tones.capital);$('reportTable').innerHTML=rows.length?'<table><thead><tr><th>التاريخ</th><th>الوصف</th><th>المبيعات</th><th>المشتريات</th><th>الربح</th></tr></thead><tbody>'+rows.slice().reverse().map(r=>'<tr><td>'+shortDate(r.date)+'</td><td>'+clean(r.note||'جرد')+'</td><td class="positive">'+usd(r.sales)+'</td><td class="negative">'+usd(r.cost)+'</td><td>'+fmtSigned(r.sales-r.cost)+'</td></tr>').join('')+'</tbody></table>':'<div class="empty">لا يوجد جرد لهذه الفترة</div>'}
 qa('[data-period]').forEach(b=>b.addEventListener('click',()=>{reportPeriod=b.dataset.period;qa('[data-period]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderReports()}));
 $('blurSlider').addEventListener('input',e=>{root.style.setProperty('--frost',e.target.value+'px');$('blurValue').textContent=e.target.value+'px'});$('animationToggle').addEventListener('change',e=>root.classList.toggle('fade-zero',!e.target.checked));$('compactToggle').addEventListener('change',e=>root.classList.toggle('tight',e.target.checked));$('resetDemo').addEventListener('click',()=>{if(!confirm('إعادة ضبط كل بيانات المعاينة التجريبية؟'))return;seed();archivedCycles=[];cycle=defaultCycle();try{localStorage.removeItem(STORAGE_KEY)}catch(e){}resetDepositEdit();currencies.splice(0,currencies.length,{name:'دينار أردني',code:'JOD'},{name:'جنيه مصري',code:'EGP'},{name:'دينار عراقي',code:'IQD'},{name:'ليرة لبنانية',code:'LBP'});$('depType').value='usdt';$('depMode').value='percent';$('depAmount').value='50';$('depSiteFee').value='3';$('depProviderFee').value='1';refreshCurrencies();setDepositFields();$('invDate').value=dayISO();$('salaryDate').value=dayISO();$('depDate').value=dayISO();$('salaryTotal').value='100';$('salaryProvider').value='96';$('salaryOwn').value='4';$('salarySham').value='2';salaryPreview();$('invCost').value='32';$('invSales').value='47';updateInv();render();toast('تمت إعادة ضبط بيانات المعاينة')});
-function render(){closePastCycles();renderDashboard();renderInventory();renderSalary();renderDeposits();renderDebts();renderReports();renderGlobalAudit();renderCycle();persistState();}
-hydrateState();refreshCurrencies();setDepositFields();updateInv();salaryPreview();depositPreview();render();
+function render(){closePastCycles();renderCycle();renderDashboard();renderInventory();renderSalary();renderDeposits();renderDebts();renderReports();renderGlobalAudit();persistState();}
+hydrateState();dashFilter={from:cycle.start,to:cycle.end,preset:'cycle'};$('dashFrom').value=cycle.start;$('dashTo').value=cycle.end;
+refreshCurrencies();setDepositFields();updateInv();salaryPreview();depositPreview();render();
+let lastSeenDay=dayISO();function onDayChange(){const now=dayISO();if(now!==lastSeenDay){lastSeenDay=now;render()}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)onDayChange()});
+if(typeof setInterval==='function')setInterval(onDayChange,60000);
 })();
 </script></body></html>
