@@ -1,7 +1,9 @@
+
 /* MAX CARD FINANCE PRO - browser UI for GitHub Pages. Zero runtime dependencies. */
 (function(){'use strict';
 const E=window.MCFinance,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const STORAGE='max_card_finance_pro_glass_2026_v4';
+let dashboardChartMode='week';
 let st=load(),page='dashboard',subDeposit='add',filter={from:st.currentCycle.start,to:st.currentCycle.end},auditKind='all',auditQuery='',debtHistory=false,debtFilter={from:'',to:''},selectedMethod='all',reportYear=Number(E.localToday().slice(0,4)),editingId=null;
 const icons={dashboard:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',layers:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M7 10h10m-10 5h7"/>',chevron:'<path d="m6 9 6 6 6-6"/>',cart:'<circle cx="9" cy="20" r="1"/><circle cx="19" cy="20" r="1"/><path d="M2 4h3l2.5 12h12l2.5-9H6"/>',briefcase:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12c6 4 12 4 18 0"/>',deposit:'<path d="M12 3v14m-5-5 5 5 5-5"/><path d="M4 19v2h16v-2"/>',receipt:'<path d="M5 3v18l4-3 3 3 3-3 4 3V3H5Z"/><path d="M8 8h8M8 12h8"/>',debt:'<circle cx="12" cy="12" r="9"/><path d="M8 14h8M8 10h8M12 6v12"/>',wallet:'<rect x="3" y="6" width="18" height="15" rx="2"/><path d="M3 9V5a2 2 0 0 1 2-2h13M16 13h5v5h-5a2 2 0 0 1 0-5Z"/>',database:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/>',chart:'<path d="M4 20V4M4 20h17M8 16l4-5 3 2 5-7"/>',settings:'<path d="M12 2v3m0 14v3M4.9 4.9 7 7m10 10 2.1 2.1M2 12h3m14 0h3M4.9 19.1 7 17m10-10 2.1-2.1"/><circle cx="12" cy="12" r="4"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.8c-1.3.5-1 2-1 2M12 17h.01"/>',download:'<path d="M12 3v13m-5-5 5 5 5-5M4 18v3h16v-3"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18M7 14h4"/>',plus:'<path d="M12 4v16M4 12h16"/>',minus:'<path d="M4 12h16"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',edit:'<path d="m4 18 1-5L16 2l6 6-11 11-5 1Z"/>',lock:'<rect x="5" y="10" width="14" height="12" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/>',check:'<path d="M4 12l5 5 11-11"/>',search:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',print:'<path d="M6 9V3h12v6M6 18H3v-7h18v7h-3M6 15h12v7H6Z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>',spark:'<path d="m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6Z"/>',upload:'<path d="M12 20V7m-5 5 5-5 5 5M4 4h16"/>',history:'<path d="M3 12a9 9 0 1 0 3-7M3 3v6h6M12 7v6l4 2"/>'};
 /* Lucide Icons (pinned UMD, progressive enhancement); inline SVG fallback works offline. */
@@ -138,17 +140,122 @@ function entries(from='',to='',kind=''){return E.entriesIn(st,from,to).filter(x=
 function getMovements(){return E.movementsIn(st,filter.from,filter.to).sort((a,b)=>b.date.localeCompare(a.date)||b.createdAt.localeCompare(a.createdAt))}
 function dashRange(){return E.ledger(st,filter.from,filter.to)}
 function rangeChips(){const items=[['cycle','الدورة الحالية'],['today','اليوم'],['week','آخر 7 أيام'],['month','هذا الشهر'],['all','كل السجلات']];return '<div class="mini-chips" style="margin-top:12px">'+items.map(i=>'<button type="button" class="btn" data-preset="'+i[0]+'">'+i[1]+'</button>').join('')+'</div>'}
-function pageDashboard(){const l=dashRange(),es=entries(filter.from,filter.to),sales=sum(es.filter(x=>x.kind==='charge').map(x=>x.data),'salesCents'),cost=sum(es.filter(x=>x.kind==='charge').map(x=>x.data),'costCents'),salaries=sum(es.filter(x=>x.kind==='salary'),'profitCents'),deposits=sum(es.filter(x=>x.kind==='deposit'),'profitCents'),expense=sum(es.filter(x=>x.kind==='expense').map(x=>x.data),'amountCents'),nowCycle=st.currentCycle;
-const atEnd=filter.to||E.localToday();const remAt=d=>d.date>atEnd?0:Math.max(0,d.amountCents-d.payments.filter(p=>p.date<=atEnd).reduce((a,p)=>a+p.amountCents,0)-d.waivers.filter(w=>w.date<=atEnd).reduce((a,w)=>a+w.amountCents,0));
-const rec=st.debts.filter(d=>d.kind==='receivable').reduce((v,d)=>v+remAt(d),0),pay=st.debts.filter(d=>d.kind==='payable').reduce((v,d)=>v+remAt(d),0);
-const latest=getMovements().slice(0,12);const series=[];const last=filter.to||E.localToday();for(let i=6;i>=0;i--){const dt=E.plusDays(last,-i);if((!filter.from||dt>=filter.from)&&(!filter.to||dt<=filter.to))series.push({date:dt,n:sum(E.movementsIn(st,dt,dt),'profitCents')})}const peak=Math.max(100,...series.map(x=>Math.abs(x.n)));
-return commandHero(l,{operations:es.length})+
-'<section class="glass panel"><div class="panel-head"><div><h2>الفترة المالية التفاعلية</h2><p>من يوم ليوم، شهر كامل، أو الدورة الحالية</p></div>'+badge(prettyDate(filter.from)+' ← '+prettyDate(filter.to))+'</div>'+dateRangeForm('dash',filter.from,filter.to,'تطبيق التاريخ')+rangeChips()+'</section>'+
-'<div class="notice success">الدورة المفتوحة: <strong>'+prettyDate(nowCycle.start)+' ← '+prettyDate(nowCycle.end)+'</strong> · رأس المال عند بداية الفترة '+money(l.openingCapitalCents)+' · التغير '+signed(l.capitalChangeCents)+' · عند نهايتها '+money(l.closingCapitalCents)+'</div>'+
-(getUi().quickActions?'<div class="dashboard-favorite">'+controlLink(getUi().favorite,'فتح اختصارك المفضل · '+FAVORITES[getUi().favorite][0],'اختصار محفوظ من مركز الإعدادات',FAVORITES[getUi().favorite][1],ACCENTS[getUi().accent])+'</div>':'')+
-'<div class="grid metrics">'+metric('رأس المال بنهاية الفترة',money(l.closingCapitalCents),'الرصيد الافتتاحي + الحركات','wallet','#c493ff','capital')+metric('صافي الربح',signed(l.profitCents),'المبيعات والإيداعات والرواتب والمصاريف','chart','#e8c378','profit')+metric('المبيعات',money(sales),'جرد موقع الشحن','cart','#6be7b0','sales')+metric('المشتريات',money(cost),'جرد موقع الشحن','receipt','#ef92b1','purchases')+metric('ربح سحب الرواتب',signed(salaries),'بعد خصم عمولة شام كاش بالدولار','briefcase','#71d2f9','salary')+metric('ربح الإيداعات',signed(deposits),'الربح فقط وليس كامل المبلغ','deposit','#d9a1f7','deposit')+metric('المصاريف',money(expense),'مصاريف مسجّلة بالفترة','receipt','#ff9d9d','expense')+metric('الديون المتبقية للموقع',money(rec),'الديون المسجلة حتى نهاية الفترة','debt','#80e2b7','debt')+metric('الديون المتبقية على الموقع',money(pay),'الديون المسجلة حتى نهاية الفترة','debt','#ffc0a0','debt')+'</div>'+(getUi().smartInsights?dashboardIntelligence(l,{sales,cost,salaries,deposits,expense,operations:es.length,receivables:rec,payables:pay}):'')+
-'<div class="columns"><div>'+panel('آخر الحركات المالية',table(['التاريخ','المصدر','الحركة','أثر رأس المال','أثر الربح'],latest.map(m=>[escape(prettyDate(m.date)),escape(m.source),escape(m.label),'<span class="'+(m.capitalCents>=0?'positive':'negative')+'">'+signed(m.capitalCents)+'</span>','<span class="'+(m.profitCents>=0?'positive':'negative')+'">'+signed(m.profitCents)+'</span>'])),`<button type="button" class="btn" data-page="audit">عرض الجرد الشامل</button>`)+
- panel('الأرباح في آخر 7 أيام من الفترة','<div class="bars">'+series.map(s=>'<div class="bar-slot"><strong class="'+(s.n<0?'negative':'positive')+'">'+signed(s.n)+'</strong><div class="bar '+(s.n<0?'minus':'')+'" style="--h:'+Math.max(3,Math.abs(s.n)/peak*145)+'px"></div><small>'+escape(s.date.slice(5))+'</small></div>').join('')+'</div>')+'</div><div>'+(getUi().quickActions?panel('اختصارات العمل',sectionActions([['charge','إضافة جرد موقع الشحن','cart','#ba82ff'],['salary','جرد سحب الرواتب','briefcase','#75d1f7'],['deposits','إضافة إيداع','deposit','#7de2b5'],['audit','جرد شامل','database','#f3ca8b'],['receivable','ديون للموقع','debt','#82eac3'],['expenses','المصاريف','receipt','#f7a1b6']])):'')+'</div></div>'}
+/* Screenshot-inspired Finance Pro dashboard. No fabricated orders or revenue: every KPI and chart reads the real ledger. */
+function dashboardPeriodPoints(mode){
+ const end=filter.to||E.localToday();
+ const ranges=[];
+ if(mode==='month'){
+  const endDate=E.parseDate(end);
+  for(let i=5;i>=0;i--){
+   const d=new Date(endDate.getFullYear(),endDate.getMonth()-i,1),yy=d.getFullYear(),mm=String(d.getMonth()+1).padStart(2,'0');
+   const first=yy+'-'+mm+'-01',last=E.localToday(new Date(yy,d.getMonth()+1,0));
+   const from=filter.from&&filter.from>first?filter.from:first;
+   const to=filter.to&&filter.to<last?filter.to:last;
+   if(from<=to)ranges.push({label:mm+'/'+String(yy).slice(-2),from,to});
+  }
+ }else{
+  for(let i=6;i>=0;i--){
+   const date=E.plusDays(end,-i);
+   if((!filter.from||date>=filter.from)&&(!filter.to||date<=filter.to))ranges.push({label:date.slice(5).replace('-','/'),from:date,to:date});
+  }
+ }
+ return ranges.map(r=>{
+  const data=E.entriesIn(st,r.from,r.to);
+  const sales=sum(data.filter(x=>x.kind==='charge').map(x=>x.data),'salesCents');
+  const net=E.ledger(st,r.from,r.to).profitCents;
+  return {...r,sales,profit:net};
+ });
+}
+function graphCurve(points){
+ if(!points.length)return '';
+ if(points.length===1)return `M${points[0][0].toFixed(2)},${points[0][1].toFixed(2)}`;
+ let out=`M${points[0][0].toFixed(2)},${points[0][1].toFixed(2)}`;
+ for(let i=0;i<points.length-1;i++){
+  const p=points[i],next=points[i+1],dx=(next[0]-p[0])*.42;
+  out+=` C${(p[0]+dx).toFixed(2)},${p[1].toFixed(2)} ${(next[0]-dx).toFixed(2)},${next[1].toFixed(2)} ${next[0].toFixed(2)},${next[1].toFixed(2)}`;
+ }
+ return out;
+}
+function dashboardTrendChart(){
+ const list=dashboardPeriodPoints(dashboardChartMode),W=710,H=270,L=59,R=23,T=19,B=38;
+ const values=list.flatMap(x=>[x.sales,x.profit]);
+ let high=Math.max(100,...values),low=Math.min(0,...values);
+ const step=Math.max(100,Math.ceil((high-low)/400)/1*100);
+ high=Math.ceil(high/step)*step;low=Math.floor(low/step)*step;
+ if(high===low)high+=step;
+ const yOf=c=>T+(high-c)/(high-low)*(H-T-B);
+ const xOf=i=>L+(list.length===1?(W-L-R)/2:(W-L-R)*i/Math.max(1,list.length-1));
+ const salesPts=list.map((d,i)=>[xOf(i),yOf(d.sales)]),profitPts=list.map((d,i)=>[xOf(i),yOf(d.profit)]);
+ const salesPath=graphCurve(salesPts),profitPath=graphCurve(profitPts);
+ const floorY=yOf(0);
+ const fillPath=salesPts.length>1?salesPath+` L${salesPts.at(-1)[0].toFixed(2)},${floorY.toFixed(2)} L${salesPts[0][0].toFixed(2)},${floorY.toFixed(2)} Z`:'';
+ const guide=Array.from({length:5},(_,i)=>{
+  const value=high-(high-low)*i/4,y=yOf(value);
+  const txt=value===0?'$0':(value<0?'−':'')+'$'+Math.abs(value/100).toLocaleString('en-US',{maximumFractionDigits:0});
+  return `<line x1="${L}" y1="${y.toFixed(2)}" x2="${W-R}" y2="${y.toFixed(2)}" stroke="#756593" stroke-opacity=".16" stroke-dasharray="4 7"/><text x="${L-11}" y="${(y+4).toFixed(2)}" font-size="11" fill="#8f879e" text-anchor="end">${txt}</text>`;
+ }).join('');
+ const labels=list.map((r,i)=>`<text x="${xOf(i).toFixed(2)}" y="${H-9}" text-anchor="middle" fill="#aea5c1" font-size="11">${r.label}</text>`).join('');
+ const points=salesPts.map(([x,y])=>`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="4.4" fill="#171125" stroke="#bc71ff" stroke-width="2.8"/>`).join('');
+ const profitPoints=profitPts.map(([x,y])=>`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="3" fill="#171125" stroke="#39bddb" stroke-width="2"/>`).join('');
+ const empty=values.every(x=>x===0);
+ return '<svg class="ref-trend-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="رسم بياني فعلي للمبيعات وصافي الربح خلال '+(dashboardChartMode==='week'?'أيام الفترة':'أشهر الفترة')+'">'+
+ '<defs><linearGradient id="refAreaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#9b4cea" stop-opacity=".43"/><stop offset="100%" stop-color="#7034c2" stop-opacity=".035"/></linearGradient></defs>'+
+ guide+labels+(fillPath?`<path d="${fillPath}" fill="url(#refAreaFill)"/>`:'')+
+ (salesPts.length>1?`<path d="${salesPath}" stroke="#aa5ef1" stroke-width="3.2" stroke-linecap="round" fill="none"/>`:'')+
+ (profitPts.length>1?`<path d="${profitPath}" stroke="#38bcd7" stroke-width="2.3" stroke-dasharray="6 7" stroke-linecap="round" fill="none"/>`:'')+
+ (empty?'':points+profitPoints)+
+ '</svg>'+(empty?'<div class="ref-chart-empty">ما في حركات مالية ضمن الفترة المحددة بعد</div>':'');
+}
+function dashboardProfitDonut({charge,salaries,deposits}){
+ const values=[Math.max(0,charge),Math.max(0,salaries),Math.max(0,deposits)],total=values.reduce((a,b)=>a+b,0);
+ const labels=['ربح موقع الشحن','ربح سحب الرواتب','ربح الإيداعات'];
+ const palette=['#ac5cf0','#29bad8','#29ca98'];
+ let position=0;
+ const stops=values.map((value,i)=>{
+  if(!value)return '';
+  const a=position/total*100;position+=value;const b=position/total*100;
+  return `${palette[i]} ${a.toFixed(3)}% ${b.toFixed(3)}%`;
+ }).filter(Boolean);
+ const bg=total?`conic-gradient(${stops.join(',')})`:'conic-gradient(#443359 0 30%,#2e2440 30% 66%,#312444 66% 100%)';
+ return `<section class="ref-card ref-donut-card"><div class="ref-card-heading"><h2>توزيع مصادر الربح</h2><small>الأرباح الموجبة المسجلة حسب نوع العملية</small></div><div class="ref-donut-wrap"><div class="ref-donut" style="background:${bg}" role="img" aria-label="${total?'إجمالي الربح من المصادر الموجبة '+money(total):'لا توجد أرباح مسجلة'}"><div><small>إجمالي المصادر</small><strong>${total?money(total):'—'}</strong><small>${total?'100% من الأرباح الموجبة':'لا توجد بيانات'}</small></div></div></div><div class="ref-donut-legend">${labels.map((label,i)=>`<div><span class="ref-dot" style="background:${palette[i]}"></span><span>${label}</span><strong>${money(values[i])}</strong></div>`).join('')}</div><p class="ref-data-note">المصاريف والخسائر تظهر بصافي الربح، ولا تعتبر جزءاً من توزيع مصادر الربح الموجبة.</p></section>`;
+}
+function dashboardRefKpi(label,value,sub,iconName,tone,detail,chip){
+ return '<button class="ref-card ref-kpi ref-kpi-'+tone+'" type="button" data-detail="'+detail+'"><div class="ref-kpi-head"><div><small>'+label+'</small><strong class="ref-kpi-value">'+value+'</strong></div><span class="ref-kpi-icon">'+icon(iconName)+'</span></div><div class="ref-kpi-foot"><span class="ref-kpi-chip">'+chip+'</span><small>'+sub+'</small></div></button>';
+}
+function dashboardRefPage(){
+ const l=dashRange(),es=entries(filter.from,filter.to),moves=getMovements();
+ const charges=es.filter(x=>x.kind==='charge'),salaries=es.filter(x=>x.kind==='salary'),deposits=es.filter(x=>x.kind==='deposit');
+ const sales=sum(charges.map(x=>x.data),'salesCents'),cost=sum(charges.map(x=>x.data),'costCents');
+ const salaryProfit=sum(salaries,'profitCents'),depositProfit=sum(deposits,'profitCents');
+ const chargeProfit=sales-cost,expenses=sum(es.filter(x=>x.kind==='expense').map(x=>x.data),'amountCents');
+ const net=l.profitCents;
+ const dateLabel=filter.from&&filter.to?prettyDate(filter.from)+' — '+prettyDate(filter.to):'جميع السجلات';
+ const positive=net>0,negative=net<0;
+ const latest=moves.slice(0,10);
+ const localSources={charge:'موقع الشحن',salary:'سحب الرواتب',deposit:'الإيداعات',expense:'المصاريف',capital:'رأس المال',payable_create:'ديون على الموقع',repayment:'تسديد دين',debt_waiver:'إسقاط دين'};
+ return '<div class="ref-dashboard">'+
+ '<header class="ref-dashboard-head"><div class="ref-dashboard-intro"><div class="ref-overline"><span class="ref-online-dot"></span> MAX CARD · FINANCIAL OVERVIEW</div><h1>نظرة عامة على الأعمال</h1><p>مرحباً، هنا ملخص أدائك المالي وجميع عمليات الجرد المسجلة خلال الفترة.</p></div><div class="ref-dashboard-actions"><button type="button" class="ref-action ref-action-main" data-action="ref-new">'+icon('plus')+'عملية جديدة</button><button type="button" class="ref-action ref-action-secondary" data-action="print">'+icon('download')+'تصدير التقرير</button></div></header>'+
+ '<div class="ref-kpi-grid">'+
+ dashboardRefKpi('إجمالي مبيعات الشحن',money(sales),'موقع الشحن','cart','purple','sales','إجمالي الفترة')+
+ dashboardRefKpi('صافي الربح',signed(net),'بعد المصاريف والعمولات','chart',negative?'pink':'green','profit',positive?'ربح محقق':negative?'خسارة مسجلة':'قيد المتابعة')+
+ dashboardRefKpi('أرباح سحب الرواتب',signed(salaryProfit),'المزود للعرض فقط','briefcase','amber','salary',salaries.length+' عمليات')+
+ dashboardRefKpi('رأس المال بنهاية الفترة',money(l.closingCapitalCents),'يشمل تغيّرات رأس المال','wallet','cyan','capital','الرصيد المحاسبي')+
+ '</div>'+
+ '<div class="ref-analytics">'+
+ '<section class="ref-card ref-line-card"><div class="ref-card-heading ref-line-title"><div><h2>تحليل المبيعات والأرباح</h2><small>مقارنة المبيعات مع صافي الربح حسب سجلاتك الفعلية</small></div><div class="ref-chart-tabs" role="group" aria-label="تغيير فترة المخطط"><button type="button" data-chart-period="week" class="'+(dashboardChartMode==='week'?'active':'')+'" aria-pressed="'+(dashboardChartMode==='week')+'">أسبوعي</button><button type="button" data-chart-period="month" class="'+(dashboardChartMode==='month'?'active':'')+'" aria-pressed="'+(dashboardChartMode==='month')+'">شهري</button></div></div><div class="ref-chart-legend"><span><i class="ref-legend-swatch" style="--legend:#b16af3"></i>مبيعات موقع الشحن ($)</span><span><i class="ref-legend-swatch" style="--legend:#36bfdb"></i>صافي الأرباح ($)</span></div><div class="ref-chart-canvas">'+dashboardTrendChart()+'</div></section>'+
+ dashboardProfitDonut({charge:chargeProfit,salaries:salaryProfit,deposits:depositProfit})+'</div>'+
+ '<section class="ref-card ref-filter"><div class="ref-filter-head"><div><h2>'+icon('calendar')+' الفترة المالية المحددة</h2><p>غيّر التاريخ أو اختَر فترة سريعة؛ جميع البطاقات والرسوم تتحدث حسب السجلات.</p></div><span class="ref-filter-date">'+escape(dateLabel)+'</span></div>'+dateRangeForm('dash',filter.from,filter.to,'تطبيق التاريخ')+rangeChips()+'</section>'+
+ '<div class="ref-secondary-grid">'+
+ dashboardRefKpi('المشتريات',money(cost),'مشتريات الشحن','receipt','pink','purchases','التكلفة المسجلة')+
+ dashboardRefKpi('ربح الإيداعات',signed(depositProfit),'الربح فقط وليس كامل الإيداع','deposit','green','deposit',deposits.length+' عمليات')+
+ dashboardRefKpi('المصاريف',money(expenses),'إجمالي المصاريف المسجلة','receipt','amber','expense','خصم من الأرباح')+
+ dashboardRefKpi('عدد العمليات',String(es.length),'عمليات الجرد والإيداع والمصاريف','database','cyan','profit','في الفترة المحددة')+'</div>'+
+ (getUi().smartInsights?'<div class="ref-smart-panel">'+dashboardIntelligence(l,{sales,cost,salaries:salaryProfit,deposits:depositProfit,expense:expenses,operations:es.length,receivables:0,payables:0})+'</div>':'')+
+ '<section class="ref-card ref-recent"><div class="ref-card-heading ref-recent-head"><div><h2>آخر العمليات المالية</h2><small>سجل مباشر للحركات المسجلة في الفترة المحددة</small></div><button type="button" class="ref-action ref-action-secondary" data-page="audit">عرض السجل الكامل '+icon('eye')+'</button></div>'+table(['التاريخ','القسم','الحركة المالية','أثر الربح','أثر رأس المال'],latest.map(m=>[prettyDate(m.date),escape(localSources[m.source]||m.source),escape(m.label),'<span class="'+(m.profitCents<0?'negative':'positive')+'">'+signed(m.profitCents)+'</span>','<span class="'+(m.capitalCents<0?'negative':'positive')+'">'+signed(m.capitalCents)+'</span>']))+'</section>'+
+ '<div class="ref-footer-links">'+sectionActions([['charge','جرد موقع الشحن','cart','#8d73ee'],['salary','سحب الرواتب','briefcase','#40c9a5'],['deposits','إضافة إيداع','deposit','#3cadca'],['receivable','ديون للموقع','debt','#e78ebc'],['capital','إدارة رأس المال','wallet','#e5b66d'],['reports','التقارير','chart','#ab72f0']])+'</div>'+
+ '<div class="ref-data-assurance">'+icon('lock')+'كل الأرقام من السجلات المحفوظة على هذا المتصفح فقط، بدون أرقام أو بيانات وهمية. تذكّر تنزيل نسخة احتياطية JSON.</div></div>';
+}
+function pageDashboard(){return dashboardRefPage()}
 function movementDetail(title,items,profit=false){const gain=sum(items.filter(x=>x.capitalCents>0),'capitalCents'),loss=sum(items.filter(x=>x.capitalCents<0),'capitalCents'),pc=sum(items,'profitCents');return '<div class="breakdown"><div><span>زيادات رأس المال</span><strong class="positive">'+signed(gain)+'</strong></div><div><span>نواقص رأس المال</span><strong class="negative">'+signed(loss)+'</strong></div><div><span>صافي الربح</span><strong class="'+(pc<0?'negative':'positive')+'">'+signed(pc)+'</strong></div></div>'+table(['التاريخ','المصدر','التفاصيل','رأس المال','الربح'],items.map(x=>[prettyDate(x.date),escape(x.source),escape(x.label),signed(x.capitalCents),signed(x.profitCents)]))}
 function showMetric(type){const typeSource={sales:['charge'],purchases:['charge'],salary:['salary'],deposit:['deposit'],expense:['expense'],debt:['payable_create','repayment','debt_waiver'],capital:null,profit:null};let arr=getMovements().filter(x=>!typeSource[type]||typeSource[type].includes(x.source));let title={sales:'تفاصيل المبيعات',purchases:'تفاصيل المشتريات',salary:'تفاصيل سحب الرواتب',deposit:'تفاصيل الإيداعات',expense:'تفاصيل المصاريف',debt:'تفاصيل حركات الديون',capital:'سجل رأس المال',profit:'تفاصيل الأرباح'}[type]||'تفاصيل العمليات';
  if(type==='sales')arr=arr.filter(x=>x.source==='charge');if(type==='purchases')arr=arr.filter(x=>x.source==='charge');
@@ -263,7 +370,7 @@ function formattedCounter(raw){
 }
 function fxCountUp(){
  if(!motionEnabled()||!getUi().countUp)return;
- for(const node of document.querySelectorAll('#view .metric strong')){
+ for(const node of document.querySelectorAll('#view .metric strong, #view .ref-kpi-value')){
   const raw=node.textContent.trim(),spec=formattedCounter(raw);
   if(!spec||spec.number===0||spec.number>1e12)continue;
   node.setAttribute('aria-label',raw);node.dataset.finalValue=raw;
@@ -280,7 +387,7 @@ function fxCountUp(){
 function animateView(){
  if(entranceObserver){entranceObserver.disconnect();entranceObserver=null}
  if(!motionEnabled())return;
- const candidates=[...document.querySelectorAll('#view .hero,#view .panel,#view .metric,#view .feature-btn,#view .control-link')].slice(0,100);
+ const candidates=[...document.querySelectorAll('#view .hero,#view .panel,#view .metric,#view .feature-btn,#view .control-link,#view .ref-card,#view .ref-kpi')].slice(0,100);
  if(typeof IntersectionObserver!=='undefined'){
   let shown=0;
   entranceObserver=new IntersectionObserver(items=>{
@@ -308,7 +415,7 @@ document.addEventListener('pointermove',event=>{
 document.addEventListener('pointerleave',()=>{spotlightNode?.classList.remove('fx-spotlight');spotlightNode=null});
 reducedMotionMedia?.addEventListener?.('change',()=>{spotlightNode?.classList.remove('fx-spotlight');spotlightNode=null;applyUi();});
 
-function render(){try{if(E.advanceCycles(st)>0)filter={...st.currentCycle};save()}catch(e){console.warn('Cycle update',e)}if($('#liveClock'))$('#liveClock').textContent=prettyDate(E.localToday());updateWindowStatus();document.documentElement.style.setProperty('--blur',st.settings.glass+'px');document.body.classList.toggle('scale-tight',!!st.settings.compact);document.body.classList.toggle('no-motion',!st.settings.motion);applyUi();
+function render(){document.body.classList.toggle('dashboard-reference',page==='dashboard');try{if(E.advanceCycles(st)>0)filter={...st.currentCycle};save()}catch(e){console.warn('Cycle update',e)}if($('#liveClock'))$('#liveClock').textContent=prettyDate(E.localToday());updateWindowStatus();document.documentElement.style.setProperty('--blur',st.settings.glass+'px');document.body.classList.toggle('scale-tight',!!st.settings.compact);document.body.classList.toggle('no-motion',!st.settings.motion);applyUi();
 $$('[data-page].nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const views={dashboard:pageDashboard,charge:pageCharge,salary:pageSalary,deposits:pageDeposits,expenses:pageExpenses,receivable:()=>pageDebts('receivable'),payable:()=>pageDebts('payable'),capital:pageCapital,audit:pageAudit,reports:pageReports,settings:pageSettings,help:pageHelp};$('#view').innerHTML=(views[page]||views.dashboard)();updateComputed();animateView();}
 function updateComputed(){
  if(page==='charge'&&$('#chargeNet')){const a=Number(get('chargeSales')),b=Number(get('chargeCost'));$('#chargeNet').textContent=get('chargeSales')!==''&&get('chargeCost')!==''&&Number.isFinite(a-b)?signed(Math.round((a-b)*100)):'—'}
@@ -396,6 +503,7 @@ function clickHandler(e){const b=e.target.closest('button,[data-action]');if(!b)
  if(b.hasAttribute('data-page')){go(b.dataset.page);return}
  if(b.id==='sitesToggle'){toggleMenu('sites');return}if(b.id==='debtsToggle'){toggleMenu('debts');return}
  if(b.dataset.preset){preset(b.dataset.preset);return}
+ if(b.dataset.chartPeriod){dashboardChartMode=b.dataset.chartPeriod==='month'?'month':'week';render();return}
  if(b.dataset.detail){showMetric(b.dataset.detail);return}
  if(b.dataset.depositTab){subDeposit=b.dataset.depositTab;editingId=null;render();return}
  if(b.dataset.depositMethod){const method=b.dataset.depositMethod;const arr=getMovements().filter(x=>x.source==='deposit'&&st.entries.some(e=>e.id===x.sourceId&&e.data.methodLabel===method));modal('سجل إيداعات '+method,movementDetail(method,arr),[{label:'إغلاق',run:closeModal}]);return}
@@ -407,7 +515,7 @@ function clickHandler(e){const b=e.target.closest('button,[data-action]');if(!b)
  if(b.dataset.year){reportYear+=Number(b.dataset.year);render();return}
  if(b.dataset.archive){const c=st.cycles.find(x=>x.id===b.dataset.archive);if(c){filter={from:c.start,to:c.end};go('audit')}return}
  if(b.dataset.removeCurrency){const code=b.dataset.removeCurrency;if(st.entries.some(e=>e.kind==='deposit'&&e.data.currency===code))return notify('العملة مستخدمة في عمليات مالية ولا يمكن حذفها',true);ask('إزالة عملة','حذف '+code+' من الخيارات؟',()=>{st.settings.currencies=st.settings.currencies.filter(x=>x.code!==code);save();render()});return}
- switch(b.dataset.action){case 'reset-ui':ask('إعادة ضبط شكل الواجهة','سيتم إعادة المظهر والخطوط والتخصيصات الافتراضية فقط، دون حذف أي سجل مالي.',()=>{st.settings.ui={...UI_PRESETS};save();render();notify('تمت استعادة مظهر الواجهة')});break;case 'backup':backup();break;case 'csv':exportCsv();break;case 'print':printReport();break;case 'cancel-edit':editingId=null;render();break;case 'close-cycle':ask('إغلاق الجرد المالي','هل تؤكد إغلاق دورة '+prettyDate(st.currentCycle.start)+' إلى '+prettyDate(st.currentCycle.end)+' نهائياً؟ لن تستطيع تعديل سجلاتها مباشرة.',()=>{const end=st.currentCycle.end;transact(()=>E.closeCycle(st,E.localToday(),true));filter={...st.currentCycle};notify('تم إغلاق الدورة وأرشفتها')});break;}
+ switch(b.dataset.action){case 'ref-new':modal('تسجيل حركة مالية جديدة','<div class="ref-new-hint">اختَر نوع العملية اللي بدك تسجلها؛ الحسابات تُحفظ بعد تأكيد النموذج فقط.</div>',[{label:'جرد موقع الشحن',primary:true,run:()=>{closeModal();go('charge')}},{label:'سحب الرواتب',run:()=>{closeModal();go('salary')}},{label:'إيداع جديد',run:()=>{closeModal();go('deposits')}},{label:'إغلاق',run:closeModal}]);break;case 'reset-ui':ask('إعادة ضبط شكل الواجهة','سيتم إعادة المظهر والخطوط والتخصيصات الافتراضية فقط، دون حذف أي سجل مالي.',()=>{st.settings.ui={...UI_PRESETS};save();render();notify('تمت استعادة مظهر الواجهة')});break;case 'backup':backup();break;case 'csv':exportCsv();break;case 'print':printReport();break;case 'cancel-edit':editingId=null;render();break;case 'close-cycle':ask('إغلاق الجرد المالي','هل تؤكد إغلاق دورة '+prettyDate(st.currentCycle.start)+' إلى '+prettyDate(st.currentCycle.end)+' نهائياً؟ لن تستطيع تعديل سجلاتها مباشرة.',()=>{const end=st.currentCycle.end;transact(()=>E.closeCycle(st,E.localToday(),true));filter={...st.currentCycle};notify('تم إغلاق الدورة وأرشفتها')});break;}
 }
 document.addEventListener('click',clickHandler);
 document.addEventListener('submit',e=>{if(e.target?.dataset.form){e.preventDefault();submitForm(e.target)}});
