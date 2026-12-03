@@ -35,3 +35,8 @@ Salary settlement correction: provider commission % is INFORMATIONAL ONLY and is
 
 ## UI upgrade / fonts
 Cairo for Arabic, Inter for Latin numerals/text (Google Fonts), and optional pinned Lucide Icons with bundled inline SVG fallbacks. The source loads fonts non-blockingly; the accounting system renders without third-party dependencies. New settings control wallpaper line styles/intensity, accent colours, button glow/3D, font size, dashboard shortcuts/favourites, date defaults, presentation compactness, and financial configuration. Data remains browser-local.
+
+
+## Ultra-Smooth Motion & Micro-interactions
+Progressive reveal for sections, dashboard counter transitions, fine-pointer glow tracking, and soft window/menu/dialog/table transitions. Control motion level (ultra, balanced, minimal, off), count-up and pointer glow in Settings > Appearance. Honors `prefers-reduced-motion`, touch devices and app motion opt-out. Calculations are synchronous; animations are visual only.
+Run `python tests/browser_motion.py` for Chromium interaction checks (requires Playwright).

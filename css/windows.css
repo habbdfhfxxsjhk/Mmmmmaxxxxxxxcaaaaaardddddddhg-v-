@@ -441,3 +441,265 @@ body[data-wallpaper="grid"]:before{
 @media(max-width:600px){.neon-design-preview{padding:12px}.tech-mode-tag{font-size:9px;letter-spacing:.2px}}
 @media(prefers-reduced-motion:reduce){.metric:hover:is(button){transform:none!important}}
 @media print{.neon-design-preview{display:none!important}}
+
+/* MAX CARD FINANCE PRO • ULTRA-SMOOTH MOTION SYSTEM
+ * Compositor-friendly animations, disabled for reduced motion and application preference.
+ * No input focus changes or financial state mutations.
+ */
+:root{
+ --fx-enter-time:430ms;
+ --fx-short-time:220ms;
+ --fx-spot-x:50%;--fx-spot-y:50%;
+}
+@keyframes fx-window-in{
+ from{opacity:.35;transform:translate3d(0,12px,0) scale(.987)}
+ to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes fx-menu-in{
+ from{opacity:.2;transform:translate3d(0,-9px,0) scale(.977)}
+ to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes fx-dialog-in{
+ from{opacity:.35;transform:translate3d(0,16px,0) scale(.964)}
+ to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes fx-backdrop-in{from{opacity:0}to{opacity:1}}
+@keyframes fx-row-in{
+ from{opacity:.15;transform:translate3d(0,6px,0)}
+ to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes fx-number-tick{
+ 0%{filter:brightness(1.45);text-shadow:0 0 23px rgba(185,135,255,.40);transform:translate3d(0,-2px,0)}
+ 100%{filter:brightness(1);text-shadow:none;transform:translate3d(0,0,0)}
+}
+body:not(.no-motion) #windowShell:not([hidden]){
+ animation:fx-window-in var(--fx-enter-time) cubic-bezier(.16,1,.3,1) both;
+}
+body:not(.no-motion) #winLauncher:not([hidden]),
+body:not(.no-motion) .dropdown-items:not([hidden]){
+ transform-origin:top right;
+ animation:fx-menu-in var(--fx-enter-time) cubic-bezier(.16,1,.3,1) both;
+}
+body:not(.no-motion) dialog[open]{
+ animation:fx-dialog-in var(--fx-enter-time) cubic-bezier(.16,1,.3,1) both;
+}
+body:not(.no-motion) dialog[open]::backdrop{
+ animation:fx-backdrop-in var(--fx-short-time) ease-out both;
+}
+body:not(.no-motion) #view .table-scroll tbody tr{
+ animation:fx-row-in var(--fx-enter-time) cubic-bezier(.16,1,.3,1) both;
+}
+body:not(.no-motion) #view .table-scroll tbody tr:nth-child(2){animation-delay:25ms}
+body:not(.no-motion) #view .table-scroll tbody tr:nth-child(3){animation-delay:50ms}
+body:not(.no-motion) #view .table-scroll tbody tr:nth-child(4){animation-delay:75ms}
+body:not(.no-motion) #view .table-scroll tbody tr:nth-child(5){animation-delay:100ms}
+body:not(.no-motion) #view .table-scroll tbody tr:nth-child(6){animation-delay:125ms}
+body:not(.no-motion) #view .table-scroll tbody tr:nth-child(7){animation-delay:150ms}
+body:not(.no-motion) #view .table-scroll tbody tr:nth-child(8){animation-delay:175ms}
+body:not(.no-motion) #view .table-scroll tbody tr:nth-child(n+9){animation-delay:190ms}
+body:not(.no-motion) .fx-value-tick{
+ animation:fx-number-tick var(--fx-enter-time) cubic-bezier(.2,1,.4,1);
+ will-change:filter;
+}
+body:not(.no-motion) :is(.nav-btn,.feature-btn,.control-link,.btn,.metric):active{
+ transform:translate3d(0,1px,0) scale(.987);
+}
+body:not(.no-motion) :is(.feature-btn,.control-link,.nav-btn,.metric) .icon-tile,
+body:not(.no-motion) .metric .icon-tile{
+ transition:transform var(--fx-short-time) cubic-bezier(.16,1,.3,1),filter var(--fx-short-time) ease;
+}
+body:not(.no-motion) :is(.feature-btn,.control-link,.nav-btn,.metric):hover .icon-tile{
+ transform:translate3d(0,-2px,0) scale(1.055);
+ filter:brightness(1.15);
+}
+body:not(.no-motion) :is(.panel,.metric,.feature-btn,.control-link).fx-spotlight{
+ isolation:isolate;
+}
+body:not(.no-motion) :is(.panel,.metric,.feature-btn,.control-link).fx-spotlight::after{
+ content:"";
+ position:absolute;inset:0;
+ border-radius:inherit;
+ pointer-events:none;
+ z-index:2;
+ opacity:1;
+ background:radial-gradient(310px circle at var(--fx-spot-x,50%) var(--fx-spot-y,50%),rgba(196,139,255,.16),rgba(144,98,220,.065) 38%,transparent 72%);
+ transition:opacity var(--fx-short-time) ease;
+}
+/* Dynamic spotlight is deliberately mouse-only; it is never inserted on touch screens. */
+body[data-motion-level="balanced"]{--fx-enter-time:320ms;--fx-short-time:175ms}
+body[data-motion-level="minimal"]{--fx-enter-time:180ms;--fx-short-time:120ms}
+body[data-motion-level="off"]{--fx-enter-time:0ms;--fx-short-time:0ms}
+@media (hover:none),(pointer:coarse){
+ .fx-spotlight::after{display:none!important}
+ body:not(.no-motion) :is(.feature-btn,.control-link,.nav-btn,.metric):hover .icon-tile{transform:none;filter:none}
+}
+@media(prefers-reduced-motion:reduce){
+ body :is(#windowShell,#winLauncher,.dropdown-items,dialog[open],.table-scroll tbody tr,.fx-value-tick){animation:none!important}
+ body :is(.feature-btn,.control-link,.nav-btn,.metric) .icon-tile{transition:none!important}
+ .fx-spotlight::after{display:none!important}
+}
+body.no-motion :is(#windowShell,#winLauncher,.dropdown-items,dialog[open],.table-scroll tbody tr,.fx-value-tick){animation:none!important}
+body.no-motion .fx-spotlight::after{display:none!important}
+@media print{
+ :is(#windowShell,#winLauncher,.dropdown-items,dialog[open],.table-scroll tbody tr,.fx-value-tick){animation:none!important;transform:none!important}
+ .fx-spotlight::after{display:none!important}
+}
+
+/* ===== Button system refresh: Pill / Rounded / Glass / Icon ===== */
+:root{
+  --btn-shadow-soft: 0 10px 24px rgba(3,8,23,.26), inset 0 1px rgba(255,255,255,.28), inset 0 -10px 20px rgba(0,0,0,.16);
+  --btn-shadow-strong: 0 16px 32px rgba(3,8,23,.34), inset 0 1px rgba(255,255,255,.33), inset 0 -14px 22px rgba(0,0,0,.18);
+}
+
+/* richer technical line background */
+body:not([data-wallpaper])::before,
+body[data-wallpaper="diagonal"]::before{
+  opacity:var(--lines-alpha,.52);
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,0) 22%,rgba(255,255,255,0) 78%,rgba(0,0,0,.16)),
+    repeating-linear-gradient(90deg,transparent 0 118px,rgba(185,161,255,.045) 118px 119px,transparent 119px 236px),
+    repeating-linear-gradient(0deg,transparent 0 92px,rgba(118,180,255,.032) 92px 93px,transparent 93px 186px),
+    linear-gradient(120deg,transparent 0 42%,rgba(159,120,255,.085) 50%,transparent 58%),
+    linear-gradient(60deg,transparent 0 44%,rgba(92,189,255,.055) 50%,transparent 56%);
+  background-blend-mode:screen,normal,normal,screen,screen;
+}
+body[data-wallpaper="grid"]::before{
+  opacity:var(--lines-alpha,.52);
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0) 22%,rgba(255,255,255,0) 78%,rgba(0,0,0,.16)),
+    repeating-linear-gradient(120deg,transparent 0 90px,rgba(194,150,255,.05) 90px 91px),
+    repeating-linear-gradient(60deg,transparent 0 90px,rgba(86,197,255,.035) 90px 91px),
+    repeating-linear-gradient(90deg,transparent 0 180px,rgba(255,255,255,.02) 180px 181px);
+}
+body::after{
+  content:"";position:fixed;inset:-10% -10% 0;pointer-events:none;z-index:-1;
+  background:
+   radial-gradient(circle at 15% 18%,rgba(154,103,255,.22),transparent 30%),
+   radial-gradient(circle at 86% 20%,rgba(75,189,255,.14),transparent 26%),
+   radial-gradient(circle at 78% 78%,rgba(200,110,255,.14),transparent 24%);
+  filter:blur(48px);
+}
+
+.btn{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:42px;
+  padding:0 16px;
+  border:1px solid rgba(172,164,205,.38);
+  color:#f6f5ff;
+  background:linear-gradient(165deg,rgba(58,49,81,.96),rgba(32,35,55,.95));
+  box-shadow:var(--btn-shadow-soft);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease,filter .22s ease;
+}
+.btn::before{
+  content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 30%,rgba(255,255,255,0) 55%);
+}
+.btn::after{
+  content:"";position:absolute;left:12px;right:12px;top:2px;height:34%;pointer-events:none;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0));opacity:.62;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--btn-shadow-strong);border-color:rgba(212,202,255,.62);filter:brightness(1.04)}
+.btn:active{transform:translateY(0) scale(.985)}
+
+/* 1) Pill Button */
+.btn.primary,
+.mini-chips .btn,
+.range-form .btn,
+button[data-preset],
+button[data-deposit-tab],
+button[data-year]{
+  border-radius:999px;
+}
+.btn.primary{
+  background:linear-gradient(135deg,color-mix(in srgb,var(--accent-color),#b48cff 34%),color-mix(in srgb,var(--accent-color),#241736 40%));
+  color:#fdfaff;
+  border-color:color-mix(in srgb,var(--accent-color),#fff 28%);
+  box-shadow:0 14px 30px color-mix(in srgb,var(--accent-color),transparent 78%), inset 0 1px rgba(255,255,255,.34), inset 0 -12px 16px rgba(0,0,0,.14);
+}
+.mini-chips .btn,.range-form .btn,button[data-year]{
+  background:linear-gradient(160deg,rgba(58,57,97,.96),rgba(35,34,65,.96));
+}
+
+/* 2) Rounded Rectangle */
+.actions .btn,
+.field-row>.btn,
+.archive-row .btn,
+.settings-mini-list .btn,
+.wide.actions .btn:not(.primary){
+  border-radius:14px;
+}
+
+/* 3) Ghost / Glass Button */
+.attach-label,
+.btn[data-action="backup"],
+.btn[data-action="csv"],
+.btn[data-action="print"],
+.btn[data-view-entry],
+.btn[data-view-debt],
+.btn[data-action="cancel-edit"],
+.btn[data-page="dashboard"]{
+  background:linear-gradient(165deg,rgba(255,255,255,.11),rgba(255,255,255,.04));
+  border-color:rgba(202,196,255,.38);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  box-shadow:0 10px 24px rgba(3,8,23,.18), inset 0 1px rgba(255,255,255,.24);
+}
+.attach-label:hover,
+.btn[data-action="backup"]:hover,
+.btn[data-action="csv"]:hover,
+.btn[data-action="print"]:hover,
+.btn[data-view-entry]:hover,
+.btn[data-view-debt]:hover,
+.btn[data-action="cancel-edit"]:hover,
+.btn[data-page="dashboard"]:hover{
+  background:linear-gradient(165deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
+}
+
+/* 4) Icon Button */
+.xbtn,
+.win-taskbar .taskbar-start,
+.window-actions .xbtn,
+button.icon-only,
+button[aria-label][class*="taskbar"]{
+  width:42px;min-width:42px;padding:0;border-radius:14px;
+  background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.04));
+  border:1px solid rgba(191,183,233,.34);
+  box-shadow:0 10px 22px rgba(7,10,20,.22), inset 0 1px rgba(255,255,255,.24);
+}
+.xbtn:hover,.win-taskbar .taskbar-start:hover,button.icon-only:hover{transform:translateY(-2px) scale(1.02)}
+
+/* clearer section coloring */
+.btn.red{background:linear-gradient(155deg,#7b3958,#4f2237);border-color:#b77995}
+.btn.green{background:linear-gradient(155deg,#2b7158,#1b4b3b);border-color:#71d2b3}
+.btn.gold{background:linear-gradient(155deg,#806335,#56411f);border-color:#ebd093;color:#fffaf0}
+
+/* stronger clarity inside dashboard quick tools */
+.metrics .metric button.btn,
+.panel .actions .btn{font-weight:700}
+
+/* keep legibility on small screens */
+@media (max-width:760px){
+  .btn{min-height:40px;padding:0 14px}
+  .xbtn,.win-taskbar .taskbar-start,button.icon-only{width:40px;min-width:40px}
+}
+
+/* Explicit four-design button family, with in-settings interactive preview. */
+.btn.btn-pill{border-radius:999px;padding-inline:21px;min-height:44px;background:linear-gradient(135deg,#a45cf1,#6d37ab);border-color:#dab0ff;color:#fff;box-shadow:0 13px 28px #a148ce3d,inset 0 1px #ffffff60,inset 0 -9px 13px #1c0a3670}
+.btn.btn-rounded{border-radius:14px;padding-inline:20px;min-height:44px;background:linear-gradient(140deg,#306aab,#1c3b72);border-color:#8bc7ff;color:#f6fbff;box-shadow:0 13px 27px #277acb3b,inset 0 1px #ffffff54,inset 0 -10px 18px #0b214d89}
+.btn.btn-glass{border-radius:14px;min-height:44px;padding-inline:20px;background:linear-gradient(140deg,#ffffff24,#ffffff0b);border:1px solid #c8d4ff8a;color:#f6f4ff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px #ffffff4d,0 10px 22px #0005}
+.btn.btn-icon{height:50px;width:50px;min-width:50px;padding:0;border-radius:16px;color:#eacfff;background:linear-gradient(145deg,#9160ce,#3f266a);border-color:#d5a3ff;box-shadow:inset 0 2px #ffffff59,inset 0 -9px #210e4b7a,0 11px 26px #9b59e14d}
+.btn.btn-icon svg{width:23px;height:23px}
+.button-showcase{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 5px}
+.button-style-card{padding:15px 12px;min-width:0;border-radius:15px;border:1px solid #af80d950;background:linear-gradient(140deg,#3a2e5980,#13172cc2);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;box-shadow:inset 0 1px #ffffff18}
+.button-style-card>strong{font-size:12px;color:#f2e2ff}
+.button-style-card>small{font-size:10px;color:#bcb4d1;line-height:1.8;max-width:180px}
+.button-style-card button{margin-top:auto}
+/* Preserve a fully flat preference for devices/users who turn off 3D */
+body.flat-buttons :is(.btn.btn-pill,.btn.btn-rounded,.btn.btn-glass,.btn.btn-icon){box-shadow:none!important;filter:none;transform:none!important}
+body.flat-buttons :is(.btn.btn-pill,.btn.btn-rounded,.btn.btn-glass,.btn.btn-icon)::after{display:none}
+@media (max-width:960px){.button-showcase{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:490px){.button-showcase{gap:8px}.button-style-card{padding:12px 8px}.button-style-card>strong{font-size:11px}.button-style-card>small{font-size:9px}.btn.btn-pill,.btn.btn-rounded,.btn.btn-glass{font-size:11px;padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){.btn,.button-style-card{animation:none!important;transition:none!important;transform:none!important}}

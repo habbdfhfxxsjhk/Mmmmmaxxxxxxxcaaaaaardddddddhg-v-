@@ -23,4 +23,7 @@ assert(html.includes('LUCIDE_SYMBOLS') && html.includes('data-lucide-ref') && ht
 assert(html.includes('settingsAppearanceForm') && html.includes('data-form="appearance"') && html.includes('financeprefs'),'Advanced settings are connected');
 assert(html.includes('Dark Neon Glass System') && html.includes('neon-design-preview') && html.includes('Modern Tech / Neon UI'),'Dark Neon Glass theme is deployed');
 assert(html.includes('dashboardIntelligence') && html.includes('control-link') && html.includes('UI_PRESETS'),'Intelligent dashboard and colour-coded navigation');
+assert(html.includes('function fxCountUp()') && html.includes('function animateView()') && html.includes('function refreshSpotlight()'),'Motion engine is bundled');
+assert(html.includes('uiMotionLevel') && html.includes('uiCountUp') && html.includes('uiSpotlight'),'Motion preferences are configurable');
+assert(html.includes('prefers-reduced-motion: reduce') && html.includes('fx-dialog-in') && html.includes('fx-row-in'),'Reduced-motion support, dialog and table animations');
 console.log('PASS: standalone HTML, local assets, inline & source JS compilation, PWA links');
