@@ -43,6 +43,8 @@ body:before{content:'';pointer-events:none;position:fixed;inset:0;background:lin
 .currency-list{display:flex;flex-wrap:wrap;gap:9px;margin:17px 0}.currency-chip{display:inline-flex;align-items:center;gap:9px;border:1px solid #8951bd;border-radius:14px;padding:9px 11px;background:rgba(88,40,137,.33)}.currency-chip button{border:0;background:none;color:#ffb4c6;cursor:pointer;font-size:21px}#depCurrencyWrap[hidden],#depModeWrap[hidden],#depRateWrap[hidden],#depSiteRateWrap[hidden],#depBuyRateWrap[hidden],#depSiteFeeWrap[hidden],#depProviderFeeWrap[hidden]{display:none!important}
 .global-presets{margin-bottom:16px}.audit-date-form{align-items:end;margin:5px 0 2px}.audit-date-form .form-actions{flex-basis:100%;margin-top:7px}.global-presets button{min-width:75px}.global-history{font-variant-numeric:tabular-nums}
 .deposit-menu{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 16px}.deposit-menu button{flex:1;min-width:145px}.deposit-menu button[aria-pressed=true]{background:linear-gradient(130deg,rgba(174,86,240,.75),rgba(89,36,159,.75));border-color:#d3a2ff;box-shadow:0 5px 22px #9e50e03d}[data-dep-pane][hidden],#depositCancelEdit[hidden]{display:none!important}.archive-list{display:grid;gap:9px}.archive-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--edge);border-radius:12px;background:rgba(81,43,124,.2)}.archive-item strong{color:#e1b8ff}.archive-item small{color:#b5a9c9}#cycleOverview{margin-top:0;margin-bottom:15px}
+.dash-filter{padding:16px 18px;margin:0 0 17px;border-color:rgba(194,126,255,.48);background:linear-gradient(120deg,rgba(75,37,125,.45),rgba(18,13,34,.83))}.dash-filter-title{display:flex;align-items:center;gap:11px;margin-bottom:14px}.date-symbol{width:43px;height:43px;flex:none;display:grid;place-items:center;border-radius:50%;color:#e7ccff;background:linear-gradient(140deg,rgba(169,87,238,.58),rgba(50,23,87,.58));border:1px solid #b47ae9;box-shadow:inset 0 2px 1px #ffffff30,0 0 25px #9c49dc55}.dash-filter-title strong{display:block;font-size:15px}.dash-filter-title small{display:block;color:var(--muted);margin-top:5px;font-size:11px}.dash-filter-form{display:grid;grid-template-columns:repeat(3,minmax(155px,1fr)) auto;align-items:end;gap:10px}.dash-filter-form label{display:grid;gap:6px;color:#cfc0e4;font-size:12px}.dash-filter-form input{min-height:43px;width:100%;padding:9px;color:#f9efff;background:rgba(19,15,33,.85);border:1px solid rgba(193,126,251,.45);border-radius:11px;outline-offset:3px;color-scheme:dark}.dash-filter-form input:focus{outline:1px solid #dc9dff}.dash-quick{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 10px}.dash-quick button[aria-pressed=true]{background:linear-gradient(130deg,#8a49cc,#553189);border-color:#d4a5ff;color:white}.dash-current{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:#dec6fa;border-top:1px solid #b582e132;padding-top:12px;font-size:12px}.dash-dialog{width:min(94vw,740px);max-height:87dvh;overflow:hidden;border:1px solid #b984e9;border-radius:20px;padding:0;background:linear-gradient(150deg,#2c1747,#0d0b17 86%);color:white;box-shadow:0 22px 90px #000b,0 0 40px #a05dea3b}.dash-dialog::backdrop{background:rgba(2,1,12,.78);backdrop-filter:blur(7px)}.dash-dialog-heading{display:flex;align-items:center;gap:12px;padding:14px 17px;background:linear-gradient(110deg,#7540af,#2a1a48)}.dash-dialog-heading h2{flex:1;margin:0;font-size:16px}#dashboardDialogClose{border:1px solid #ad85d5;border-radius:10px;background:#392251;color:white;font-size:23px;cursor:pointer;min-width:36px;height:36px}#dashboardDialogCaption{padding:12px 18px;margin:0;color:#d5bfe9;font-size:12px}.dash-dialog-body{overflow:auto;padding:3px 17px 20px;max-height:66dvh}.dash-dialog .table-wrap{overflow:auto}.dash-dialog table{min-width:470px}
+@media(max-width:850px){.dash-filter-form{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-filter-form .btn{grid-column:span 2}}@media(max-width:480px){.dash-filter-form{grid-template-columns:1fr}.dash-filter-form .btn{grid-column:auto}.date-symbol{width:39px;height:39px}}
 </style></head>
 <body><div id="mc-preview">
 <header class="topbar glass"><div class="brand"><div class="brandmark" aria-hidden="true">💎</div><div><strong>MAX CARD <span>FINANCE PRO</span></strong><small>نظام الإدارة المالية · GLASS EDITION</small></div></div><div class="topmeta"><span class="chip demo">◉ وضع المعاينة</span><span class="chip" id="topDate"></span></div></header>
@@ -56,10 +58,27 @@ body:before{content:'';pointer-events:none;position:fixed;inset:0;background:lin
 <button type="button" role="tab" aria-selected="false" data-tab="settings">⚙ الإعدادات</button>
 </nav>
 <section class="page active" id="dashboard" role="tabpanel"><div class="hero glass"><div><p class="eyebrow">FINANCIAL OVERVIEW</p><h1>لوحة التحكم الذكية ✦</h1><p>متابعة حركة ماكس كارد، الجرد، الأرباح والإيداعات بواجهة واحدة.</p></div><div class="hero-symbol" aria-hidden="true">📊</div></div>
+<div class="dash-filter glass" id="dashFilter">
+<div class="dash-filter-title"><div class="date-symbol"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M13 14h3M8 18h3"/></svg></div><div><strong>الفترة المالية للوحة التحكم</strong><small>تتحكّم بكل البطاقات وكشوف الحركات والتفاصيل</small></div></div>
+<form id="dashPeriodForm" class="dash-filter-form">
+<label>من تاريخ<input id="dashFrom" type="date" aria-label="بداية فترة لوحة التحكم"></label>
+<label>إلى تاريخ<input id="dashTo" type="date" aria-label="نهاية فترة لوحة التحكم"></label>
+<label>اختيار شهر كامل<input id="dashMonth" type="month" aria-label="اختيار شهر كامل للوحة التحكم"></label>
+<button class="btn primary" type="submit">تطبيق التاريخ</button>
+</form>
+<div class="dash-quick" id="dashQuick">
+<button class="btn soft" type="button" data-dash-preset="month" aria-pressed="true">هذا الشهر</button>
+<button class="btn soft" type="button" data-dash-preset="previous" aria-pressed="false">الشهر السابق</button>
+<button class="btn soft" type="button" data-dash-preset="week" aria-pressed="false">آخر 7 أيام</button>
+<button class="btn soft" type="button" data-dash-preset="all" aria-pressed="false">كل السجلات</button>
+</div>
+<div class="dash-current"><span id="dashRangeLabel">يتم تحديد الفترة</span><span id="dashRecordsCount">0 عملية</span></div>
+</div>
 <div id="cycleOverview" class="notice" aria-live="polite"></div><div class="grid metrics" id="metrics"></div><div class="panel glass" id="dashboardDetails" aria-live="polite"><div class="detail-head"><div><h2 id="detailTitle">تفاصيل لوحة التحكم</h2><p class="panel-sub" id="detailCaption">اضغط على أي بطاقة بالأعلى لتعرض مصدر الأرقام وحركات الزيادة والنقص.</p></div><span class="pill" id="detailTag">كشف تفاعلي</span></div><div id="detailBody" class="detail-foot">اختر الأرباح أو رأس المال أو الإيداعات، وستظهر العمليات بالتواريخ والتفاصيل.</div></div>
 <div class="cols"><div><div class="panel glass"><div class="panel-head"><div><h2>حركة الأرباح</h2><p class="panel-sub">رسم توضيحي لآخر 7 أيام · بيانات المعاينة</p></div><span class="pill">آخر أسبوع</span></div><div class="summary-bars" id="profitBars" aria-label="رسم الأرباح للأسبوع"></div></div><div class="panel glass"><div class="panel-head"><h2>آخر العمليات</h2><button class="btn soft" data-go="inventory">عرض الجرد</button></div><div class="table-wrap" id="recentTable"></div></div></div>
 <div><div class="panel glass"><div class="panel-head"><h2>⚡ إجراءات سريعة</h2><span class="muted" style="font-size:11px">اختر العملية لتجربتها</span></div><div class="actions"><button class="action" data-go="inventory"><span class="glass-icon" style="--tone:#b77fff">▦</span><span>جرد جديد</span></button><button class="action" data-go="deposits"><span class="glass-icon" style="--tone:#7cc8ed">◈</span><span>تسجيل إيداع</span></button><button class="action" data-go="salary"><span class="glass-icon" style="--tone:#80d8fa">💵</span><span>جرد سحب الرواتب</span></button><button class="action" data-go="globalAudit"><span class="glass-icon" style="--tone:#f4d37c">▥</span><span>فتح الجرد الشامل</span></button></div></div></div></div>
 </section>
+<dialog id="dashboardDialog" class="dash-dialog" aria-labelledby="dashboardDialogTitle"><div class="dash-dialog-heading"><span class="date-symbol">◇</span><h2 id="dashboardDialogTitle">تفاصيل الفترة</h2><button type="button" id="dashboardDialogClose" aria-label="إغلاق تفاصيل المؤشر">×</button></div><p id="dashboardDialogCaption"></p><div id="dashboardDialogContent" class="dash-dialog-body"></div></dialog>
 <section class="page" id="inventory" role="tabpanel"><div class="hero glass"><div><p class="eyebrow">INVENTORY WORKSPACE</p><h1>مركز الجرد المالي</h1><p>الجرد اليومي، المشتريات والمبيعات، والربح الصافي المباشر.</p></div><div class="hero-symbol" aria-hidden="true">🧾</div></div>
 <div class="panel glass"><div class="panel-head"><h2>إضافة جرد جديد</h2><span class="pill">الدورة الحالية · تجريبية</span></div><form id="inventoryForm" class="formgrid"><div class="field"><label for="invDate">التاريخ</label><input id="invDate" type="date" required></div><div class="field"><label for="invCost">إجمالي المشتريات ($)</label><input id="invCost" type="number" min="0" step="0.01" value="32" required></div><div class="field"><label for="invSales">إجمالي المبيعات ($)</label><input id="invSales" type="number" min="0" step="0.01" value="47" required></div><div class="field full"><label for="invNote">وصف أو ملاحظات الجرد</label><input id="invNote" maxlength="90" placeholder="مثال: مبيعات الألعاب وتطبيقات الدردشة"></div><div class="field full"><div class="result"><span>صافي الربح المحسوب</span><strong id="invProfit" class="positive">+$15.00</strong><span class="pill" id="invMargin">هامش الربح 31.91%</span></div></div><div class="form-actions"><button class="btn primary" type="submit" id="addInventory">＋ إضافة الجرد</button><button class="btn danger" type="button" id="closeInventory">🔒 إغلاق جرد اليوم</button><span class="muted" id="closeNotice">الجرد مفتوح</span></div></form></div>
 <div class="panel glass"><div class="panel-head"><div><h2>سجل الجرد</h2><p class="panel-sub">كل حركة تظهر مباشرة في لوحة التحكم</p></div><span class="pill" id="inventoryCount"></span></div><div id="inventoryTable" class="table-wrap"></div></div>
@@ -164,6 +183,48 @@ function metric(title,value,sub,icon,tone,detail){const tag=detail?'button':'art
 function switchTab(tab){qa('.page').forEach(p=>p.classList.toggle('active',p.id===tab));qa('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));$('sitesMenu').classList.toggle('is-selected',tab==='inventory'||tab==='salary');$('sitesMenu').open=false;root.dataset.page=tab;render();}
 qa('[data-tab]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));qa('[data-go]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.go)));document.addEventListener('pointerdown',e=>{if(!$('sitesMenu').contains(e.target))$('sitesMenu').open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')$('sitesMenu').open=false});
 function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),3000)}
+let dashFilter={from:dayISO().slice(0,7)+'-01',to:dayISO(),preset:'month'};
+function dashInRange(date){return (!dashFilter.from||date>=dashFilter.from)&&(!dashFilter.to||date<=dashFilter.to)}
+function dashRecordedRange(){return {inventory:inventory.filter(r=>dashInRange(r.date)),salaries:salaryAudits.filter(r=>dashInRange(r.date)),deposits:deposits.filter(r=>dashInRange(r.date)),debts:debts.filter(r=>dashInRange(r.date||''))}}
+function dashCashLedger(){
+const events=profitLedger().map(r=>({...r,sourceType:'profit'}));
+for(const d of debts){
+if(d.kind==='payable')events.push({id:d.id,date:d.date,source:'دين على الموقع',note:'تسجيل الدين: '+(d.note||d.name),amount:-d.amount,sourceType:'capital'});
+if(d.kind==='receivable'){
+const pays=(d.payments&&d.payments.length)?d.payments:(d.paid>0?[{date:d.date,amount:d.paid}]:[]);
+for(const p of pays)events.push({id:d.id,date:p.date||d.date,source:'تسديد دين للموقع',note:'مبلغ مستلم من '+d.name,amount:p.amount,sourceType:'capital'})
+}}
+return events.sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id)
+}
+function dashMoney(){const all=dashCashLedger(),selected=all.filter(r=>dashInRange(r.date)),earlier=dashFilter.from?all.filter(r=>r.date<dashFilter.from):[];
+const sum=a=>Math.round(a.reduce((total,r)=>total+r.amount,0)*100)/100;
+return {all,selected,opening:150+sum(earlier),change:sum(selected),closing:150+sum(earlier)+sum(selected)}}
+function datePlusDays(iso,n){const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function dateOfMonth(ym,last){const [y,m]=ym.split('-').map(Number);return [y,String(m).padStart(2,'0'),String(last?new Date(y,m,0).getDate():1).padStart(2,'0')].join('-')}
+function dashApply(from,to,preset){
+if(from&&to&&from>to){toast('تاريخ البداية لازم يكون قبل نهاية الفترة');return}
+dashFilter={from,to,preset};$('dashFrom').value=from;$('dashTo').value=to;
+$('dashMonth').value=from&&to&&from===dateOfMonth(from.slice(0,7),false)&&to===dateOfMonth(from.slice(0,7),true)?from.slice(0,7):'';
+qa('[data-dash-preset]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.dashPreset===preset)));renderDashboard();
+}
+$('dashFrom').value=dashFilter.from;$('dashTo').value=dashFilter.to;
+$('dashPeriodForm').addEventListener('submit',e=>{e.preventDefault();const month=$('dashMonth').value;
+let from=$('dashFrom').value,to=$('dashTo').value;
+if(month&&month!==dashFilter.from.slice(0,7)&&from===dashFilter.from&&to===dashFilter.to){from=dateOfMonth(month,false);to=dateOfMonth(month,true)}
+dashApply(from,to,'custom')});
+$('dashMonth').addEventListener('change',e=>{const ym=e.target.value;if(ym)dashApply(dateOfMonth(ym,false),dateOfMonth(ym,true),'custom')});
+$('dashQuick').addEventListener('click',e=>{const b=e.target.closest('[data-dash-preset]');if(!b)return;const p=b.dataset.dashPreset,today=dayISO();
+if(p==='month')dashApply(today.slice(0,7)+'-01',today,p);
+else if(p==='previous'){const d=new Date(today.slice(0,7)+'-01T12:00:00');d.setMonth(d.getMonth()-1);const ym=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0')].join('-');dashApply(dateOfMonth(ym,false),dateOfMonth(ym,true),p)}
+else if(p==='week')dashApply(datePlusDays(today,-6),today,p);
+else dashApply('','','all');
+});
+$('dashboardDialogClose').addEventListener('click',()=>$('dashboardDialog').close());
+$('dashboardDialog').addEventListener('click',e=>{if(e.target===$('dashboardDialog'))$('dashboardDialog').close()});
+function openDashboardDialog(){const dlg=$('dashboardDialog');$('dashboardDialogTitle').textContent=$('detailTitle').textContent;
+$('dashboardDialogCaption').textContent=$('detailCaption').textContent+' | '+$('dashRangeLabel').textContent;
+$('dashboardDialogContent').innerHTML=$('detailBody').innerHTML;if(!dlg.open)dlg.showModal()}
+$('dashboardDialogContent').addEventListener('click',e=>{const b=e.target.closest('[data-method-detail]');if(b){showDetail('deposits',b.dataset.methodDetail);openDashboardDialog()}});
 function profitLedger(){return [
 ...inventory.flatMap(r=>[{id:r.id,date:r.date,source:'جرد موقع الشحن',note:(r.note||'مبيعات الجرد')+' — مبيعات',amount:r.sales},{id:r.id,date:r.date,source:'جرد موقع الشحن',note:(r.note||'مشتريات الجرد')+' — مشتريات',amount:-r.cost}]),
 ...deposits.map(r=>({id:r.id,date:r.date,source:'الإيداعات / '+r.wallet,note:'صافي عمولة إيداع '+usd(r.amount),amount:r.profit})),
@@ -171,20 +232,75 @@ function profitLedger(){return [
 ].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id)}
 function detailsRows(entries){return entries.length?'<div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>المصدر</th><th>التفصيل</th><th>الأثر المالي</th></tr></thead><tbody>'+entries.map(r=>'<tr><td>'+clean(r.date)+'</td><td>'+clean(r.source)+'</td><td>'+clean(r.note)+'</td><td class="'+(r.amount>=0?'positive':'negative')+'">'+fmtSigned(r.amount)+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">ما في عمليات مسجلة بهالقسم بعد</div>'}
 function miniBalance(items){return '<div class="detail-summary">'+items.map(x=>'<div class="detail-tile"><span>'+clean(x.label)+'</span><strong class="'+(x.signed&&x.amount<0?'negative':x.signed&&x.amount>0?'positive':'')+'">'+(x.signed?fmtSigned(x.amount):usd(x.amount))+'</strong></div>').join('')+'</div>'}
-function showDetail(kind,wallet){activeDetail=kind;if(wallet)detailMethod=wallet;let title='',caption='',body='',rows=[],ledger=profitLedger();const pick=source=>ledger.filter(r=>r.source===source);
-if(kind==='profit'||kind==='capital'){const pos=ledger.filter(r=>r.amount>0).reduce((a,r)=>a+r.amount,0),neg=ledger.filter(r=>r.amount<0).reduce((a,r)=>a-r.amount,0),net=pos-neg;title=kind==='profit'?'تفاصيل الأرباح: الزيادة والنقص':'تفاصيل رأس المال وتغير الرصيد';caption='كل حركة موثقة في المعاينة بتاريخها ومصدرها، مع التفريق بين المبالغ الداخلة والخارجة';body=miniBalance([{label:'إجمالي الزيادات',amount:pos,signed:true},{label:'إجمالي النواقص',amount:-neg,signed:true},{label:kind==='capital'?'رأس المال بعد الربح (البداية $150)':'صافي الربح',amount:kind==='capital'?150+net:net,signed:kind!=='capital'}]);if(kind==='capital')body+='<p class="detail-foot">الرقم هنا رأس مال محاسبي تقديري = 150$ + صافي الأرباح المسجلة، وليس رصيد النقد والمحافظ الفعلي؛ الديون والتسويات لا تغيّره إلا بعد تسجيل أثر مالي صحيح.</p>';rows=ledger}
-else if(kind==='sales'||kind==='purchases'){title=kind==='sales'?'تفاصيل مبيعات موقع الشحن':'تفاصيل مشتريات موقع الشحن';caption='يمكن اختيار يوم أمس أو أي يوم سابق في جرد الشحن';rows=pick('جرد موقع الشحن').filter(r=>kind==='sales'?r.amount>=0:r.amount<=0);const amt=rows.reduce((a,r)=>a+r.amount,0);body=miniBalance([{label:'الإجمالي',amount:Math.abs(amt)},{label:'عدد السجلات',amount:rows.length}]).replace('>'+usd(rows.length)+'</strong>','>'+rows.length+' حركة</strong>')}
-else if(kind==='salary'){title='كشف صافي سحب الرواتب';caption='ربحك قبل شام كاش ناقص عمولة شراء شام كاش بالدولار، من غير خصم مبلغ المزود مجدداً';rows=pick('سحب الرواتب');const gross=salaryAudits.reduce((a,r)=>a+r.ownerProfit,0),sham=salaryAudits.reduce((a,r)=>a+r.shamFee,0);body=miniBalance([{label:'ربحي قبل عمولة شام',amount:gross,signed:true},{label:'خصم عمولة شام كاش',amount:-sham,signed:true},{label:'صافي الربح',amount:gross-sham,signed:true}])}
-else if(kind==='deposits'){title='الإيداعات: أرباح وحركات كل عملة';caption='مبلغ الإيداع الكامل لا يدخل صافي الأرباح؛ يدخل فقط ربح العمولة أو خسارتها';rows=ledger.filter(r=>r.source.startsWith('الإيداعات /'));body=miniBalance([{label:'مجموع مبالغ الإيداعات',amount:deposits.reduce((a,r)=>a+r.amount,0)},{label:'صافي ربح العمولات',amount:deposits.reduce((a,r)=>a+r.profit,0),signed:true}]);body+=depositMethodNav();body+=depositMethodDetails(detailMethod)}
-else if(kind==='debts'){title='تفاصيل المستحقات للموقع وعليه';caption='الديون غير المسددة تُعرض منفصلة عن الربح المحقق';const owing=debts.filter(d=>d.kind==='receivable').reduce((a,d)=>a+d.amount-d.paid,0),payable=debts.filter(d=>d.kind==='payable').reduce((a,d)=>a+d.amount-d.paid,0);body=miniBalance([{label:'للموقع',amount:owing},{label:'على الموقع',amount:payable},{label:'الصافي',amount:owing-payable,signed:true}]);body+='<div class="table-wrap"><table><thead><tr><th>الجهة</th><th>النوع</th><th>المبلغ</th><th>المتبقي</th></tr></thead><tbody>'+debts.map(d=>'<tr><td>'+clean(d.name)+'</td><td>'+(d.kind==='receivable'?'للموقع':'على الموقع')+'</td><td>'+usd(d.amount)+'</td><td>'+usd(d.amount-d.paid)+'</td></tr>').join('')+'</tbody></table></div>'}
-$('detailTitle').textContent=title;$('detailCaption').textContent=caption;$('detailTag').textContent='التفاصيل حسب العمليات المسجلة';$('detailBody').innerHTML=body+detailsRows(rows);
+function showDetail(kind,wallet){
+activeDetail=kind;if(wallet)detailMethod=wallet;
+let title='',caption='يعرض فقط العمليات ذات التاريخ ضمن الفترة التي اخترتها',body='',rows=[];
+const led=profitLedger().filter(r=>dashInRange(r.date)),cash=dashMoney(),range=dashRecordedRange();
+const sum=(arr,key)=>arr.reduce((a,r)=>a+(Number(r[key])||0),0);
+if(kind==='profit'){
+title='تفاصيل الأرباح: كل الزيادات والنواقص';rows=led;
+const gains=sum(led.filter(r=>r.amount>0),'amount'),losses=-sum(led.filter(r=>r.amount<0),'amount');
+body=miniBalance([{label:'زيادات الربح',amount:gains,signed:true},{label:'النواقص والتكاليف',amount:-losses,signed:true},{label:'صافي الربح في الفترة',amount:gains-losses,signed:true}]);
+}else if(kind==='capital'){
+title='تفاصيل رأس المال: بداية الفترة وتغيراته';rows=cash.selected;
+body=miniBalance([{label:'الرصيد عند بداية الفترة',amount:cash.opening},{label:'التغير أثناء الفترة',amount:cash.change,signed:true},{label:'الرصيد عند نهاية الفترة',amount:cash.closing}]);
+body+='<p class="detail-foot">حركات رأس المال تشمل أرباح الموقع وتحصيل الديون للموقع وخصم الديون على الموقع عند تسجيلها فقط. لا تُعامل قيمة الإيداع الكاملة كربح.</p>';
+}else if(kind==='sales'||kind==='purchases'){
+title=kind==='sales'?'مبيعات موقع الشحن':'مشتريات موقع الشحن';rows=led.filter(r=>r.source==='جرد موقع الشحن'&&(kind==='sales'?r.note.includes('مبيعات'):r.note.includes('مشتريات')));
+const amt=Math.abs(sum(rows,'amount'));body=miniBalance([{label:'المبلغ ضمن الفترة',amount:amt},{label:'عدد الحركات',amount:rows.length}]);
+}else if(kind==='salary'){
+title='كشف صافي ربح سحب الرواتب';rows=led.filter(r=>r.source==='سحب الرواتب');
+const profit=sum(range.salaries,'ownerProfit'),fee=sum(range.salaries,'shamFee');
+body=miniBalance([{label:'ربحك قبل عمولة شام',amount:profit,signed:true},{label:'عمولات شراء شام كاش',amount:-fee,signed:true},{label:'الربح النهائي',amount:profit-fee,signed:true}]);
+}else if(kind==='deposits'){
+title='حركة الإيداعات والأرباح حسب الطريقة';rows=led.filter(r=>r.source.startsWith('الإيداعات /'));
+body=miniBalance([{label:'أصل الإيداعات USD',amount:sum(range.deposits,'amount')},{label:'صافي الربح فقط',amount:sum(range.deposits,'profit'),signed:true}]);body+=depositMethodNav()+depositMethodDetails(detailMethod);
+}else if(kind==='debts'){
+title='الديون والمستحقات خلال الفترة';
+const relevant=range.debts,receivable=relevant.filter(d=>d.kind==='receivable'),payable=relevant.filter(d=>d.kind==='payable');
+body=miniBalance([{label:'ديون للموقع سُجلت',amount:sum(receivable,'amount')},{label:'ديون على الموقع سُجلت',amount:sum(payable,'amount')},{label:'عدد السجلات',amount:relevant.length}]);
+rows=cash.selected.filter(r=>r.sourceType==='capital');
+}
+$('detailTitle').textContent=title;$('detailCaption').textContent=caption;
+$('detailTag').textContent=dashFilter.from||dashFilter.to?'فترة محددة':'كل السجلات';
+$('detailBody').innerHTML=body+detailsRows(rows)
 }
 function depositMethodNav(){return '<div class="detail-methods">'+depositMethods().map(name=>'<button type="button" data-method-detail="'+clean(name)+'" aria-pressed="'+(name===detailMethod)+'">'+clean(name)+'</button>').join('')+'</div>'}
-function depositMethodDetails(wallet){const rows=deposits.filter(r=>r.wallet===wallet).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);const last=rows[0];return '<div class="notice"><strong>'+clean(wallet)+'</strong> · '+(last?'آخر إيداع بتاريخ '+clean(last.date)+' بقيمة '+Number(last.originalAmount).toLocaleString('en-US')+' '+clean(last.currencyCode)+' = '+usd(last.amount)+' · صافي الربح '+fmtSigned(last.profit):'لا يوجد إيداع مسجل بهذه العملة')+'</div>'+detailsRows(rows.map(r=>({...r,source:wallet,note:'إيداع '+Number(r.originalAmount).toLocaleString('en-US')+' '+clean(r.currencyCode)+' = '+usd(r.amount),amount:r.profit})))}
-$('metrics').addEventListener('click',e=>{const btn=e.target.closest('[data-detail]');if(btn){showDetail(btn.dataset.detail);$('dashboardDetails').scrollIntoView({behavior:'smooth',block:'start'})}});
+function depositMethodDetails(wallet){const rows=deposits.filter(r=>r.wallet===wallet&&dashInRange(r.date)).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);const last=rows[0];return '<div class="notice"><strong>'+clean(wallet)+'</strong> · '+(last?'آخر إيداع بتاريخ '+clean(last.date)+' بقيمة '+Number(last.originalAmount).toLocaleString('en-US')+' '+clean(last.currencyCode)+' = '+usd(last.amount)+' · صافي الربح '+fmtSigned(last.profit):'لا يوجد إيداع مسجل بهذه العملة')+'</div>'+detailsRows(rows.map(r=>({...r,source:wallet,note:'إيداع '+Number(r.originalAmount).toLocaleString('en-US')+' '+clean(r.currencyCode)+' = '+usd(r.amount),amount:r.profit})))}
+$('metrics').addEventListener('click',e=>{const btn=e.target.closest('[data-detail]');if(btn){showDetail(btn.dataset.detail);openDashboardDialog()}});
 $('detailBody').addEventListener('click',e=>{const btn=e.target.closest('[data-method-detail]');if(btn)showDetail(activeDetail,btn.dataset.methodDetail)});
-function renderDashboard(){const t=totals();$('metrics').innerHTML=metric('إجمالي المبيعات',usd(t.sales),'مبيعات جرد الشحن','🛒',tones.sales,'sales')+metric('إجمالي المشتريات',usd(t.cost),'تكاليف جرد الشحن','📦',tones.cost,'purchases')+metric('صافي الربح',fmtSigned(t.profit+t.fees+t.salaryProfit),'كل الزيادات والنواقص','📈',tones.profit,'profit')+metric('ربح سحب الرواتب',fmtSigned(t.salaryProfit),'بعد عمولة شام كاش بالدولار','💵',tones.cyan,'salary')+metric('صافي الإيداعات',fmtSigned(t.fees),'العمولة فقط، وليس مبلغ الإيداع','💳',tones.expense,'deposits')+metric('رأس المال المحاسبي',usd(t.capital),'البداية $150 + صافي الأرباح','💎',tones.capital,'capital')+metric('الديون',usd(debts.reduce((a,d)=>a+(d.kind==='receivable'?1:-1)*(d.amount-d.paid),0)),'صافي الديون المفتوحة','🤝',tones.profit,'debts');
-const days=Array.from({length:7},(_,i)=>dayISO(i-6));const vals=days.map(d=>inventory.filter(r=>r.date===d).reduce((a,r)=>a+r.sales-r.cost,0)+deposits.filter(r=>r.date===d).reduce((a,r)=>a+r.profit,0)+salaryAudits.filter(r=>r.date===d).reduce((a,r)=>a+r.netProfit,0));const peak=Math.max(1,...vals);$('profitBars').innerHTML=days.map((d,i)=>'<div class="bar-wrap '+(vals[i]===peak?'best':'')+'"><strong>'+usd(vals[i])+'</strong><div class="bar" style="height:'+Math.max(4,vals[i]/peak*127)+'px"></div><small>'+shortDate(d)+'</small></div>').join('');const latest=[...inventory.map(r=>({...r,profit:r.sales-r.cost,label:r.note||'جرد الشحن'})),...salaryAudits.map(r=>({date:r.date,id:r.id,profit:r.netProfit,label:'سحب الرواتب'})),...deposits.map(r=>({date:r.date,id:r.id,profit:r.profit,label:'إيداع '+r.wallet}))].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).slice(0,4);$('recentTable').innerHTML=latest.length?'<table><thead><tr><th>التاريخ</th><th>الوصف</th><th>الربح</th></tr></thead><tbody>'+latest.map(r=>'<tr><td>'+shortDate(r.date)+'</td><td>'+clean(r.label)+'</td><td class="'+(r.profit>=0?'positive':'negative')+'">'+fmtSigned(r.profit)+'</td></tr>').join('')+'</tbody></table>':'<div class="empty">لا توجد عمليات</div>';showDetail(activeDetail);
+function renderDashboard(){
+const a=dashRecordedRange(),cash=dashMoney(),sum=(arr,key)=>arr.reduce((p,r)=>p+(Number(r[key])||0),0);
+const sales=sum(a.inventory,'sales'),cost=sum(a.inventory,'cost'),salaryNet=sum(a.salaries,'netProfit'),depositNet=sum(a.deposits,'profit');
+const profit=sales-cost+salaryNet+depositNet;
+const registeredReceivables=sum(a.debts.filter(d=>d.kind==='receivable'),'amount');
+const registeredPayables=sum(a.debts.filter(d=>d.kind==='payable'),'amount');
+$('dashRangeLabel').textContent=(dashFilter.from||'من بداية السجلات')+' ← '+(dashFilter.to||'حتى اليوم');
+$('dashRecordsCount').textContent=(a.inventory.length+a.salaries.length+a.deposits.length+a.debts.length)+' سجلات ضمن الفترة';
+$('cycleOverview').textContent='لوحة التحكم تعرض الفترة المختارة فقط. رأس المال: '+usd(cash.opening)+' في بدايتها، تغير '+fmtSigned(cash.change)+'، ورصيد نهايتها '+usd(cash.closing)+'.';
+$('metrics').innerHTML=
+metric('إجمالي المبيعات',usd(sales),'موقع الشحن خلال الفترة','◈',tones.sales,'sales')+
+metric('إجمالي المشتريات',usd(cost),'موقع الشحن خلال الفترة','▧',tones.cost,'purchases')+
+metric('صافي الربح',fmtSigned(profit),'كل مصادر الربح والنقص','↗',tones.profit,'profit')+
+metric('ربح سحب الرواتب',fmtSigned(salaryNet),'بعد خصم عمولات شام','◉',tones.cyan,'salary')+
+metric('ربح الإيداعات',fmtSigned(depositNet),'الربح فقط وليس أصل الإيداع','◇',tones.expense,'deposits')+
+metric('رأس المال نهاية الفترة',usd(cash.closing),'رصيد البداية + حركة الفترة','◆',tones.capital,'capital')+
+metric('ديون للموقع مسجلة',usd(registeredReceivables),'تم تسجيلها ضمن الفترة','⇧',tones.sales,'debts')+
+metric('ديون على الموقع مسجلة',usd(registeredPayables),'تم تسجيلها ضمن الفترة','⇩',tones.cost,'debts');
+const end=dashFilter.to||dayISO();
+const days=Array.from({length:7},(_,i)=>datePlusDays(end,i-6)).filter(d=>dashInRange(d));
+const allProfit=profitLedger();const vals=days.map(d=>Math.round(allProfit.filter(r=>r.date===d).reduce((p,r)=>p+r.amount,0)*100)/100);
+const peak=Math.max(1,...vals.map(Math.abs));
+$('profitBars').innerHTML=days.map((d,i)=>'<div class="bar-wrap '+(vals[i]===Math.max(...vals)?'best':'')+'"><strong class="'+(vals[i]<0?'negative':'positive')+'">'+fmtSigned(vals[i])+'</strong><div class="bar" style="height:'+Math.max(5,Math.abs(vals[i])/peak*127)+'px"></div><small>'+shortDate(d)+'</small></div>').join('')||'<div class="empty">لا توجد أيام ضمن هذا النطاق</div>';
+const latest=[
+...a.inventory.map(r=>({id:r.id,date:r.date,profit:r.sales-r.cost,label:r.note||'جرد الشحن'})),
+...a.salaries.map(r=>({id:r.id,date:r.date,profit:r.netProfit,label:'سحب الرواتب'})),
+...a.deposits.map(r=>({id:r.id,date:r.date,profit:r.profit,label:'إيداع '+r.wallet})),
+...a.debts.map(r=>({id:r.id,date:r.date,profit:r.kind==='payable'?-r.amount:0,label:r.kind==='receivable'?'دين للموقع: '+r.name:'دين على الموقع: '+r.name}))
+].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).slice(0,8);
+$('recentTable').innerHTML=latest.length?'<table><thead><tr><th>التاريخ</th><th>العملية</th><th>أثرها</th></tr></thead><tbody>'+
+latest.map(r=>'<tr><td>'+clean(r.date)+'</td><td>'+clean(r.label)+'</td><td class="'+(r.profit<0?'negative':'positive')+'">'+fmtSigned(r.profit)+'</td></tr>').join('')+'</tbody></table>':'<div class="empty">لا يوجد سجلات بالفترة المختارة</div>';
+showDetail(activeDetail);
 }
 function renderInventory(){const rows=inventory.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);$('inventoryCount').textContent=rows.length+' سجلات';$('inventoryTable').innerHTML='<table><thead><tr><th>التاريخ</th><th>البيان</th><th>مشتريات</th><th>مبيعات</th><th>الربح</th><th>الحالة</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+shortDate(r.date)+'</td><td>'+clean(r.note||'جرد يومي')+'</td><td class="negative">'+usd(r.cost)+'</td><td class="positive">'+usd(r.sales)+'</td><td class="'+(r.sales-r.cost>=0?'positive':'negative')+'">'+fmtSigned(r.sales-r.cost)+'</td><td><span class="pill '+(closed.has(r.date)?'warning':'ok')+'">'+(closed.has(r.date)?'🔒 مغلق':'مفتوح')+'</span></td></tr>').join('')+'</tbody></table>';$('closeNotice').textContent=closed.has($('invDate').value)?'🔒 هذا اليوم مغلق':'الجرد مفتوح';$('addInventory').disabled=closed.has($('invDate').value)}
 function updateInv(){const cost=Number($('invCost').value),sales=Number($('invSales').value);const valid=Number.isFinite(cost)&&Number.isFinite(sales)&&cost>=0&&sales>=0;const profit=valid?sales-cost:0;$('invProfit').textContent=valid?fmtSigned(profit):'—';$('invProfit').className=profit>=0?'positive':'negative';$('invMargin').textContent=valid&&sales>0?'هامش الربح '+(profit/sales*100).toFixed(1)+'%':'هامش الربح —'}
