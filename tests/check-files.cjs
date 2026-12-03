@@ -21,8 +21,13 @@ assert(html.includes('family=Cairo') && html.includes('family=Inter'),'Google Fo
 assert(html.includes('media="print"') && html.includes('this.media'),'Fonts are nonblocking');
 assert(html.includes('LUCIDE_SYMBOLS') && html.includes('data-lucide-ref') && html.includes('lucide@0.468.0'),'Lucide icons with offline SVG fallbacks');
 assert(html.includes('settingsAppearanceForm') && html.includes('data-form="appearance"') && html.includes('financeprefs'),'Advanced settings are connected');
+assert(html.includes('workspace-layout') && html.includes('sidePanel') && html.includes('topSearchResults') && html.includes('notificationsPanel'),'RTL Sidebar, sticky search and notifications shell');
+assert(html.includes('function searchSections(') && html.includes('function refreshNotifications('),'functional section search and activity panel');
 assert(html.includes('Dark Neon Glass System') && html.includes('neon-design-preview') && html.includes('Modern Tech / Neon UI'),'Dark Neon Glass theme is deployed');
 assert(html.includes('dashboardIntelligence') && html.includes('control-link') && html.includes('UI_PRESETS'),'Intelligent dashboard and colour-coded navigation');
+assert(['btn-pill','btn-rounded','btn-glass','btn-icon','buttonStylePreview'].every(token=>html.includes(token)),'Four functional button designs included');
+assert(html.includes('fx-spotlight') && html.includes('fxCountUp') && html.includes('fx-window-in'),'Integrated motion system');
+assert(['data-wallpaper=\"diagonal\"','data-wallpaper=\"grid\"'].every(token=>html.includes(token)),'Editable line wallpapers available');
 assert(html.includes('function fxCountUp()') && html.includes('function animateView()') && html.includes('function refreshSpotlight()'),'Motion engine is bundled');
 assert(html.includes('uiMotionLevel') && html.includes('uiCountUp') && html.includes('uiSpotlight'),'Motion preferences are configurable');
 assert(html.includes('prefers-reduced-motion: reduce') && html.includes('fx-dialog-in') && html.includes('fx-row-in'),'Reduced-motion support, dialog and table animations');

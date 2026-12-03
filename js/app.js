@@ -293,7 +293,7 @@ document.addEventListener('pointermove',event=>{
 document.addEventListener('pointerleave',()=>{spotlightNode?.classList.remove('fx-spotlight');spotlightNode=null});
 reducedMotionMedia?.addEventListener?.('change',()=>{spotlightNode?.classList.remove('fx-spotlight');spotlightNode=null;applyUi();});
 
-function render(){try{if(E.advanceCycles(st)>0)filter={...st.currentCycle};save()}catch(e){console.warn('Cycle update',e)}$('#liveClock').textContent=prettyDate(E.localToday());updateWindowStatus();document.documentElement.style.setProperty('--blur',st.settings.glass+'px');document.body.classList.toggle('scale-tight',!!st.settings.compact);document.body.classList.toggle('no-motion',!st.settings.motion);applyUi();
+function render(){try{if(E.advanceCycles(st)>0)filter={...st.currentCycle};save()}catch(e){console.warn('Cycle update',e)}if($('#liveClock'))$('#liveClock').textContent=prettyDate(E.localToday());updateWindowStatus();document.documentElement.style.setProperty('--blur',st.settings.glass+'px');document.body.classList.toggle('scale-tight',!!st.settings.compact);document.body.classList.toggle('no-motion',!st.settings.motion);applyUi();
 $$('[data-page].nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const views={dashboard:pageDashboard,charge:pageCharge,salary:pageSalary,deposits:pageDeposits,expenses:pageExpenses,receivable:()=>pageDebts('receivable'),payable:()=>pageDebts('payable'),capital:pageCapital,audit:pageAudit,reports:pageReports,settings:pageSettings,help:pageHelp};$('#view').innerHTML=(views[page]||views.dashboard)();updateComputed();animateView();}
 function updateComputed(){
  if(page==='charge'&&$('#chargeNet')){const a=Number(get('chargeSales')),b=Number(get('chargeCost'));$('#chargeNet').textContent=get('chargeSales')!==''&&get('chargeCost')!==''&&Number.isFinite(a-b)?signed(Math.round((a-b)*100)):'—'}
@@ -347,7 +347,7 @@ function updateComputed(){
  });
  if(page==='deposits'&&subDeposit==='add')updateDepositFields();
 }
-function go(p){page=p;editingId=null;if(p==='deposits')subDeposit='add';hideMenus();if(workspaceMode==='minimized'||workspaceMode==='closed')workspace('normal');render();window.scrollTo({top:0,behavior:'smooth'})}
+function go(p){page=p;editingId=null;if(p==='deposits')subDeposit='add';hideMenus();closeSidebar();closeTopSearch();closeNotifications();if(workspaceMode==='minimized'||workspaceMode==='closed')workspace('normal');render();window.scrollTo({top:0,behavior:'smooth'})}
 function hideMenus(){for(const n of ['sitesOptions','debtsOptions']){const e=$('#'+n);if(e)e.hidden=true}for(const b of ['sitesToggle','debtsToggle'])$('#'+b)?.setAttribute('aria-expanded','false')}
 function toggleMenu(which){const menu=$('#'+which+'Options'),btn=$('#'+which+'Toggle');const opening=menu.hidden;hideMenus();if(opening){menu.hidden=false;btn.setAttribute('aria-expanded','true');const rect=btn.getBoundingClientRect();menu.style.position='fixed';menu.style.top=Math.min(rect.bottom+8,window.innerHeight-130)+'px';menu.style.right=Math.max(7,window.innerWidth-rect.right)+'px';menu.style.zIndex='150';}}
 function exportBlob(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
@@ -409,7 +409,30 @@ function updateWindowStatus(){
  if(cy)cy.textContent='الدورة '+prettyDate(st.currentCycle.start)+' — '+prettyDate(st.currentCycle.end);
  if(task)task.textContent=new Date().toLocaleString('en-GB',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
  if(status)status.textContent='النافذة: '+title+' · البيانات محلية';
+ const section=$('#topbarSection');if(section)section.textContent=title;
+ const bal=$('#topBalanceAmount');if(bal){try{bal.textContent=money(E.capitalAsOf(st,E.localToday()))}catch{bal.textContent='—'}}
+ refreshNotifications();
 }
+/* Smart shell: accessible mobile drawer, instant local section search, and recent audit activity. */
+function openSidebar(){const side=$('#sidePanel'),overlay=$('#sidebarBackdrop');if(!side||!overlay)return;side.classList.add('is-open');overlay.hidden=false;$('#sidebarToggle')?.setAttribute('aria-expanded','true');}
+function closeSidebar(){const side=$('#sidePanel'),overlay=$('#sidebarBackdrop');if(!side||!overlay)return;side.classList.remove('is-open');overlay.hidden=true;$('#sidebarToggle')?.setAttribute('aria-expanded','false');}
+function closeTopSearch(){const results=$('#topSearchResults');if(results)results.hidden=true;$('#topSearch')?.setAttribute('aria-expanded','false');}
+function searchSections(term){const out=$('#topSearchResults');if(!out)return;const q=String(term||'').trim().toLowerCase();const items=Object.entries(pageTitles).filter(([id,label])=>!q||label.toLowerCase().includes(q)||id.includes(q)).slice(0,10);
+ out.innerHTML=items.length?items.map(([id,label])=>'<button type="button" role="option" data-page="'+id+'">'+icon(id==='salary'?'briefcase':id==='charge'?'cart':id==='deposits'?'deposit':id==='receivable'||id==='payable'?'debt':id==='expenses'?'receipt':id==='capital'?'wallet':id==='audit'?'database':id==='reports'?'chart':id==='settings'?'settings':id==='help'?'help':'dashboard')+'<span>'+escape(label)+'</span></button>').join(''):'<div class="empty">ما في أقسام مطابقة للبحث</div>';
+ out.hidden=false;$('#topSearch').setAttribute('aria-expanded','true');}
+function refreshNotifications(){const list=$('#notificationsList');if(!list)return;const events=Array.isArray(st.audit)?st.audit.slice(-6).reverse():[];
+ list.innerHTML=events.length?events.map(x=>'<div class="notifications-entry"><strong>'+escape(x.action||'حركة مالية')+'</strong><small>'+escape(x.message||x.entity||'')+' · '+escape(x.date||'')+'</small></div>').join(''):'<div class="empty">لا توجد حركات مالية مسجلة بعد</div>';
+ const dot=$('#notificationDot');if(dot)dot.hidden=events.length===0;}
+function closeNotifications(){const panel=$('#notificationsPanel');if(panel)panel.hidden=true;$('#notificationsToggle')?.setAttribute('aria-expanded','false');}
+$('#sidebarToggle')?.addEventListener('click',()=>{if($('#sidePanel').classList.contains('is-open'))closeSidebar();else{closeNotifications();closeTopSearch();openSidebar()}});
+$('#sidebarBackdrop')?.addEventListener('click',closeSidebar);
+$('#topSearch')?.addEventListener('focus',e=>{closeNotifications();searchSections(e.target.value)});
+$('#topSearch')?.addEventListener('input',e=>searchSections(e.target.value));
+$('#topSearch')?.addEventListener('keydown',e=>{if(e.key==='Escape'){closeTopSearch();e.target.blur()}else if(e.key==='Enter'){e.preventDefault();const first=$('#topSearchResults [data-page]');if(first){go(first.dataset.page);e.target.blur()}}});
+$('#notificationsToggle')?.addEventListener('click',()=>{const panel=$('#notificationsPanel');const opening=panel.hidden;closeTopSearch();panel.hidden=!opening;$('#notificationsToggle').setAttribute('aria-expanded',String(opening));if(opening)refreshNotifications()});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.topbar-search-wrap'))closeTopSearch();if(!e.target.closest('.notifications-wrap'))closeNotifications()});
+window.addEventListener('resize',()=>{if(window.innerWidth>900)closeSidebar()});
+
 function workspace(mode){
  workspaceMode=mode;const minimized=mode==='minimized'||mode==='closed';
  $('#windowShell').hidden=minimized;$('#workspaceStandby').hidden=!minimized;
@@ -434,8 +457,8 @@ $('#launcherSearch').addEventListener('input',e=>filterLauncher(e.target.value))
 $('#winLauncher').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b){closeLauncher();workspace('normal')}});
 document.addEventListener('click',e=>{if(!e.target.closest('#winLauncher')&&!e.target.closest('#winStart'))closeLauncher()});
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape')closeLauncher();
- if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if($('#winLauncher').hidden)openLauncher();else closeLauncher();return}
+ if(e.key==='Escape'){closeLauncher();closeSidebar();closeTopSearch();closeNotifications()}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();closeLauncher();$('#topSearch')?.focus();return}
  if(e.altKey&&['1','2','3'].includes(e.key)){e.preventDefault();closeLauncher();workspace('normal');go(({1:'dashboard',2:'salary',3:'charge'})[e.key])}
 });
 // Keep Windows status clock current even while navigating.

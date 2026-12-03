@@ -40,3 +40,10 @@ Cairo for Arabic, Inter for Latin numerals/text (Google Fonts), and optional pin
 ## Ultra-Smooth Motion & Micro-interactions
 Progressive reveal for sections, dashboard counter transitions, fine-pointer glow tracking, and soft window/menu/dialog/table transitions. Control motion level (ultra, balanced, minimal, off), count-up and pointer glow in Settings > Appearance. Honors `prefers-reduced-motion`, touch devices and app motion opt-out. Calculations are synchronous; animations are visual only.
 Run `python tests/browser_motion.py` for Chromium interaction checks (requires Playwright).
+
+### Neon button family and line wallpapers
+The UI now distinguishes four button types: pill, rounded rectangle, ghost/glass, and icon buttons. Interactive previews in the Settings appearance center navigate to their respective pages. Wallpaper styles (diagonal tech traces, grid, soft, none) and line opacity are user-controlled. CSS motion settings and `prefers-reduced-motion` are respected. Test with `python tests/browser_buttons.py` and `python tests/browser_motion.py`.
+
+
+### Dashboard shell update
+RTL right sidebar on desktop; accessible mobile off-canvas drawer; sticky quick-search topbar (Ctrl+K), as-of-today local accounting capital indicator, and a recent local audit activity panel. No backend notifications or cloud sync are implied.
