@@ -1,0 +1,45 @@
+from pathlib import Path
+from functools import partial
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from threading import Thread
+from playwright.sync_api import sync_playwright, expect
+root=Path(__file__).resolve().parents[1]
+server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=str(root)))
+Thread(target=server.serve_forever,daemon=True).start()
+url=f"http://127.0.0.1:{server.server_port}/"
+with sync_playwright() as p:
+ browser=p.chromium.launch(headless=True,args=["--no-sandbox"])
+ for width,height in [(1440,900),(900,1100),(390,850)]:
+  ctx=browser.new_context(viewport={"width":width,"height":height},reduced_motion="reduce",service_workers="block")
+  page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+  page.goto(url,wait_until="domcontentloaded");expect(page.locator("#dashboard h1")).to_be_visible()
+  def quick(key,fields):
+   page.locator("#dashboard [data-open=quick]").click()
+   page.locator("dialog[open] [data-act=new][data-id="+key+"]").click()
+   f=page.locator("dialog[open] form")
+   for k,v in fields.items():f.locator("[name="+k+"]").fill(v)
+   f.locator("button[type=submit]").click()
+   page.locator("dialog[open][data-key=confirm] [data-confirm=yes]").click()
+   expect(page.locator("dialog[open]")).to_have_count(0)
+  quick("charge",{"cost":"120","sales":"160"})
+  quick("salary",{"total":"100","providerPct":"3.5","profitPct":"4","sham":"2"})
+  quick("expense",{"amount":"5","category":"test"})
+  quick("deposit",{"original":"100","siteFee":"0","providerFee":"0"})
+  expect(page.locator("#dashboard [data-open=profit] strong")).to_have_text("$37.00")
+  expect(page.locator("#dashboard [data-open=deposit].kpi strong")).to_have_text("$100.00")
+  expect(page.locator("#topBalance")).to_have_text("$187.00")
+  for k in ["charge","salary","deposit","expense","receivable","payable","capital","audit","reports","archive","history","import","notifications","settings","help"]:
+   page.evaluate("(k)=>document.querySelector('#nav [data-open='+k+']').click()",k)
+   d=page.locator("dialog[open]");expect(d).to_have_count(1)
+   d.locator("[data-win=max]").click();expect(d).to_have_class("win max")
+   d.locator("[data-win=max]").click();d.locator("[data-win=close]").click()
+   expect(page.locator("dialog[open]")).to_have_count(0)
+   assert page.url==url
+  page.reload(wait_until="domcontentloaded")
+  expect(page.locator("#dashboard [data-open=profit] strong")).to_have_text("$37.00")
+  assert not errors,errors
+  assert page.evaluate("document.body.scrollWidth<=innerWidth+4"),width
+  print("PASS",width,height,"accounting, windows, reload")
+  ctx.close()
+ browser.close()
+server.shutdown()

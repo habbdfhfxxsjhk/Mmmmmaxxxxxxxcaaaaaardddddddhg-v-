@@ -1,15 +1,11 @@
 name: Finance Pro checks
-on:
-  push:
-    paths: ['index.html', 'js/**', 'css/**', 'assets/**', 'sw.js', 'manifest.webmanifest', 'tests/**', '.github/workflows/finance-tests.yml']
-  pull_request:
-  workflow_dispatch:
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
   finance:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,7 +13,6 @@ jobs:
           node-version: '22'
       - run: node tests/finance.test.cjs
       - run: node tests/check-files.cjs
-
       - run: python -m pip install playwright
       - run: python -m playwright install --with-deps chromium
-      - run: python tests/browser_popup.py
+      - run: python tests/browser_clean.py
