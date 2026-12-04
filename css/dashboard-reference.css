@@ -145,3 +145,72 @@ body.dashboard-reference .foot{background:#0b0712;border-top:1px solid #46315134
 @media(max-width:600px){body.dashboard-reference .app{padding:5px 4px 16px}body.dashboard-reference .window-shell{border-radius:14px}body.dashboard-reference .topbar{border-radius:13px 13px 0 0}body.dashboard-reference .workspace-content .main{padding:20px 10px 13px}.ref-dashboard-head{flex-direction:column;align-items:stretch;gap:17px;margin-bottom:18px}.ref-dashboard-intro h1{font-size:26px}.ref-dashboard-actions{justify-content:flex-start}.ref-kpi-grid,.ref-secondary-grid{gap:9px}.ref-kpi{min-height:140px;padding:12px}.ref-kpi-head small{font-size:10px}.ref-kpi-value{font-size:18px!important;white-space:normal;overflow-wrap:anywhere}.ref-kpi-icon{width:36px;height:36px;border-radius:11px}.ref-kpi-icon svg{width:18px;height:18px}.ref-kpi-foot{flex-wrap:wrap;gap:5px;margin-top:13px}.ref-kpi-foot small{font-size:9px}.ref-kpi-chip{font-size:9px;padding:4px 7px}.ref-analytics{gap:12px;margin:18px 0}.ref-line-card,.ref-donut-card{padding:16px 12px;min-height:unset}.ref-card-heading h2{font-size:16px}.ref-line-title{flex-wrap:wrap}.ref-chart-canvas{height:240px}.ref-donut-wrap{min-height:230px}.ref-filter{padding:14px}.ref-filter-head{flex-direction:column;align-items:flex-start}.ref-secondary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ref-secondary-grid .ref-kpi{min-height:136px}.ref-footer-links .feature-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.ref-data-assurance{line-height:1.8}}
 @media(prefers-reduced-motion:reduce){.ref-action,.ref-kpi{transition:none!important;transform:none!important}}
 @media print{body.dashboard-reference .side-panel,body.dashboard-reference .ref-dashboard-actions,body.dashboard-reference .ref-filter .btn{display:none!important}body.dashboard-reference .workspace-layout{display:block}body.dashboard-reference .ref-card{break-inside:avoid;background:white!important;color:#151020!important;border:1px solid #ddd!important}}
+/* V14: consistent reference workspace for laptop/tablet and section windows. */
+body.dashboard-reference .app{max-width:none;width:100%;padding:0}
+body.dashboard-reference .window-shell{border:0;border-radius:0;min-height:100dvh;background:#0d0a15;box-shadow:none}
+body.dashboard-reference .window-shell>.topbar{position:sticky;top:0;border-radius:0;min-height:76px;z-index:1100;padding:12px 22px;background:#100d1a;border-bottom:1px solid #3a3048}
+body.dashboard-reference .workspace-layout{grid-template-columns:246px minmax(0,1fr)}
+body.dashboard-reference .side-panel{top:76px;min-height:calc(100dvh - 76px);max-height:calc(100dvh - 76px);background:#13101e;padding-bottom:16px;overscroll-behavior:contain}
+body.dashboard-reference .side-panel .sidebar-foot{position:static;margin-top:16px;padding:12px}
+body.dashboard-reference .workspace-content .main{padding:24px 28px}
+body.dashboard-reference .ref-card,body.dashboard-reference .panel.glass,body.dashboard-reference .metric.glass,.pro-section-window .panel.glass,.pro-section-window .metric.glass{background:#171322;border:1px solid #40364f;box-shadow:0 6px 22px #0003;border-radius:15px}
+body.dashboard-reference .ref-kpi{min-height:148px}
+body.dashboard-reference .ref-analytics{margin-top:20px;gap:16px}
+body.dashboard-reference .ref-line-card,body.dashboard-reference .ref-donut-card{min-height:345px}
+body.dashboard-reference .ref-chart-canvas{height:250px}
+body.dashboard-reference .ref-donut-wrap{min-height:215px}
+body.dashboard-reference .ref-donut{width:195px;height:195px}
+body.dashboard-reference .topbar-heading{flex-shrink:0}
+body.dashboard-reference .ref-profile{min-width:0}
+body.dashboard-reference .side-panel .nav-btn{min-height:43px}
+body.dashboard-reference .side-panel .nav-btn.active{border-inline-start:3px solid #b46cff!important}
+body.dashboard-reference .ref-action.primary,.pro-section-window .btn.primary,.window-dialog .btn.primary,.pro-open-form{background:linear-gradient(115deg,#a64de9,#7738e8)!important;border:1px solid #b879f0!important;color:white!important;box-shadow:0 5px 20px #8e3fe43d!important}
+.pro-section-window{position:fixed;inset:88px 258px 14px 14px;margin:0;max-width:none;max-height:none;width:auto;height:auto;padding:0;overflow:hidden;background:#100d19;color:var(--fg);border:1px solid #5c4675;border-radius:15px;box-shadow:0 24px 75px #0009,0 0 30px #a15af321;z-index:1050}
+.pro-section-window[open]{display:flex;flex-direction:column;animation:pro-enter .2s ease-out}
+.pro-window-head{display:flex;align-items:center;gap:11px;flex-shrink:0;padding:12px 16px;background:linear-gradient(110deg,#261b37,#171323 75%);border-bottom:1px solid #463554}
+.pro-window-icon{width:37px;height:37px;border:1px solid #75529c;border-radius:10px;background:#3d255c;color:#d4a7ff;display:grid;place-items:center}
+.pro-window-icon svg{width:22px;height:22px}
+.pro-window-caption{flex:1;display:grid;gap:3px;min-width:0}
+.pro-window-caption small{font-size:9px;color:#ad93ca;letter-spacing:.8px;direction:ltr;text-align:right}
+.pro-window-caption strong{font-size:15px;color:#f6efff}
+.pro-window-control{width:35px;height:35px;display:grid;place-items:center;border:1px solid #59416f;border-radius:8px;background:#261c39;color:white;font-size:21px;cursor:pointer;transition:background .15s,transform .15s}
+.pro-window-control:hover{background:#482a68}.pro-window-control:active{transform:scale(.94)}.pro-window-control.pro-close:hover{background:#9d345e;border-color:#e081a7}
+.pro-window-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:20px}
+.pro-window-content #view{min-height:0;padding:0!important;min-width:0}
+.pro-section-window.is-max{inset:8px;z-index:1400}
+.pro-section-window .hero{padding:7px 0 17px;min-height:0;border:none;background:none!important;box-shadow:none!important;margin:0 0 10px}
+.pro-section-window .hero h1{font-size:26px;margin:0}
+.pro-section-window .hero:before,.pro-section-window .hero:after{display:none}
+.pro-section-window .hero .orb{height:44px;width:44px;border-radius:12px;transform:none}
+.pro-section-window .hero .orb svg{height:24px;width:24px}
+.pro-section-window .metrics,.pro-section-window .salary-overview{gap:12px}
+.pro-section-window .metric{min-height:119px}
+.pro-section-window .panel{padding:19px}
+.pro-section-window .btn,.window-dialog .btn{border-radius:9px;min-height:40px}
+.pro-section-window .field input,.pro-section-window .field select,.pro-section-window .field textarea,.window-dialog .field input,.window-dialog .field select,.window-dialog .field textarea{background:#110e1c;border-color:#49395c;border-radius:9px}
+.pro-section-window .table-scroll,.window-dialog .table-scroll{border:1px solid #3d324b;border-radius:11px;background:#130f1e}
+.pro-section-window th,.window-dialog th{background:#21182e}
+.pro-section-window .salary-workspace-grid{grid-template-columns:minmax(0,1fr)}
+.pro-section-window .salary-guidance,.pro-section-window .guide-window{display:none}
+body:not(.pro-help) #view .hero p,body:not(.pro-help) #view .panel-head p,body:not(.pro-help) #view .config-row p,body:not(.pro-help) #view .ref-dashboard-intro p,body:not(.pro-help) #view .ref-filter p,body:not(.pro-help) #view .ref-data-note,body:not(.pro-help) #view .ref-data-assurance,body:not(.pro-help) #view .guide-example,body:not(.pro-help) #view .neon-design-preview small{display:none}
+body:not(.pro-help) #view .notice:not(.warning),body:not(.pro-help) #view .minor{display:none}
+.window-dialog .result small,#dialogBody #depositHint,.window-dialog .ref-new-hint{display:none}
+.window-dialog .window-title{background:linear-gradient(110deg,#2c1d42,#181322);border-bottom:1px solid #523968}
+.window-dialog[open]{display:flex;flex-direction:column;animation:pro-enter .18s ease-out;max-height:90dvh}
+.window-dialog .window-body{min-height:0;max-height:none;overflow:auto;flex:1}
+.window-dialog .window-actions{flex-shrink:0}
+.window-dialog.is-max{width:96vw!important;max-width:96vw!important;height:94dvh!important;max-height:94dvh!important}
+.window-dialog::backdrop{background:#07040bbd;backdrop-filter:blur(5px)}
+.pro-open-form{min-height:44px;padding:10px 18px;display:inline-flex;gap:8px;align-items:center}
+.pro-open-form svg{width:19px;height:19px}
+.pro-blank{display:grid;place-items:center;min-height:65dvh;color:#7f6e99;font-size:12px}
+#dialog .toast{z-index:2000;bottom:12px}
+@keyframes pro-enter{from{opacity:0;transform:translateY(9px) scale(.988)}to{opacity:1;transform:none}}
+@media(min-width:1450px){body.dashboard-reference .workspace-layout{grid-template-columns:272px minmax(0,1fr)}.pro-section-window{right:284px}body.dashboard-reference .workspace-content .main{padding:28px 35px}}
+@media(min-width:901px) and (max-width:1150px){body.dashboard-reference .workspace-layout{grid-template-columns:205px minmax(0,1fr)}.pro-section-window{right:217px}body.dashboard-reference .workspace-content .main{padding:18px}.ref-kpi-grid,.ref-secondary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ref-analytics{grid-template-columns:1fr}.ref-profile{display:none!important}.pro-window-content{padding:15px}.pro-section-window .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){body.dashboard-reference .workspace-layout{display:block}body.dashboard-reference .side-panel{top:0;min-height:100dvh;max-height:100dvh;z-index:1500}body.dashboard-reference .window-shell>.topbar{min-height:66px;padding:8px 10px;gap:8px}.pro-section-window{inset:78px 8px 8px}.pro-window-content{padding:15px}body.dashboard-reference .workspace-content .main{padding:18px 13px}.pro-section-window .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pro-section-window .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.pro-section-window .formgrid,.window-dialog .formgrid{grid-template-columns:1fr}.pro-window-content{padding:10px}.pro-window-head{padding:9px 10px}.pro-section-window .hero h1{font-size:21px}.pro-section-window .panel{padding:12px}.pro-window-caption small{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.pro-section-window[open],.window-dialog[open]{animation:none}.pro-window-control{transition:none}}
+body.no-motion .pro-section-window[open],body.no-motion .window-dialog[open]{animation:none}
+@media print{.pro-section-window{position:static;display:block!important;border:0;box-shadow:none;color:#111;background:white}.pro-window-head{display:none}.pro-window-content{overflow:visible}}
+body:not(.pro-help) #view .pro-explain{display:none} .pro-blank[hidden]{display:none!important}
