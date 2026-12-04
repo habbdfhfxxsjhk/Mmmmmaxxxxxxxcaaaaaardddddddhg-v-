@@ -1,4 +1,4 @@
-const CACHE='max-card-finance-pro-v14-desktop-workspace-2026-12';
+const CACHE='max-card-finance-pro-v14.1-desktop-workspace-2026-12';
 const ASSETS=['./','./index.html','./assets/app-icon.svg','./css/windows.css','./manifest.webmanifest'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('max-card-finance-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
