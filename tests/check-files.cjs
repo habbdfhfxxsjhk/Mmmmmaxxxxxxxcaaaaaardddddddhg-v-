@@ -35,3 +35,7 @@ assert(html.includes('function commandHero(') && html.includes('function dashboa
 assert(html.includes('uiSkin') && html.includes('data-neo-skin') && html.includes("skin:'obsidian'"),'Neon theme selection included');
 assert(html.includes('finance-metric') && html.includes('finance-command') && html.includes('neo-ambient1'),'Dark neon 3D financial dashboard tokens included');
 console.log('PASS: standalone HTML, local assets, inline & source JS compilation, PWA links');
+assert(html.includes('id="sectionView"') && html.includes('function proDirectForm(') && html.includes('function proQuickMenu('),'Persistent dashboard and direct popup operations');
+assert(!html.includes("$('#sectionWindowBody').append(proView)"),'Dashboard is never moved into a section');
+assert(html.includes('proView.innerHTML=views.dashboard()') && html.includes('proContent.innerHTML=(views[page]||views.dashboard)()'),'Dashboard and section render independently');
+console.log('PASS: persistent dashboard and independent popup content');

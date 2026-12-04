@@ -214,3 +214,35 @@ body:not(.pro-help) #view .notice:not(.warning),body:not(.pro-help) #view .minor
 body.no-motion .pro-section-window[open],body.no-motion .window-dialog[open]{animation:none}
 @media print{.pro-section-window{position:static;display:block!important;border:0;box-shadow:none;color:#111;background:white}.pro-window-head{display:none}.pro-window-content{overflow:visible}}
 body:not(.pro-help) #view .pro-explain{display:none} .pro-blank[hidden]{display:none!important}
+/* V15 — permanent dashboard, floating section and action windows. */
+body.dashboard-reference .workspace-content #view{position:relative}
+.pro-section-window{--pro-side:246px;position:fixed;inset:auto;top:clamp(84px,11vh,106px);left:calc((100vw - var(--pro-side))/2);translate:-50% 0;width:min(1040px,calc(100vw - var(--pro-side) - 46px));height:auto;max-height:calc(100dvh - clamp(84px,11vh,106px) - 24px);margin:0;z-index:1050;box-shadow:0 26px 95px #000c,0 0 30px #a75cf425}
+.pro-section-window.is-max{inset:8px;translate:none;width:auto;height:auto;max-height:none;z-index:1400}
+.pro-window-content{overflow:auto;max-height:100%;min-height:0}
+.pro-window-content #sectionView{min-height:0;width:100%;padding:0!important}
+.pro-window-content .main .hero{padding:5px 0 15px}
+.pro-section-window .salary-guidance{display:none}
+.pro-section-window .salary-workspace-grid{grid-template-columns:1fr}
+.pro-section-window .panel,.pro-section-window .metric{border-radius:14px}
+body:not(.pro-help) #sectionView .hero p,body:not(.pro-help) #sectionView .panel-head p,body:not(.pro-help) #sectionView .config-row p,body:not(.pro-help) #sectionView .minor,body:not(.pro-help) #sectionView .neon-design-preview small,body:not(.pro-help) #sectionView .notice:not(.warning),body:not(.pro-help) #sectionView .pro-explain{display:none}
+#view .ref-dashboard-intro p,#view .ref-filter p,#view .ref-data-note,#view .ref-data-assurance{display:none!important}
+#dialogBody .formgrid .notice:not(.warning),#dialogBody .formgrid .result small,#dialogBody .salary-calc-header p,#dialogBody .salary-mini small,#dialogBody .salary-intel-title+p{display:none}
+#dialogBody [hidden],#sectionView [hidden]{display:none!important}
+.pro-quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pro-quick-grid .feature-btn{min-height:64px;text-align:right}
+.pro-quick-grid .feature-btn span:last-child{font-size:13px}
+.pro-section-window .pro-open-form{min-width:150px}
+.pro-section-window .formgrid,.window-dialog .formgrid{min-width:0}
+.pro-section-window .table-scroll,.window-dialog .table-scroll{max-width:100%}
+.pro-section-window .window-title,.window-dialog .window-title{flex-shrink:0}
+.window-dialog .window-body{overscroll-behavior:contain}
+.window-dialog.is-max{inset:auto;translate:none}
+body.dashboard-reference .side-panel{z-index:1060}
+body.dashboard-reference .topbar{z-index:1100}
+body.dashboard-reference .side-panel .dropdown-items{z-index:1600}
+body.dashboard-reference .topbar-search-results,body.dashboard-reference .notifications-panel{z-index:1600}
+@media(min-width:1450px){.pro-section-window{--pro-side:272px}}
+@media(min-width:901px) and (max-width:1150px){.pro-section-window{--pro-side:205px}}
+@media(max-width:900px){.pro-section-window{--pro-side:0px;top:78px;width:calc(100vw - 20px);max-height:calc(100dvh - 90px);left:50%;right:auto}body.dashboard-reference .side-panel{z-index:1500}.pro-section-window.is-max{inset:6px;max-height:none;width:auto;height:auto}}
+@media(max-width:540px){.pro-quick-grid{grid-template-columns:1fr}.pro-section-window{width:calc(100vw - 12px)}}
+@media print{.pro-section-window[open]{position:static;translate:none;max-height:none;width:auto}.pro-section-window:not([open]){display:none!important}}
