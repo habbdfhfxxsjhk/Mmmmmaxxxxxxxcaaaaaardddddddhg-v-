@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -31,29 +32,29 @@ with sync_playwright() as p:
   for k in ["charge","salary","deposit","expense","receivable","payable","capital","audit","reports","archive","history","import","notifications","settings","help"]:
    page.evaluate("(k)=>document.querySelector('#nav [data-open='+k+']').click()",k)
    d=page.locator("dialog[open]");expect(d).to_have_count(1)
-   d.locator("[data-win=max]").click();expect(d).to_have_class("win max")
-   d.locator("[data-win=max]").click();d.locator("[data-win=close]").click()
+   d.locator(".winhead [data-win=max]").click();expect(d).to_have_class(re.compile(r"\bmax\b"))
+   d.locator(".winhead [data-win=max]").click();d.locator(".winhead [data-win=close]").click()
    expect(page.locator("dialog[open]")).to_have_count(0)
    assert page.url==url
   # Direct dashboard links, not programmatic navigation.
   for k in ["charge","salary","deposit","expense","receivable","payable","capital","audit","reports","archive","history","import","notifications","settings","help"]:
    page.locator("#dashboard .section-shortcuts [data-open="+k+"]").click()
    expect(page.locator("dialog[open]")).to_have_count(1)
-   page.locator("dialog[open] [data-win=close]").click()
+   page.locator("dialog[open] .winhead [data-win=close]").click()
   for k in ["charge","salary","deposit","expense","receivable","payable","capital","settlement"]:
    page.locator("#dashboard .quick-actions [data-id="+k+"]").click()
    expect(page.locator("dialog[open] form[data-kind="+k+"]")).to_be_visible()
-   page.locator("dialog[open] [data-win=close]").click()
+   page.locator("dialog[open] .winhead [data-win=close]").click()
   page.locator("#dashboard .dash-stat[data-open=purchases]").click()
   expect(page.locator("dialog[open]")).to_be_visible()
-  page.locator("dialog[open] [data-win=min]").click()
+  page.locator("dialog[open] .winhead [data-win=min]").click()
   expect(page.locator("#taskbar button")).to_have_count(1)
   page.locator("#taskbar button").click()
   expect(page.locator("dialog[open]")).to_be_visible()
   page.locator("dialog[open] [data-act=toggle-privacy]").click()
   expect(page.locator("body")).to_have_class("privacy")
   page.locator("dialog[open] [data-act=toggle-privacy]").click()
-  page.locator("dialog[open] [data-win=close]").click()
+  page.locator("dialog[open] .winhead [data-win=close]").click()
   # Theme controls are real and saved, not decorative.
   page.locator("#dashboard .tools-shortcuts [data-act=prefs]").click()
   form=page.locator("dialog[open] form")
@@ -73,7 +74,7 @@ with sync_playwright() as p:
    page.mouse.move(header["x"]+45,header["y"]+25,steps=5)
    page.mouse.up()
    expect(d).to_have_attribute("data-dragged","yes")
-   d.locator("[data-win=close]").click()
+   d.locator(".winhead [data-win=close]").click()
   page.locator("#dashboard .elite-feature[data-open=monthly]").click()
   report=page.locator("dialog[open][data-key=monthly]")
   report.locator("[name=month]").fill(page.evaluate("MCFinance.localToday().slice(0,7)"))
@@ -82,7 +83,7 @@ with sync_playwright() as p:
   expect(report.locator(".monthly-report")).to_contain_text("test")
   report.locator("[data-report-save]").click()
   page.locator("dialog[open][data-key=confirm] [data-confirm=yes]").click()
-  report.locator("[data-win=close]").click()
+  report.locator(".winhead [data-win=close]").click()
   # Removed features are absent; ordinary search and documents still work.
   expect(page.locator("[data-open=simulator],[data-open=advancedSearch],[data-open=drafts]")).to_have_count(0)
   page.locator("#globalSearch").fill("160.00")
@@ -111,7 +112,7 @@ with sync_playwright() as p:
   page.locator("dialog[open][data-key=goals] [name=target]").fill("500")
   page.locator("dialog[open][data-key=goals] button[type=submit]").click()
   expect(page.locator("dialog[open][data-key=goals] [data-goal]")).to_contain_text("$463.00")
-  page.locator("dialog[open][data-key=goals] [data-win=close]").click()
+  page.locator("dialog[open][data-key=goals] .winhead [data-win=close]").click()
   page.locator("#dashboard .tools-shortcuts [data-open=workspaceConfig]").click()
   config=page.locator("dialog[open][data-key=workspaceConfig]")
   config.locator("[data-layout-key=graphs] [data-move='-1']").click()
@@ -120,6 +121,48 @@ with sync_playwright() as p:
   page.locator("#dashboard .tools-shortcuts [data-open=multiCompare]").click()
   expect(page.locator("dialog[open][data-key=multiCompare] [data-comparison]")).to_contain_text("$37.00")
   page.locator("dialog[open][data-key=multiCompare] .winhead [data-win=close]").click()
+  # Desktop and tablet: independent windows, resizing, snapping, pinning, context menu.
+  if width>=760:
+   page.locator("#dashboard .section-shortcuts [data-open=charge]").click()
+   d=page.locator("dialog[open][data-key=charge]")
+   expect(d).to_have_class(re.compile(r"wm-floating"))
+   # Use the window manager to open a second section even when the dashboard is covered.
+   d.locator(".winhead [data-open=windows]").click()
+   wm=page.locator("dialog[open][data-key=windows]")
+   wm.locator("[data-wm-launch]").select_option("expense")
+   wm.locator("[data-wm-global=launch]").click()
+   e=page.locator("dialog[open][data-key=expense]")
+   expect(page.locator("dialog[open]")).to_have_count(2)
+   e.locator(".winhead [data-wm=menu]").click()
+   e.locator(".wm-menu [data-wm=tile]").click()
+   r1=d.bounding_box();r2=e.bounding_box()
+   assert r2["x"]+r2["width"]<=r1["x"]+2 or r1["x"]+r1["width"]<=r2["x"]+2,(r1,r2)
+   assert r1["width"]>300 and r2["width"]>300
+   e.locator(".winhead [data-wm=menu]").click()
+   e.locator(".wm-menu [data-wm=pin]").click()
+   expect(e).to_have_attribute("data-pinned","true")
+   # Resize from the inside edge so the window can grow/shrink.
+   handle=e.locator("[data-resize=e]").bounding_box()
+   before=e.bounding_box()["width"]
+   page.mouse.move(handle["x"]+handle["width"]/2,handle["y"]+handle["height"]/2)
+   page.mouse.down()
+   page.mouse.move(handle["x"]+handle["width"]/2-24,handle["y"]+handle["height"]/2,steps=6)
+   page.mouse.up()
+   assert e.bounding_box()["width"]<before-10,(before,e.bounding_box())
+   page.reload(wait_until="domcontentloaded")
+   expect(page.locator("dialog[open][data-key=charge]")).to_be_visible()
+   expect(page.locator("dialog[open][data-key=expense]")).to_have_attribute("data-pinned","true")
+   page.locator("dialog[open][data-key=expense] .winhead [data-win=close]").click()
+   page.locator("dialog[open][data-key=charge] .winhead [data-win=close]").click()
+  # Confirmation remains a native blocking modal.
+  page.locator("#dashboard .quick-actions [data-id=charge]").click()
+  f=page.locator("dialog[open][data-key=charge] form")
+  f.locator("[name=sales]").fill("1")
+  page.locator("dialog[open][data-key=charge] .winhead [data-win=close]").click()
+  expect(page.locator("dialog[open][data-key=confirm]")).to_be_visible()
+  assert page.locator("dialog[open][data-key=confirm]").evaluate("(e)=>e.matches(':modal')")
+  page.locator("dialog[open][data-key=confirm] [data-confirm=yes]").click()
+  expect(page.locator("dialog[open]")).to_have_count(0)
   page.reload(wait_until="domcontentloaded")
   expect(page.locator("html")).to_have_attribute("data-theme","cyan")
   expect(page.locator("#dashboard [data-open=profit] strong")).to_have_text("$37.00")
