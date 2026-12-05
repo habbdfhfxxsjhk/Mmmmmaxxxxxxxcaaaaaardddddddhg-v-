@@ -35,6 +35,25 @@ with sync_playwright() as p:
    d.locator("[data-win=max]").click();d.locator("[data-win=close]").click()
    expect(page.locator("dialog[open]")).to_have_count(0)
    assert page.url==url
+  # Direct dashboard links, not programmatic navigation.
+  for k in ["charge","salary","deposit","expense","receivable","payable","capital","audit","reports","archive","history","import","drafts","notifications","settings","help"]:
+   page.locator("#dashboard .section-shortcuts [data-open="+k+"]").click()
+   expect(page.locator("dialog[open]")).to_have_count(1)
+   page.locator("dialog[open] [data-win=close]").click()
+  for k in ["charge","salary","deposit","expense","receivable","payable","capital","settlement"]:
+   page.locator("#dashboard .quick-actions [data-id="+k+"]").click()
+   expect(page.locator("dialog[open] form[data-kind="+k+"]")).to_be_visible()
+   page.locator("dialog[open] [data-win=close]").click()
+  page.locator("#dashboard .dash-stat[data-open=purchases]").click()
+  expect(page.locator("dialog[open]")).to_be_visible()
+  page.locator("dialog[open] [data-win=min]").click()
+  expect(page.locator("#taskbar button")).to_have_count(1)
+  page.locator("#taskbar button").click()
+  expect(page.locator("dialog[open]")).to_be_visible()
+  page.locator("dialog[open] [data-act=toggle-privacy]").click()
+  expect(page.locator("body")).to_have_class("privacy")
+  page.locator("dialog[open] [data-act=toggle-privacy]").click()
+  page.locator("dialog[open] [data-win=close]").click()
   page.reload(wait_until="domcontentloaded")
   expect(page.locator("#dashboard [data-open=profit] strong")).to_have_text("$37.00")
   assert not errors,errors
