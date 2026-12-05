@@ -19,6 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node tests/finance.test.cjs
+      - run: node tests/analytics.test.cjs
       - run: node tests/check-files.cjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
