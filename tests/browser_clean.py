@@ -52,7 +52,7 @@ with sync_playwright() as p:
   page.locator("#taskbar button").click()
   expect(page.locator("dialog[open]")).to_be_visible()
   page.locator("dialog[open] [data-act=toggle-privacy]").click()
-  expect(page.locator("body")).to_have_class("privacy")
+  expect(page.locator("body")).to_have_class(re.compile(r"\bprivacy\b"))
   page.locator("dialog[open] [data-act=toggle-privacy]").click()
   page.locator("dialog[open] .winhead [data-win=close]").click()
   # Theme controls are real and saved, not decorative.
