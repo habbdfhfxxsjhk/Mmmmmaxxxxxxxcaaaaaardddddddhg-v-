@@ -36,7 +36,7 @@ with sync_playwright() as p:
    expect(page.locator("dialog[open]")).to_have_count(0)
    assert page.url==url
   # Direct dashboard links, not programmatic navigation.
-  for k in ["charge","salary","deposit","expense","receivable","payable","capital","audit","reports","archive","history","import","drafts","notifications","settings","help"]:
+  for k in ["charge","salary","deposit","expense","receivable","payable","capital","audit","reports","archive","history","import","notifications","settings","help"]:
    page.locator("#dashboard .section-shortcuts [data-open="+k+"]").click()
    expect(page.locator("dialog[open]")).to_have_count(1)
    page.locator("dialog[open] [data-win=close]").click()
@@ -83,19 +83,30 @@ with sync_playwright() as p:
   report.locator("[data-report-save]").click()
   page.locator("dialog[open][data-key=confirm] [data-confirm=yes]").click()
   report.locator("[data-win=close]").click()
-  page.locator("#dashboard .elite-feature[data-open=advancedSearch]").click()
-  search=page.locator("dialog[open][data-key=advancedSearch]")
-  search.locator("[name=kind]").select_option("charge")
-  search.locator("button[type=submit]").click()
-  expect(search.locator("[data-search-results]")).to_contain_text("$160.00")
-  search.locator("[data-search-results] [data-act=source]").click()
+  # Removed features are absent; ordinary search and documents still work.
+  expect(page.locator("[data-open=simulator],[data-open=advancedSearch],[data-open=drafts]")).to_have_count(0)
+  page.locator("#globalSearch").fill("160.00")
+  expect(page.locator("#searchResults [data-act=entry]")).to_have_count(1)
+  page.locator("#searchResults [data-act=entry]").click()
   detail=page.locator("dialog[open][data-key=entry]")
   detail.locator("[data-act=document-source]").click()
   page.locator("dialog[open][data-key=document-create] button[type=submit]").click()
   page.locator("dialog[open][data-key=confirm] [data-confirm=yes]").click()
   expect(page.locator("dialog[open][data-key=document-view] .financial-document")).to_contain_text("$160.00")
-  for key in ["document-view","entry","advancedSearch"]:
+  for key in ["document-view","entry"]:
    page.locator("dialog[open][data-key="+key+"] .winhead [data-win=close]").click()
+  page.locator("#dashboard .elite-feature[data-open=documents]").click()
+  expect(page.locator("dialog[open][data-key=documents] [data-open=operations]")).to_be_visible()
+  page.locator("dialog[open][data-key=documents] .winhead [data-win=close]").click()
+  page.locator("#dashboard .quick-actions [data-id=charge]").click()
+  form=page.locator("dialog[open] form[data-kind=charge]")
+  expect(form.locator("[data-draft]")).to_have_count(0)
+  form.locator("[name=sales]").fill("99")
+  page.locator("dialog[open][data-key=charge] .winhead [data-win=close]").click()
+  expect(page.locator("dialog[open][data-key=confirm]")).to_contain_text("لم تُحفظ")
+  page.locator("dialog[open][data-key=confirm] [data-confirm=yes]").click()
+  expect(page.locator("dialog[open]")).to_have_count(0)
+  expect(page.locator("#dashboard [data-open=profit] strong")).to_have_text("$37.00")
   page.locator("#dashboard .elite-feature[data-open=goals]").click()
   page.locator("dialog[open][data-key=goals] [name=target]").fill("500")
   page.locator("dialog[open][data-key=goals] button[type=submit]").click()
