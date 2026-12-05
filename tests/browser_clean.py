@@ -54,7 +54,28 @@ with sync_playwright() as p:
   expect(page.locator("body")).to_have_class("privacy")
   page.locator("dialog[open] [data-act=toggle-privacy]").click()
   page.locator("dialog[open] [data-win=close]").click()
+  # Theme controls are real and saved, not decorative.
+  page.locator("#dashboard .tools-shortcuts [data-act=prefs]").click()
+  form=page.locator("dialog[open] form")
+  form.locator("[name=theme]").select_option("cyan")
+  form.locator("[name=fontSize]").select_option("large")
+  form.locator("[name=glow]").select_option("strong")
+  form.locator("button[type=submit]").click()
+  expect(page.locator("html")).to_have_attribute("data-theme","cyan")
+  expect(page.locator("html")).to_have_attribute("data-font","large")
+  expect(page.locator("html")).to_have_attribute("data-glow","strong")
+  if width>530:
+   page.locator("#dashboard .section-shortcuts [data-open=charge]").click()
+   d=page.locator("dialog[open]")
+   header=d.locator(".wintitle").bounding_box()
+   page.mouse.move(header["x"]+10,header["y"]+10)
+   page.mouse.down()
+   page.mouse.move(header["x"]+45,header["y"]+25,steps=5)
+   page.mouse.up()
+   expect(d).to_have_attribute("data-dragged","yes")
+   d.locator("[data-win=close]").click()
   page.reload(wait_until="domcontentloaded")
+  expect(page.locator("html")).to_have_attribute("data-theme","cyan")
   expect(page.locator("#dashboard [data-open=profit] strong")).to_have_text("$37.00")
   assert not errors,errors
   assert page.evaluate("document.body.scrollWidth<=innerWidth+4"),width
