@@ -1,23 +1,2 @@
-# MAX CARD FINANCE PRO V16 — Clean Neon Workspace
-واجهة جديدة منفصلة تماماً: index.html + css/workspace.css + js/workspace.js. جميع الأقسام في نوافذ داخل المتصفح؛ لا انتقال لصفحات جديدة. المحرك المحاسبي الإصدار 4 ومفتاح تخزينه محفوظان للتوافق. النسخة تستخدم تخزين المتصفح وليس قاعدة بيانات خادمية. خذ نسخة JSON دورياً. Excel/CSV يدعم ورقة أولى مع ربط الأعمدة ومراجعة الصفوف. التسويات والتصحيحات الحالية رأسمالية فقط ولا تعيد كتابة الربح التاريخي. لا تدعم النسخة جميع بنود المواصفات بعد: اللغة الإنجليزية الكاملة، إعدادات تنقل متقدمة، تخصيص اختصارات، إشعارات خلفية، تصحيحات ربح مستقلة، تقارير أرشيف ثابتة تفصيلية، ومزامنة خادمية تحتاج تطويراً واختباراً إضافياً. اختبار المحرك واختبار المتصفح عبر GitHub Actions.
-
-## V17 Signature Edition
-لوحة قيادة متصلة بكل الأقسام، ثمانية نماذج مباشرة، أدوات النظام، مركز المسودات، حالة التخزين المحلي، تبديل النوافذ، وتحديث الهوية الزجاجية. لم تتغير المعادلات المالية أو مفاتيح التخزين.
-
-## V18 Aurora Elite
-هوية نيون متعددة الألوان، خطوط Cairo وInter مع بدائل محلية، إعداد حجم الخط وقوة الإضاءة، ترتيب الإجراءات السريعة، وسحب النوافذ. الخطوط الخارجية اختيارية عند توفر الشبكة؛ ترجمة الإنجليزية الكاملة ليست ضمن هذا التحديث. لم يتغير محرك الحسابات أو مفاتيح البيانات.
-
-## V19 Intelligence
-التقرير الشهري النصي بالأرصدة التاريخية للديون، أهداف الربح، المحاكي، البحث متعدد الفلاتر، مستندات توثيق مرتبطة بالمصدر وإثباتات صور محلية. التقارير والمستندات تحفظ ضمن إعدادات الحالة لتدخل في نسخة JSON. PDF عبر طباعة المتصفح. لا اتصال AI أو خادم أو QR حتى الآن؛ بقية مجموعات التطوير المعتمدة جزئية.
-
-## V19.1
-تخصيص ترتيب اللوحة والمفضلة، مقارنة الأشهر، مطابقة الأرصدة بمسودة تسوية، اختصارات قابلة للتخصيص، ملء الشاشة، وتحديد نافذة PDF المطبوعة. ما زال التخزين محلياً.
-
-## V19.2
-أزيل المحاكي المالي والبحث المتقدم والمسودات من واجهة التشغيل ووظائفها. بقي البحث العادي، وبقي تأكيد العمليات والتنبيه قبل فقدان المدخلات. لا حذف للسجلات المالية أو مفاتيح بياناتها. ملفات المسودات المحلية القديمة لا تُقرأ ولا تُعدّل.
-
-## V20 Windows Ultra
-نوافذ عمل مستقلة على عرض 760px فأكثر، مع سحب وتغيير حجم من ثماني حواف، تثبيت، محاذاة وترتيب جنباً إلى جنب، قوائم عنوان وسياقية، شريط مهام كامل، ومدير نوافذ. تأكيدات مالية modal إجبارية، والهاتف يستخدم نوافذ modal مناسبة للشاشة. حفظ الهندسة والأقسام فقط في مفتاح منفصل (لا مدخلات مالية غير مؤكدة). بقية التطوير غير مطلوب حسب قرار المالك.
-
-## V20.2
-أيقونة MC جرد المعتمدة في رأس الواجهة والقائمة الجانبية وتبويب المتصفح وأيقونة تثبيت PWA (192 و512 بكسل). لم تتغير وظائف النظام أو المعادلات.
+# MC جرد — Clean Finance V30
+Rebuilt single-page interface, calm light/dark, responsive, sections instead of stacked desktop windows. Old workspace files removed from current tree; commit history preserved. The schema-4 financial storage key is unchanged, so existing data remains available at the same origin. Tested accounting core and monthly text report reused under new filenames. No automatic deletion or reopening of sealed periods. Display exclusions affect period flows, not real capital or outstanding debt balances. Close any non-overlapping past interval; immutable snapshot is as recorded at close. Older open dates remain writable. Corrections are capital-only. Monthly reports cover full calendar months independent of dashboard exclusions. No drafts, simulator, advanced search, cloud sync or background reminders. Documents are basic linked records/text exports, not a full PDF designer. CSV/XLSX uses fixed columns. Local backups recommended.

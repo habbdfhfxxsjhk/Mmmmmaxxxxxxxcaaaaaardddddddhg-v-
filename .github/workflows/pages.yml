@@ -1,4 +1,4 @@
-name: Deploy MAX CARD website
+name: Deploy MC Clean
 on:
   push:
     branches: [main]
@@ -15,15 +15,14 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - run: node tests/finance.test.cjs
       - run: node tests/analytics.test.cjs
-      - run: node tests/check-files.cjs
+      - run: node tests/periods.test.cjs
+      - run: node tests/assets.test.cjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: '.'
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v4

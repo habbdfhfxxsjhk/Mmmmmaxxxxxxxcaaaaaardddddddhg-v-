@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict');
-const E=require('../js/engine.js');
+const E=require('../accounting.js');
 function fresh(){const s=E.makeState('2026-12-03');s.entries=[];s.movements=[];s.debts=[];s.audit=[];s.cycles=[];return s}
 let checks=0;function test(label,fn){try{fn();checks++;console.log('PASS',label)}catch(e){console.error('FAIL',label);throw e}}
 const D='2026-12-02';

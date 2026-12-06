@@ -1,5 +1,5 @@
 (function(g){'use strict';
-const E=g.MCFinance||require('./engine.js'),sum=(xs,k)=>xs.reduce((n,x)=>n+Number(x[k]||0),0),fmt=n=>(n<0?'−':'')+'$'+(Math.abs(n)/100).toFixed(2),pct=(a,b)=>b>0?(a/b*100).toFixed(1)+'%':'غير متاح';
+const E=g.MCFinance||require('./accounting.js'),sum=(xs,k)=>xs.reduce((n,x)=>n+Number(x[k]||0),0),fmt=n=>(n<0?'−':'')+'$'+(Math.abs(n)/100).toFixed(2),pct=(a,b)=>b>0?(a/b*100).toFixed(1)+'%':'غير متاح';
 function bounds(month,now=E.localToday()){if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)||month>now.slice(0,7))throw Error('اختر شهراً صالحاً غير مستقبلي');const [y,m]=month.split('-').map(Number);const end=E.localToday(new Date(y,m,0));return {from:month+'-01',to:end>now?now:end,end,partial:end>now}}
 function debtAt(d,date){if(d.date>date)return 0;return d.amountCents-sum(d.payments.filter(p=>p.date<=date),'amountCents')-sum(d.waivers.filter(p=>p.date<=date),'amountCents')}
 function monthData(st,month,now=E.localToday()){
