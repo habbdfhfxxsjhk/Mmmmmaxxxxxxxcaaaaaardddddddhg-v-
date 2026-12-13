@@ -39,7 +39,33 @@ const verify=E.verify;
 E.verify=function(s){verify(s);must(Array.isArray(list(s)),'سجل المطابقة غير صالح');const ids=new Set();for(const r of list(s)){E.parseDate(r.date);must(typeof r.id==='string'&&!ids.has(r.id)&&typeof r.stamp==='string','معرف مطابقة غير صالح');ids.add(r.id);must(Number.isSafeInteger(r.ledgerCapitalCents)&&Number.isSafeInteger(r.receivableBridgeCents)&&r.receivableBridgeCents>=0&&BigInt(r.ledgerCapitalCents)+BigInt(r.receivableBridgeCents)===BigInt(r.capitalCents)&&r.targetCents===r.capitalCents,'جسر رأس المال غير متطابق');const c=calculate(r.lines,r.capitalCents);for(const k of ['expectedCents','actualCents','difference','expectedDifference'])must(c[k]===r[k],'نتيجة مطابقة تالفة');must(JSON.stringify(c.lines)===JSON.stringify(r.lines),'تفاصيل مطابقة تالفة');must(r.partnerDifference===null||Number.isSafeInteger(r.partnerDifference),'فرق الشراكة غير صالح');must(r.matched===(c.matched&&(r.partnerDifference===null||r.partnerDifference===0)),'حالة مطابقة تالفة')}return true};
 const preserve=E.preserveClosed;
 E.preserveClosed=function(a,b){preserve(a,b);const records=list(b);must(list(a).every((r,i)=>JSON.stringify(r)===JSON.stringify(records[i])),'لا يمكن حذف أو تعديل سجل المطابقة');return true};
+
+function auditLedger(s,date){
+ E.parseDate(date);const issues=[],expected=new Map(),actual=new Map(),counts={charge:0,salary:0,deposit:0,expense:0,capital:0,receivable:0,payable:0};
+ const push=(section,id,message)=>issues.push({section,id,message});
+ const want=(section,id,source,day,profit,capital)=>{if(expected.has(id))push(section,id,'مرجع مكرر');expected.set(id,{section,source,day,profit,capital})};
+ for(const e of s.entries.filter(e=>!e.voided&&e.date<=date)){counts[e.kind]=(counts[e.kind]||0)+1;want(e.kind,e.id,e.kind,e.date,e.profitCents,e.capitalCents);
+ if(e.kind==='charge'&&e.data.salesCents-e.data.costCents!==e.profitCents)push(e.kind,e.id,'فرق المبيعات والمشتريات لا يطابق الربح');
+ if(e.kind==='expense'&&(-e.data.amountCents!==e.profitCents||e.capitalCents!==e.profitCents))push(e.kind,e.id,'المصروف غير مطابق للحركة');
+ if(e.kind==='salary'&&e.data.calculationVersion===2&&e.data.beforeShamCents-e.data.shamCents!==e.profitCents)push(e.kind,e.id,'صافي ربح الرواتب غير مطابق');
+ if(e.kind==='capital'&&e.data.adjustmentCents!==e.capitalCents)push(e.kind,e.id,'قيمة تعديل رأس المال غير مطابقة');
+ }
+ for(const d of s.debts.filter(d=>d.date<=date)){counts[d.kind]++;if(d.kind==='payable')want(d.kind,d.id,'payable_create',d.date,0,-d.amountCents);
+ for(const p of d.payments.filter(x=>x.date<=date))want(d.kind,p.id,'repayment',p.date,0,d.kind==='receivable'?p.amountCents:0);
+ for(const w of d.waivers.filter(x=>x.date<=date))want(d.kind,w.id,'debt_waiver',w.date,0,0);
+ }
+ let net=BigInt(s.startingCapitalCents);
+ for(const m of s.movements.filter(m=>!m.voided&&m.date<=date)){net+=BigInt(m.capitalCents);const w=expected.get(m.sourceId);
+ if(!w){push('capital',m.id,'حركة لا ترتبط بمصدر معروف');continue}
+ actual.set(m.sourceId,(actual.get(m.sourceId)||0)+1);
+ if(m.source!==w.source||m.date!==w.day||m.profitCents!==w.profit||m.capitalCents!==w.capital)push(w.section,m.sourceId,'الحركة لا تطابق السجل الأصلي');
+ }
+ for(const [id,w] of expected)if(actual.get(id)!==1)push(w.section,id,'حركة مفقودة أو مكررة');
+ if(net!==BigInt(E.capitalAsOf(s,date)))push('capital','','فرق في إجمالي رأس المال');
+ return {date,counts,issues,ok:issues.length===0,checked:expected.size};
+}
+
 const seal=E.seal;
-E.seal=function(s,from,to,now){const x=status(s,to);must(x.state==='matched','لا يمكن الإغلاق: سجّل مطابقة حديثة بلا فروقات بتاريخ نهاية الفترة');const c=seal(s,from,to,now);c.reconciliationV35=clone(x.record);return c};
-E.reconciliation={scale,calculate,inspect,save,status,list,bridge};
+E.seal=function(s,from,to,now){const audit=auditLedger(s,to);must(audit.ok,'لا يمكن الإغلاق: توجد أخطاء في ترابط السجلات المالية');const x=status(s,to);must(x.state==='matched','لا يمكن الإغلاق: سجّل مطابقة حديثة بلا فروقات بتاريخ نهاية الفترة');const c=seal(s,from,to,now);c.reconciliationV35=clone(x.record);return c};
+E.reconciliation={scale,calculate,inspect,save,status,list,bridge,auditLedger};
 })(typeof module!=='undefined'&&module.exports?require('./accounting.js'):window.MCFinance);
