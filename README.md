@@ -24,3 +24,7 @@ V34: custom deposit methods using existing formulas, enable/disable with default
 - Reconciliation requires inclusion of all registered wallets and agreement with the native-currency wallet ledger. Changing a wallet movement invalidates earlier same-date reconciliation. Open drafts, mismatches or ledger audit issues prevent closing.
 - Independent audit center lists closing blockers, losses and recent reconciliations. The original two-partner capital, profit, expense and loss policies remain.
 - Tests: `node tests/v35-rebuild.js`, `node tests/v36-confirmation.js`, existing core regression suite, and `python tests/browser-v36.py` plus the updated prior browser suite. GitHub Actions runs Chromium checks for desktop, tablet and phone layouts. Release only after successful checks on the exact candidate revision; no production publication is implied by the development branch.
+
+
+## V37 — Violet Studio
+Presentation-only release: purple/charcoal interface, light and dark themes, interactive buttons, section icons, animated cards/dialogs, eleven original synthesized UI sound cues, three sound profiles, quick mute, individual event switches, volume and reduced-motion controls. Audio starts after user interaction and uses the browser Web Audio API, not downloaded music. Preference changes are local to the current browser and do not change the V36 financial storage key or accounting formulas. Automated audio tests verify triggering and settings using a simulated AudioContext; real speaker playback depends on browser and device settings.
