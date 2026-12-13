@@ -18,7 +18,7 @@ with sync_playwright() as p:
         expect(page.locator("h1")).to_have_text("لوحة التحكم")
         state=lambda:page.evaluate("(key)=>JSON.parse(localStorage.getItem(key))",KEY)
         def nav(k):
-            if not page.locator(f"#nav [data-nav={k}]").is_visible():
+            if width<=900 and not page.locator("body").evaluate("(el)=>el.classList.contains('drawer')"):
                 page.locator("#menu").click()
             page.locator(f"#nav [data-nav={k}]").click()
         def yes():
