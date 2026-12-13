@@ -21,13 +21,14 @@ with sync_playwright() as p:
         expect(page.locator("html")).to_have_attribute("data-theme","dark")
         expect(page.locator("html")).to_have_attribute("data-motion","on")
         assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()")=="#087d82"
-        # V39: actual circular geometry, sidebar toggle, and a command ribbon on every page.
-        expect(page.locator("#main .mc-ribbon")).to_be_visible()
+        # V39 reference: rounded rectangular bubbles, grouped navigation, ribbon only outside dashboard.
+        expect(page.locator("#main .mc-ribbon")).to_have_count(0)
+        assert page.locator("#nav .mc-nav-group").count()==2
         assert page.locator("#main .kpis .kpi").count()==8
         for card in page.locator("#main .kpis .kpi").all():
             rect=card.bounding_box()
-            assert rect and abs(rect["width"]-rect["height"])<=2,(width,rect)
-            assert card.evaluate("(el)=>getComputedStyle(el).borderTopLeftRadius")=="50%"
+            assert rect and rect["width"]>rect["height"],(width,rect)
+            assert card.evaluate("(el)=>parseFloat(getComputedStyle(el).borderTopLeftRadius)")>=25
         def open_nav():
             if width<=900:
                 if not page.locator("body").evaluate("(el)=>el.classList.contains('drawer')"):
@@ -47,8 +48,11 @@ with sync_playwright() as p:
             open_nav()
             page.locator("#nav [data-nav="+key+"]").click()
             expect(page.locator("#main")).to_have_attribute("data-section",key)
-            expect(page.locator("#main .mc-ribbon")).to_be_visible()
-            assert page.locator("#main .mc-ribbon-primary button").count()>0,key
+            if key=="dashboard":
+                expect(page.locator("#main .mc-ribbon")).to_have_count(0)
+            else:
+                expect(page.locator("#main .mc-ribbon")).to_be_visible()
+                assert page.locator("#main .mc-ribbon-primary button").count()>0,key
             assert page.evaluate("document.body.scrollWidth<=innerWidth+3"),(width,key)
             if key in ("charge","salary","deposit","expense"):
                 expect(page.locator("#main .mc-ribbon-primary [data-action=new][data-id="+key+"]")).to_be_visible()

@@ -37,6 +37,8 @@ function countUp(main){
 }
 function organize(main,page){
  main.dataset.section=page;
+ document.body.dataset.section=page;
+ styleNavigation();
  const insight=main.querySelector(':scope > .mc-insight');if(insight){const d=fold('تحليلات إضافية',[]);insight.before(d);d.append(insight)}
  const panels=[...main.querySelectorAll(':scope > .panel')];
  const secondary={
@@ -60,8 +62,31 @@ function organize(main,page){
  decorateTables(main);commandRibbon(main,page);countUp(main);
 }
 
+/* V39 reference navigation — keep original navigation buttons and handlers. */
+const navOpen=new Map();
+function styleNavigation(){
+ const nav=document.getElementById('nav');if(!nav)return;
+ const buttons=[...nav.querySelectorAll('button[data-nav]')];if(!buttons.length||nav.querySelector('.mc-nav-group'))return;
+ const sections=[{key:'inventory',label:'الجرد والمحاسبة',keys:['charge','salary'],icon:'M4 8l8-4 8 4-8 4z M4 12l8 4 8-4 M4 16l8 4 8-4'},{key:'finance',label:'العمليات المالية',keys:['deposit','expense','receivable','payable','capital','wallets'],icon:'M3 6h18v12H3z M3 10h18 M15 14h3'}];
+ const added=new Set(),out=document.createDocumentFragment();
+ for(const b of buttons){
+  if(b.classList.contains('active'))b.setAttribute('aria-current','page');
+  const group=sections.find(s=>s.keys.includes(b.dataset.nav));
+  if(!group){out.append(b);continue}
+  if(added.has(group.key))continue;added.add(group.key);
+  const d=document.createElement('details');d.className='mc-nav-group';d.dataset.group=group.key;
+  const head=document.createElement('summary');head.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+group.icon+'"/></svg><span>'+group.label+'</span><svg class="mc-nav-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+  const sub=document.createElement('div');sub.className='mc-nav-children';
+  const children=buttons.filter(x=>group.keys.includes(x.dataset.nav));
+  for(const x of children){if(x.classList.contains('active'))x.setAttribute('aria-current','page');sub.append(x)}
+  d.append(head,sub);d.open=children.some(x=>x.classList.contains('active'))||(navOpen.get(group.key)??true);
+  d.addEventListener('toggle',()=>{if(d.isConnected)navOpen.set(group.key,d.open)});out.append(d);
+ }
+ nav.replaceChildren(out);
+}
 /* V39 Windows command ribbon: move original commands, never financial handlers. */
 function commandRibbon(main,page){
+ if(page==='dashboard')return;
  const head=main.querySelector(':scope > .page-head');if(!head||head.querySelector('.mc-ribbon'))return;
  const ribbon=document.createElement('div');ribbon.className='mc-ribbon';ribbon.setAttribute('role','group');ribbon.setAttribute('aria-label','أوامر القسم');
  const primary=document.createElement('div');primary.className='mc-ribbon-primary';
@@ -78,7 +103,7 @@ function commandRibbon(main,page){
   const key=[b.dataset.action||'',b.dataset.nav||'',b.dataset.id||''].join('|');
   if(seen.has(key)){continue;}seen.add(key);
   b.classList.add('mc-command');b.title=b.textContent.trim();
-  if(count<4&&(rank(b)<10||count===0)){primary.append(b);count++}else grid.append(b);
+  if(count<5&&(rank(b)<10||count===0)){primary.append(b);count++}else grid.append(b);
  }
  const search=main.querySelector('#tableSearch, .mc-table-tools input[type=search]');
  const table=main.querySelector('.table-wrap');
