@@ -1,9 +1,9 @@
 /* Original synthesized UI sound cues. Local preferences; no external audio. */
 (function(){
 'use strict';
-const KEY='mc_finance_studio_v37',defaults={sound:true,volume:32,motion:true,profile:'soft',muted:[]};
+const KEY='mc_finance_studio_v37',defaults={sound:true,volume:72,motion:true,profile:'soft',muted:[]};
 let prefs={...defaults},ctx=null,last=0,observer;
-try{prefs={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+try{prefs={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};if(prefs.volume===32)prefs.volume=72}catch{}
 const profiles=['soft','digital','minimal'],events={tap:'ضغط الأزرار',navigate:'التنقل بين الأقسام',open:'فتح النوافذ',close:'إغلاق وإلغاء',review:'طلب التأكيد',confirm:'اعتماد ناجح',success:'الحفظ والنجاح',error:'خطأ أو رفض',select:'تغيير الاختيارات',delete:'حذف أو عكس',export:'تنزيل وتصدير'};
 const sequences={tap:[[520,.035]],navigate:[[392,.045],[587,.055]],open:[[330,.04],[495,.065]],close:[[495,.045],[330,.06]],review:[[440,.07],[440,.055]],confirm:[[523,.07],[659,.07],[784,.12]],success:[[523,.055],[698,.095]],error:[[220,.09],[165,.13]],select:[[660,.035]],delete:[[330,.055],[247,.09]],export:[[392,.05],[523,.05],[659,.08]]};
 const paths={add:'M12 5v14M5 12h14',check:'m5 12 4 4L19 6',delete:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5m4-5v5',export:'M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4',edit:'m15 5 4 4M4 20l5-1L21 7l-4-4L5 15Z',view:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6',calendar:'M4 6h16v14H4zM8 3v6m8-6v6M4 11h16',arrow:'M19 12H5m6-6-6 6 6 6',gear:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2v3m0 14v3M2 12h3m14 0h3',sound:'M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12',mute:'M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6'};
@@ -14,7 +14,7 @@ function audio(){if(!ctx){const A=window.AudioContext||window.webkitAudioContext
 function play(kind,force=false){
  if(!force&&(!prefs.sound||prefs.muted.includes(kind)))return;
  const now=performance.now();if(!force&&kind==='tap'&&now-last<45)return;last=now;
- try{const c=audio();if(!c)return;const perform=()=>{if(c.state!=='running')return;const v=Math.max(0,Math.min(1,Number(prefs.volume)/100));let t=c.currentTime+.005;for(const [hz,d] of sequences[kind]||sequences.tap){const o=c.createOscillator(),g=c.createGain(),profile=profiles.includes(prefs.profile)?prefs.profile:'soft';o.type=profile==='digital'?'triangle':'sine';o.frequency.value=hz*(profile==='minimal'?.78:1);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0001,v*.13),t+.009);g.gain.exponentialRampToValueAtTime(.0001,t+d+.025);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.03);t+=d+.022}};
+ try{const c=audio();if(!c)return;const perform=()=>{if(c.state!=='running')return;const v=Math.max(0,Math.min(1,Number(prefs.volume)/100));let t=c.currentTime+.005;for(const [hz,d] of sequences[kind]||sequences.tap){const o=c.createOscillator(),g=c.createGain(),profile=profiles.includes(prefs.profile)?prefs.profile:'soft';o.type=profile==='digital'?'triangle':'sine';o.frequency.value=hz*(profile==='minimal'?.78:1);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0001,v*.32),t+.009);g.gain.exponentialRampToValueAtTime(.0001,t+d+.025);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.03);t+=d+.022}};
  if(c.state==='suspended')c.resume().then(perform).catch(()=>{});else perform()}catch{}
 }
 function kind(b){const a=b.dataset.action||'',t=b.textContent.trim();if(b.hasAttribute('data-yes'))return null;if(b.hasAttribute('data-no')||a==='close')return 'close';if(b.dataset.nav||b.id==='menu')return 'navigate';if(/remove|delete|void|reverse|reject|waive/.test(a)||/حذف|عكس|إلغاء العملية/.test(t))return 'delete';if(/export|download|print|backup|csv/.test(a)||/تصدير|طباعة|تنزيل/.test(t))return 'export';if(b.type==='submit'||/confirm|seal|approve/.test(a))return 'review';if(/new|detail|wallet|deposit|partner|quick|edit|form/.test(a))return 'open';return 'tap'}

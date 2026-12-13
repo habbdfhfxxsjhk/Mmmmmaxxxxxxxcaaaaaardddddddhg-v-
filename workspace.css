@@ -1,0 +1,33 @@
+/* V38 Executive Workspace — orderly, responsive sections */
+:root{--radius:15px}
+main{max-width:1460px;padding:26px 28px 48px}
+.page-head{padding:17px 19px;margin-bottom:14px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(125deg,var(--surface),color-mix(in srgb,var(--surface) 93%,var(--accent)))}
+.page-head h1{font-size:1.72rem;letter-spacing:-.3px}.page-head .actions{justify-content:flex-end}
+.period{padding:12px 16px;margin-bottom:12px;box-shadow:none}.period small{font-size:11px}
+.ws-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.ws-toolbar .ws-jump{flex:1 1 190px;width:auto;max-width:340px;min-width:0}
+.ws-toolbar .ws-search{flex:1 1 180px;width:auto;min-width:0;max-width:340px}
+.ws-toolbar button{font-size:12px;white-space:nowrap}.ws-search-count{font-variant-numeric:tabular-nums}
+.ws-analysis{margin:0 0 16px;padding:16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.ws-analysis h2{margin-bottom:12px}.ws-analysis p{margin-top:10px}.ws-analysis .table-wrap{margin-top:12px}
+.ws-insight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:9px}
+.ws-insight{display:grid;gap:8px;padding:12px;min-width:0;background:var(--soft);border-radius:10px}.ws-insight strong{font-size:1.25rem;overflow-wrap:anywhere}
+.panel{scroll-margin-top:90px;padding:18px;margin-bottom:14px;border-radius:var(--radius)}
+.panel-head{margin-bottom:13px;padding-bottom:10px}.panel-head h2:before{width:3px;height:15px}
+.actions{gap:7px}.actions>button{max-width:100%;white-space:normal;line-height:1.45}
+.primary,.secondary,.quiet,.danger,.icon{border-radius:9px;min-height:40px;padding:9px 13px;font-weight:700;letter-spacing:0}
+.primary{background:var(--accent);box-shadow:0 3px 7px var(--glow)}.secondary{background:var(--surface)}.secondary:hover{background:var(--soft)}
+.danger{background:color-mix(in srgb,var(--bad) 6%,var(--surface))}
+.mc-btn-icon{width:16px;height:16px;opacity:1}.top-actions .quiet,.top-actions .icon{min-width:39px;padding:8px}
+.kpis{gap:12px}.kpi{min-height:118px;border-radius:14px}.kpi-label svg{border-radius:8px}.kpi strong{font-size:clamp(22px,2.2vw,30px)}
+.mini-grid{gap:9px;margin-bottom:14px}.mini{border-radius:10px}
+.table-wrap{border-radius:10px;max-height:560px;overflow:auto;overscroll-behavior:contain}.table-wrap thead th{position:sticky;top:0;z-index:2}
+th,td{padding:10px 12px}td:last-child{white-space:normal;min-width:64px}td:last-child button{margin:2px}
+.modal-head{position:sticky;top:0;z-index:2}.modal-body form>.actions.wide{padding-top:12px;border-top:1px solid var(--line);justify-content:flex-start}
+.field input,.field select,.field textarea{min-height:44px;border-radius:9px}.form{gap:12px}.filterbar input[type=search]{max-width:360px}
+.partner-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:8px}.partner-tools button{width:100%}
+#nav{gap:4px}nav button{min-height:43px;border-radius:9px}.nav-label{padding-top:12px}
+.privacy .ws-analysis .money,.privacy .ws-analysis table,.privacy .ws-search-count{filter:blur(7px);user-select:none}
+@media(max-width:1100px){main{padding:20px 17px}.page-head{padding:14px}.panel{padding:15px}}
+@media(max-width:650px){main{padding:12px 10px 30px}.page-head{padding:13px;gap:11px}.page-head h1{font-size:1.45rem}.page-head .actions{justify-content:flex-start;width:100%}.page-head .actions button{flex:1 1 auto}.ws-toolbar{gap:6px;padding:8px}.ws-toolbar .ws-jump,.ws-toolbar .ws-search{flex:1 1 100%;max-width:none;width:100%}.ws-toolbar .ws-toggle,.ws-toolbar .ws-print{flex:1 1 40%}.ws-insight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ws-insight{padding:10px}.ws-insight strong{font-size:1.08rem}.panel{padding:12px;scroll-margin-top:75px}.kpi{min-height:108px;padding:12px}.top-actions .quiet{min-width:31px;padding:5px}.top-actions .primary{padding:7px;font-size:11px}.table-wrap{max-height:430px}.actions>button{font-size:12px}.partner-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.ws-toolbar{display:none!important}.table-wrap{max-height:none!important;overflow:visible!important}.table-wrap thead th{position:static}.ws-analysis{break-inside:avoid}.page-head{background:white!important;color:#111!important}}

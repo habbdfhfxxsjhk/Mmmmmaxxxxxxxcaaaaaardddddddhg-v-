@@ -28,3 +28,7 @@ V34: custom deposit methods using existing formulas, enable/disable with default
 
 ## V37 — Violet Studio
 Presentation-only release: purple/charcoal interface, light and dark themes, interactive buttons, section icons, animated cards/dialogs, eleven original synthesized UI sound cues, three sound profiles, quick mute, individual event switches, volume and reduced-motion controls. Audio starts after user interaction and uses the browser Web Audio API, not downloaded music. Preference changes are local to the current browser and do not change the V36 financial storage key or accounting formulas. Automated audio tests verify triggering and settings using a simulated AudioContext; real speaker playback depends on browser and device settings.
+
+
+## V38 Executive Workspace
+Read-only analytics for every section, section jump selector, search on tables without the existing record search, print shortcut, consistent page headers and action sizing, sticky table headers and responsive partner tools. Audio defaults increase to 72% and peak oscillator gain from 0.13 to 0.32; previous 32% defaults migrate, other custom settings are retained. No accounting formula or financial storage-key changes. All analytics depend on manually entered, approved records and the selected dates; no provider integration.
