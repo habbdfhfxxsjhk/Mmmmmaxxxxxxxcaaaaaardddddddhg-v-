@@ -28,7 +28,7 @@ function init(){
  document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
  if(b.id==='mc-sound-toggle'){prefs.sound=!prefs.sound;save();apply();const x=document.querySelector('[data-mc-setting=sound]');if(x)x.checked=prefs.sound;if(prefs.sound)play('tap',true);return}
  if(b.dataset.mcPreview){play(b.dataset.mcPreview,true);return}
- const k=kind(b);if(k)play(k);if(b.dataset.nav)enter();
+ const k=kind(b);if(k)play(k);if(prefs.motion&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!b.classList.contains('brand')){b.classList.remove('mc-pulse');void b.offsetWidth;b.classList.add('mc-pulse');b.addEventListener('animationend',()=>b.classList.remove('mc-pulse'),{once:true});}
  },true);
  document.addEventListener('change',e=>{const x=e.target,k=x.dataset.mcSetting;if(k){prefs[k]=x.type==='checkbox'?x.checked:x.type==='range'?Number(x.value):x.value;save();apply();if(k!=='motion'&&prefs.sound)play('select');return}if(x.dataset.mcEvent){const s=new Set(prefs.muted);x.checked?s.delete(x.dataset.mcEvent):s.add(x.dataset.mcEvent);prefs.muted=[...s];save();if(x.checked)play(x.dataset.mcEvent);return}if(x.matches('select,input[type=checkbox],input[type=radio],input[type=date]'))play('select')},true);
  document.addEventListener('input',e=>{const x=e.target;if(x.dataset.mcSetting==='volume'){prefs.volume=Number(x.value);const l=document.getElementById('mc-volume-label');if(l)l.textContent=prefs.volume+'%';save()}},true);
