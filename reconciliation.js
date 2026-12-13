@@ -13,7 +13,7 @@ function units(x,d){
 function decimal(n,d){let s=n.toString().padStart(d+1,'0');return d?s.slice(0,-d)+'.'+s.slice(-d):s}
 function rounded(n,d){must(d>0n,'سعر الصرف يجب أن يكون أكبر من صفر');return (n+d/2n)/d}
 function safe(n){must(n>=-9007199254740991n&&n<=9007199254740991n,'إجمالي خارج الحدود الآمنة');return Number(n)}
-function stamp(s,date){return JSON.stringify([s.startingCapitalCents,s.movements.filter(m=>!m.voided&&m.date<=date).map(m=>[m.id,m.source,m.sourceId,m.date,m.profitCents,m.capitalCents]).sort((a,b)=>String(a[0]).localeCompare(String(b[0])))])}
+function stamp(s,date){const p=E.partnership?.get(s);return JSON.stringify([s.startingCapitalCents,s.movements.filter(m=>!m.voided&&m.date<=date).map(m=>[m.id,m.source,m.sourceId,m.date,m.profitCents,m.capitalCents]).sort((a,b)=>String(a[0]).localeCompare(String(b[0]))),s.debts.filter(d=>d.date<=date).map(d=>[d.id,d.kind,d.date,d.amountCents,d.payments.filter(x=>x.date<=date),d.waivers.filter(x=>x.date<=date)]),p&&p.start<=date?[p.start,p.versions.filter(x=>x.date<=date),p.transfers.filter(x=>x.date<=date)]:null])}
 function calculate(rows,capital){
  must(Number.isSafeInteger(capital),'رأس المال غير صالح');must(Array.isArray(rows)&&rows.length>0&&rows.length<=200,'أدخل حساباً واحداً على الأقل وحتى 200 حساب');
  let expected=0n,actual=0n;const names=new Set();
@@ -65,7 +65,15 @@ function auditLedger(s,date){
  return {date,counts,issues,ok:issues.length===0,checked:expected.size};
 }
 
+
+function partnerStatement(s,from,to){
+ const p=E.partnership.get(s);must(p&&to>=p.start,'لا توجد شراكة في الفترة');E.range(from,to);
+ const start=from<p.start?p.start:from,r=E.partnership.report(s,start,to),prior=start===p.start?null:E.partnership.report(s,p.start,E.plusDays(start,-1));
+ const out=r.accounts.map((a,i)=>{const opening=prior?prior.accounts[i].balance:r.base[i];const period=r.period[i];const delta=safe(r.rows.reduce((n,x)=>n+BigInt(x.ns[i]),0n));must(safe(BigInt(opening)+BigInt(delta))===a.balance,'كشف الشريك غير متطابق');return {name:r.names[i],opening,delta,closing:a.balance,profit:period.profit,expense:period.expense,loss:period.loss,net:period.net,contributions:period.contribution,capitalWithdrawals:period.capitalWithdrawal,profitWithdrawals:period.profitWithdrawal,transfers:period.transfer,other:period.other,retained:a.retained,available:E.partnership.available(a)}});
+ return {from:start,to,names:r.names,accounts:out,rows:r.rows,capital:r.total,difference:safe(BigInt(r.total)-out.reduce((n,x)=>n+BigInt(x.closing),0n)),reconciliation:status(s,to).state};
+}
+
 const seal=E.seal;
 E.seal=function(s,from,to,now){const audit=auditLedger(s,to);must(audit.ok,'لا يمكن الإغلاق: توجد أخطاء في ترابط السجلات المالية');const x=status(s,to);must(x.state==='matched','لا يمكن الإغلاق: سجّل مطابقة حديثة بلا فروقات بتاريخ نهاية الفترة');const c=seal(s,from,to,now);c.reconciliationV35=clone(x.record);return c};
-E.reconciliation={scale,calculate,inspect,save,status,list,bridge,auditLedger};
+E.reconciliation={scale,calculate,inspect,save,status,list,bridge,auditLedger,partnerStatement};
 })(typeof module!=='undefined'&&module.exports?require('./accounting.js'):window.MCFinance);
