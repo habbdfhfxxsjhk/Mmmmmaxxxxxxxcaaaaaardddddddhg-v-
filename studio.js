@@ -1,7 +1,7 @@
 /* Original synthesized UI sound cues. Local preferences; no external audio. */
 (function(){
 'use strict';
-const KEY='mc_finance_studio_v37',defaults={sound:true,volume:75,motion:true,profile:'soft',muted:[]};
+const KEY='mc_finance_studio_v37',defaults={sound:true,volume:85,motion:true,profile:'soft',muted:[]};
 let prefs={...defaults},ctx=null,last=0,observer;
 try{const old=JSON.parse(localStorage.getItem(KEY)||'{}');prefs={...defaults,...old};if(!old.volumeV38&&old.volume===32)prefs.volume=75;prefs.volumeV38=true}catch{}
 const profiles=['soft','digital','minimal'],events={tap:'ضغط الأزرار',navigate:'التنقل بين الأقسام',open:'فتح النوافذ',close:'إغلاق وإلغاء',review:'طلب التأكيد',confirm:'اعتماد ناجح',success:'الحفظ والنجاح',error:'خطأ أو رفض',select:'تغيير الاختيارات',delete:'حذف أو عكس',export:'تنزيل وتصدير'};
@@ -14,7 +14,7 @@ function audio(){if(!ctx){const A=window.AudioContext||window.webkitAudioContext
 function play(kind,force=false){
  if(!force&&(!prefs.sound||prefs.muted.includes(kind)))return;
  const now=performance.now();if(!force&&kind==='tap'&&now-last<45)return;last=now;
- try{const c=audio();if(!c)return;const perform=()=>{if(c.state!=='running')return;const v=Math.max(0,Math.min(1,Number(prefs.volume)/100));if(v===0)return;let t=c.currentTime+.005;for(const [hz,d] of sequences[kind]||sequences.tap){const o=c.createOscillator(),g=c.createGain(),profile=profiles.includes(prefs.profile)?prefs.profile:'soft';o.type=profile==='digital'?'triangle':'sine';o.frequency.value=hz*(profile==='minimal'?.78:1);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0001,v*.32),t+.009);g.gain.exponentialRampToValueAtTime(.0001,t+d+.025);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.03);t+=d+.022}};
+ try{const c=audio();if(!c)return;const perform=()=>{if(c.state!=='running')return;const v=Math.max(0,Math.min(1,Number(prefs.volume)/100));if(v===0)return;let t=c.currentTime+.005;for(const [hz,d] of sequences[kind]||sequences.tap){const o=c.createOscillator(),g=c.createGain(),profile=profiles.includes(prefs.profile)?prefs.profile:'soft';o.type=profile==='digital'?'triangle':'sine';o.frequency.value=hz*(profile==='minimal'?.78:1);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0001,v*.45),t+.009);g.gain.exponentialRampToValueAtTime(.0001,t+d+.025);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.03);t+=d+.022}};
  if(c.state==='suspended')c.resume().then(perform).catch(()=>{});else perform()}catch{}
 }
 function kind(b){const a=b.dataset.action||'',t=b.textContent.trim();if(b.hasAttribute('data-yes'))return null;if(b.hasAttribute('data-no')||a==='close')return 'close';if(b.dataset.nav||b.id==='menu')return 'navigate';if(/remove|delete|void|reverse|reject|waive/.test(a)||/حذف|عكس|إلغاء العملية/.test(t))return 'delete';if(/export|download|print|backup|csv/.test(a)||/تصدير|طباعة|تنزيل/.test(t))return 'export';if(b.type==='submit'||/confirm|seal|approve/.test(a))return 'review';if(/new|detail|wallet|deposit|partner|quick|edit|form/.test(a))return 'open';return 'tap'}
@@ -24,18 +24,40 @@ function enter(){const m=document.getElementById('main');if(!m||!prefs.motion)re
 function panel(){return '<section class="panel"><div class="panel-head"><h2>التفاعل والصوت</h2></div><div class="form"><label class="check"><input type="checkbox" data-mc-setting="sound" '+(prefs.sound?'checked':'')+'> الأصوات التفاعلية</label><label class="check"><input type="checkbox" data-mc-setting="motion" '+(prefs.motion?'checked':'')+'> التأثيرات الحركية</label><label class="field"><span>نمط الصوت</span><select data-mc-setting="profile">'+[['soft','هادئ'],['digital','رقمي'],['minimal','مختصر']].map(([k,v])=>'<option value="'+k+'" '+(prefs.profile===k?'selected':'')+'>'+v+'</option>').join('')+'</select></label><label class="field"><span>مستوى الصوت <output id="mc-volume-label">'+prefs.volume+'%</output></span><input class="mc-range" type="range" min="0" max="100" value="'+prefs.volume+'" data-mc-setting="volume"></label><div class="wide mc-audio-grid">'+Object.entries(events).map(([k,v])=>'<div class="mini"><label class="check"><input type="checkbox" data-mc-event="'+k+'" '+(!prefs.muted.includes(k)?'checked':'')+'> '+v+'</label><button class="secondary" type="button" data-mc-preview="'+k+'">استماع</button></div>').join('')+'</div></div><p class="muted">تُحفظ خيارات التفاعل على جهازك. الأصوات تعمل بعد أول تفاعل مع الصفحة.</p></section>'}
 
 /* V38 view-only organization and local table filters. */
+function fold(title,nodes){
+ const d=document.createElement('details');d.className='mc-fold';const s=document.createElement('summary');s.textContent=title;d.append(s);for(const n of nodes)d.append(n);return d;
+}
+function countUp(main){
+ if(!prefs.motion||matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('privacy'))return;
+ for(const n of main.querySelectorAll('.kpi .money')){
+  const raw=n.textContent.trim(),m=raw.match(/^(−|-)?\$([\d,]+)\.(\d{2})$/);if(!m)continue;
+  const cents=Number(m[2].replace(/,/g,''))*100+Number(m[3]);if(!Number.isSafeInteger(cents)||!cents)continue;
+  const start=performance.now();function frame(t){if(!n.isConnected)return;if(document.body.classList.contains('privacy')||!prefs.motion){n.textContent=raw;return}const f=Math.min(1,(t-start)/650);n.textContent=f===1?raw:(m[1]||'')+'$'+(Math.round(cents*(1-(1-f)**3))/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});if(f<1)requestAnimationFrame(frame)}requestAnimationFrame(frame);
+ }
+}
 function organize(main,page){
  main.dataset.section=page;
- const panels=[...main.querySelectorAll(':scope > .panel, :scope > .panels > .panel')];
- const head=main.querySelector(':scope > .page-head');
- if(head&&panels.length>1){
-  const wrap=document.createElement('div');wrap.className='mc-jump';const label=document.createElement('label');label.textContent='انتقال داخل القسم';const sel=document.createElement('select');sel.setAttribute('aria-label','انتقال داخل القسم');sel.className='mc-jump-select';sel.add(new Option('اختر جزءاً من القسم',''));
-  panels.forEach((p,i)=>{p.id='mc-section-'+i;const t=p.querySelector('.panel-head h2')?.textContent;if(t)sel.add(new Option(t,p.id));});
-  sel.onchange=()=>{const target=document.getElementById(sel.value);if(target){target.scrollIntoView({block:'start',behavior:prefs.motion&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'});target.classList.remove('mc-highlight');void target.offsetWidth;target.classList.add('mc-highlight');target.addEventListener('animationend',()=>target.classList.remove('mc-highlight'),{once:true})}sel.value='';};
-  label.append(sel);wrap.append(label);head.append(wrap);
+ const insight=main.querySelector(':scope > .mc-insight');if(insight){const d=fold('تحليلات إضافية',[]);insight.before(d);d.append(insight)}
+ const panels=[...main.querySelectorAll(':scope > .panel')];
+ for(const panel of panels){const title=panel.querySelector('.panel-head h2')?.textContent||'';
+  if(title==='سلامة السجلات المالية'||page==='dashboard'&&['ملخص حركة رأس المال','ملخص الأقسام','آخر تحديث'].includes(title)){const d=fold(title,[]);panel.before(d);d.append(panel)}
+  if(page==='deposit'&&title==='متابعة الإيداعات اليدوية'){const grid=main.querySelector(':scope > .mini-grid');if(grid)grid.after(panel);panel.classList.add('mc-pending')}
  }
- for(const bar of main.querySelectorAll('.actions')){if(bar.closest('td,form'))continue;bar.classList.add('mc-actionbar');for(const b of bar.querySelectorAll(':scope > button')){const a=b.dataset.action||'';b.dataset.intent=/delete|void|remove|reject|reverse|waive|omit/.test(a)?'destructive':/export|csv|print|backup/.test(a)?'export':/pick|selection|columns|unomit|settled/.test(a)?'view':b.classList.contains('primary')?'primary':'normal';}}
- decorateTables(main);
+ for(const bar of main.querySelectorAll('.actions')){
+  if(bar.closest('td,form'))continue;bar.classList.add('mc-actionbar');
+  const buttons=[...bar.querySelectorAll(':scope > button')];if(buttons.length<4)continue;
+  const extras=buttons.filter(b=>/plus-(pick-all|pick-none|selection|omit|unomit|export-entries|columns|export-selected)|plus-print/.test(b.dataset.action||''));
+  if(extras.length>1){const d=fold('أدوات إضافية',extras);d.classList.add('mc-tools');bar.append(d)}
+ }
+ decorateTables(main);countUp(main);
+}
+function depositStages(){
+ const d=document.getElementById('modal');if(!d?.open)return;
+ const title=d.querySelector('.modal-head h2')?.textContent||'';
+ const step=title==='إضافة إيداع'?1:title==='مراجعة الإيداعات قبل الاعتماد'?2:0;
+ if(!step||d.querySelector('.mc-steps'))return;
+ const el=document.createElement('div');el.className='mc-steps';el.setAttribute('aria-label','مراحل تسجيل الإيداع');
+ ['بيانات الإيداع','التأكيد','تم الاعتماد'].forEach((label,i)=>{const x=document.createElement('span');x.className=i+1===step?'active':i+1<step?'done':'';const n=document.createElement('b');n.textContent=i+1<step?'✓':String(i+1);x.append(n,document.createTextNode(label));if(i+1===step)x.setAttribute('aria-current','step');el.append(x)});d.querySelector('.modal-body')?.prepend(el);
 }
 function decorateTables(root){
  for(const wrap of root.querySelectorAll('.table-wrap:not([data-mc-filtered])')){
@@ -54,7 +76,7 @@ function ripple(e){
 
 function init(){
  if(!Array.isArray(prefs.muted))prefs.muted=[];prefs.volume=Math.max(0,Math.min(100,Number(prefs.volume)||0));apply();save();decorate();document.addEventListener('pointerdown',ripple,{passive:true});
- observer=new MutationObserver(rs=>{if(rs.some(r=>r.addedNodes.length)){decorate();const modal=document.getElementById('modal');if(modal?.open)decorateTables(modal)}});observer.observe(document.body,{childList:true,subtree:true});
+ observer=new MutationObserver(rs=>{if(rs.some(r=>r.addedNodes.length)){decorate();const modal=document.getElementById('modal');if(modal?.open){decorateTables(modal);depositStages()}}});observer.observe(document.body,{childList:true,subtree:true});
  document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
  if(b.id==='mc-sound-toggle'){prefs.sound=!prefs.sound;save();apply();const x=document.querySelector('[data-mc-setting=sound]');if(x)x.checked=prefs.sound;if(prefs.sound)play('tap',true);return}
  if(b.dataset.mcPreview){play(b.dataset.mcPreview,true);return}
