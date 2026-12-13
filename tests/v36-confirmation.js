@@ -1,0 +1,17 @@
+'use strict';
+const assert=require('node:assert/strict'),E=require('../accounting.js');require('../reconciliation.js');require('../deposit-register.js');require('../wallet-ledger.js');
+const day=E.localToday(),prev=E.plusDays(day,-1),s=E.makeState(day),D=E.depositRegister,W=E.wallets,R=E.reconciliation;s.startingCapitalCents=0;
+const q={date:prev,time:'12:31',reference:'A',wallet:'Sham',method:'sham_syp',original:'130000',siteRate:'13000',buyRate:'12500',transferFee:'0.10',currency:'SYP'};
+const x=W.create(s,{name:'Sham',currency:'SYP',date:prev,opening:'0'}),y=W.create(s,{name:'Cash',currency:'USD',date:prev,opening:'0'});
+const ids=D.register(s,[q,{...q,reference:'B',date:day}]).map(r=>r.id);
+assert.equal(E.capitalAsOf(s,day),0);assert.equal(s.entries.length,0);assert.equal(W.report(s,day).wallets[0].balance,'0');
+const before=JSON.stringify(s);assert.throws(()=>D.confirmBatch(s,[ids[0],'missing'],'manual'));assert.equal(JSON.stringify(s),before);
+assert.equal(D.confirmBatch(s,ids,'manual').length,2);assert.equal(E.capitalAsOf(s,prev),30);assert.equal(E.capitalAsOf(s,day),60);assert.equal(W.report(s,day).wallets[0].balance,'260000');assert.equal(W.report(s,prev).wallets[0].balance,'130000');assert.throws(()=>D.confirmBatch(s,ids,'again'));
+const rejected=D.register(s,[{...q,reference:'C'}])[0];D.reject(s,rejected.id,'removed');assert.equal(D.register(s,[{...q,reference:'C'}])[0].status,'pending');assert.equal(E.capitalAsOf(s,day),60);
+const move=W.move(s,{date:day,kind:'transfer',wallet:x.id,to:y.id,amount:'130000',received:'10',fee:'1',reference:'T1'});assert.equal(W.report(s,day).wallets[0].balance,'129999');assert.equal(W.report(s,day).wallets[1].balance,'1000');assert.equal(E.capitalAsOf(s,day),60);W.reverse(s,move.id,day,'T2');assert.equal(W.report(s,day).wallets[0].balance,'260000');assert.equal(W.report(s,day).wallets[1].balance,'0');assert.ok(E.verify(s));
+const rows=[{name:'Sham',currency:'SYP',kind:'asset',expected:'260000',actual:'260000',rate:'13000',reference:'statement'},{name:'Cash',currency:'USD',kind:'asset',expected:'0',actual:'0',rate:'1',reference:'statement'},{name:'client balance',currency:'USD',kind:'liability',expected:'19.40',actual:'19.40',rate:'1',reference:'statement'}];
+assert.equal(R.inspect(s,day,rows).walletIssues.length,0);assert.ok(R.inspect(s,day,rows).matched);
+assert.ok(!R.inspect(s,day,[{...rows[2],kind:'asset',expected:'0.60',actual:'0.60'}]).matched);
+assert.ok(!R.inspect(s,day,[{...rows[0],expected:'259999'},...rows.slice(1)]).matched);
+R.save(s,day,rows,'test');assert.equal(R.status(s,day).state,'matched');W.move(s,{date:day,kind:'out',wallet:x.id,amount:'1',reference:'T3'});assert.equal(R.status(s,day).state,'stale');assert.ok(E.verify(s));
+console.log('V36 integration checks passed');
