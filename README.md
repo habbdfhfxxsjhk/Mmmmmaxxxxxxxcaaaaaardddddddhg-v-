@@ -28,3 +28,6 @@ V34: custom deposit methods using existing formulas, enable/disable with default
 
 ## V37 — Violet Studio
 Presentation-only release: purple/charcoal interface, light and dark themes, interactive buttons, section icons, animated cards/dialogs, eleven original synthesized UI sound cues, three sound profiles, quick mute, individual event switches, volume and reduced-motion controls. Audio starts after user interaction and uses the browser Web Audio API, not downloaded music. Preference changes are local to the current browser and do not change the V36 financial storage key or accounting formulas. Automated audio tests verify triggering and settings using a simulated AudioContext; real speaker playback depends on browser and device settings.
+
+## V38 Studio Plus
+Read-only section indicators, in-section jump navigation, table filtering for long non-editable tables, action styling, ripple feedback, louder synthesized audio (75% fresh default, raised gain, zero volume silent). Existing custom volume and mute settings are preserved except the former default 32% is upgraded once. Table filtering does not change ledger totals. V36 storage key and accounting modules unchanged. Device speaker loudness is controlled by the browser and OS. Automated browser checks added for 18 sections and preference isolation.
