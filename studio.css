@@ -78,3 +78,39 @@ dialog{border:1px solid #35c7db70;border-radius:21px;box-shadow:0 0 28px #07c6cf
 .mc-more{margin-top:22px}.mc-more>h2{font-size:1rem;margin:0 0 12px;color:var(--muted)}.page-head p:empty,.page-head .actions:empty{display:none}.mc-form-group .field{min-width:0}.mc-form-group[hidden]{display:none!important}.mc-pending .mini-grid{margin-bottom:12px}.mc-pending .mini-grid>.mini{box-shadow:none}.mc-pending .panel-head{margin-bottom:12px}.mc-more .mc-fold[open]>.panel{padding:15px}.mc-more .mc-fold>summary:hover{color:var(--text)}.mc-deposit-form .mc-form-group{margin:0}.mc-deposit-form #singleDepositPreview{margin:0}.mc-deposit-form textarea{min-height:60px}.mc-deposit-form .actions>button{flex:1 1 170px}.mc-steps .done{color:var(--good)}
 @media(max-width:650px){.mc-deposit-form .mc-form-group{padding:10px;gap:10px}.mc-more{margin-top:16px}.mc-tools>button{margin:4px;max-width:calc(100% - 8px)}}
 @media print{.mc-more .mc-fold:not([open])>.mc-insight{display:grid!important}.mc-more .mc-fold:not([open])>.panel{display:block!important}}
+
+
+/* V39 Windows ribbon and geometric glass bubbles */
+#menu{display:inline-flex;align-items:center;justify-content:center;flex:none}
+@media(min-width:901px){#sidebar{transition:transform .24s ease}#shell{transition:margin-right .24s ease}body.mc-sidebar-hidden #sidebar{transform:translateX(100%);visibility:hidden}body.mc-sidebar-hidden #shell{margin-right:0}}
+.mc-ribbon-head{position:sticky;top:68px;z-index:8;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:10px 0;background:var(--bg);margin-bottom:14px}
+.mc-ribbon{display:flex;align-items:stretch;gap:8px;min-width:0;padding:7px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(125deg,var(--surface),var(--soft));box-shadow:var(--elev)}
+.mc-ribbon-primary{display:flex;align-items:stretch;gap:5px;min-width:0;flex:1;overflow-x:auto;scrollbar-width:thin}
+.mc-ribbon .mc-command{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-height:62px;min-width:72px;max-width:158px;flex:0 0 auto;padding:7px 10px;border-radius:9px;white-space:normal;text-align:center;font-size:.78rem;line-height:1.35}
+.mc-ribbon .mc-command .mc-btn-icon{width:21px;height:21px}
+.mc-ribbon .mc-command:not(.primary):hover{background:var(--glow);transform:translateY(-1px)}
+.mc-ribbon-more{position:relative;flex:none;align-self:stretch}
+.mc-ribbon-more>summary{display:grid;place-items:center;height:100%;min-height:60px;min-width:62px;padding:8px;border:1px solid var(--line);border-radius:9px;cursor:pointer;list-style:none;font-size:.82rem;background:var(--surface)}
+.mc-ribbon-more>summary::-webkit-details-marker{display:none}
+.mc-ribbon-extra{position:absolute;inset-inline-end:0;top:calc(100% + 7px);width:min(340px,82vw);max-height:50vh;overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:9px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 15px 45px #0004;z-index:3}
+.mc-ribbon-extra .mc-command{max-width:none;min-width:0;width:100%}
+.mc-empty-actions{display:none!important}
+#main[data-section=dashboard] .kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2.3vw,28px);align-items:center;justify-items:center;padding:10px 2px 22px}
+#main[data-section=dashboard] .kpi{width:min(100%,230px);height:auto;aspect-ratio:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(4px,1vw,12px);padding:12%;border-radius:50%;border:1px solid rgba(var(--tone-rgb,33,221,208),.62);background:radial-gradient(circle at 30% 18%,rgba(var(--tone-rgb,33,221,208),.21),transparent 55%),linear-gradient(155deg,var(--soft),var(--surface));box-shadow:inset 0 0 23px rgba(var(--tone-rgb,33,221,208),.12),0 0 17px rgba(var(--tone-rgb,33,221,208),.15),var(--elev);overflow:hidden}
+#main[data-section=dashboard] .kpi:before{border-radius:50%;background:radial-gradient(ellipse at 30% 18%,#ffffff1c,transparent 52%);opacity:1}
+#main[data-section=dashboard] .kpi:after{content:'';position:absolute;inset:4px;border-radius:50%;border:1px solid rgba(var(--tone-rgb,33,221,208),.19);background:none;pointer-events:none;height:auto}
+#main[data-section=dashboard] .kpi-label{display:flex;flex-direction:column-reverse;align-items:center;justify-content:center;gap:6px;font-size:clamp(10px,1.25vw,15px)}
+#main[data-section=dashboard] .kpi-label svg{border-radius:50%;padding:8px;width:23px;height:23px}
+#main[data-section=dashboard] .kpi strong{font-size:clamp(16px,2.1vw,28px);max-width:100%;overflow-wrap:anywhere;line-height:1.1}
+#main[data-section=dashboard] .kpi small{font-size:clamp(9px,1vw,11px);line-height:1.3;max-width:100%;overflow-wrap:anywhere}
+#main[data-section=dashboard] .kpi[data-kpi=expenses]{--tone:#efab68;--tone-rgb:239,171,104}
+#main[data-section=dashboard] .kpi[data-kpi=receivables]{--tone:#e7c16a;--tone-rgb:231,193,106}
+#main[data-section=dashboard] .kpi:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+@media(hover:hover) and (pointer:fine){#main[data-section=dashboard] .kpi:hover{transform:translateY(-3px) scale(1.025);box-shadow:inset 0 0 24px rgba(var(--tone-rgb,33,221,208),.24),0 0 28px rgba(var(--tone-rgb,33,221,208),.32)}}
+#main[data-section=dashboard] .kpi:active{transform:scale(.96)}
+@media(max-width:1200px){#main[data-section=dashboard] .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.mc-ribbon-head{top:62px}#main[data-section=dashboard] .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){#main[data-section=dashboard] .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mc-ribbon .mc-command{min-width:65px;min-height:54px;padding:5px 7px}.mc-ribbon-more>summary{min-height:54px;min-width:53px}.mc-ribbon-head{padding:7px 0;gap:5px}.mc-ribbon{padding:5px;gap:4px}}
+@media(prefers-reduced-motion:reduce){#sidebar,#shell,.mc-ribbon *{transition:none!important;animation:none!important}}
+:root[data-motion=off] #sidebar,:root[data-motion=off] #shell{transition:none!important}
+@media print{.mc-ribbon{display:none!important}.mc-ribbon-head{position:static!important;background:white!important}#shell{margin:0!important}}
