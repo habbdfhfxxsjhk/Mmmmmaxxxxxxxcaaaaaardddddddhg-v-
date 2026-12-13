@@ -18,8 +18,7 @@ function calculate(rows,capital){
  must(Number.isSafeInteger(capital),'رأس المال غير صالح');must(Array.isArray(rows)&&rows.length>0&&rows.length<=200,'أدخل حساباً واحداً على الأقل وحتى 200 حساب');
  let expected=0n,actual=0n;const names=new Set();
  const lines=rows.map(r=>{
- const name=String(r.name||'').trim();must(name.length>0&&name.length<=100&&!names.has(name.toLowerCase()),'اسم الحساب مفقود أو مكرر');names.add(name.toLowerCase());
- const currency=r.currency;must(Object.hasOwn(scale,currency),'عملة غير مدعومة');must(['asset','liability'].includes(r.kind),'حدد أصل أو التزام');
+ const name=String(r.name||'').trim(),currency=r.currency,key=name.normalize('NFKC').toLowerCase()+'|'+currency;must(name.length>0&&name.length<=100&&!names.has(key),'اسم الحساب والعملة مكرران أو غير صالحين');names.add(key);must(Object.hasOwn(scale,currency),'عملة غير مدعومة');must(['asset','liability'].includes(r.kind),'حدد أصل أو التزام');
  const reference=String(r.reference||'').trim();must(reference.length>0&&reference.length<=300,'أدخل مرجع الرصيد المتوقع لكل حساب');
  const d=scale[currency],a=units(r.expected,d),b=units(r.actual,d),rate=currency==='USD'?100000000n:units(r.rate,8);
  must(rate>0n,'سعر الصرف غير صالح');const den=10n**BigInt(d)*rate,sign=r.kind==='asset'?1n:-1n;
