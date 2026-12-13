@@ -84,7 +84,7 @@ function commandRibbon(main,page){
  const table=main.querySelector('.table-wrap');
  const target=search||table||main.querySelector('form, .panel');
  if(target){
-  const jump=document.createElement('button');jump.type='button';jump.className='quiet mc-command';jump.innerHTML=svg('view')+'<span>'+ (search?'بحث':table?'عرض السجل':'عرض التفاصيل')+'</span>';jump.addEventListener('click',()=>{target.scrollIntoView({block:'center',behavior:'auto'});if(search)search.focus({preventScroll:true})});primary.append(jump);
+  const jump=document.createElement('button');jump.type='button';jump.className='quiet mc-command';jump.dataset.mcJump='1';jump.innerHTML=svg('view')+'<span>'+ (search?'بحث':table?'عرض السجل':'عرض التفاصيل')+'</span>';jump.addEventListener('click',()=>{for(let p=target.parentElement;p&&p!==main;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;target.scrollIntoView({block:'center',behavior:'auto'});if(search)search.focus({preventScroll:true})});primary.append(jump);
  }
  if(!primary.childElementCount){const jump=document.createElement('button');jump.type='button';jump.className='quiet mc-command';jump.textContent='عرض القسم';jump.onclick=()=>window.scrollTo(0,0);primary.append(jump);}
  for(const d of main.querySelectorAll('.mc-tools'))if(!d.querySelector('button'))d.remove();
