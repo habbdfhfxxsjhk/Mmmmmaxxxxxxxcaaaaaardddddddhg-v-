@@ -80,9 +80,23 @@ function styleNavigation(){
   const children=buttons.filter(x=>group.keys.includes(x.dataset.nav));
   for(const x of children){if(x.classList.contains('active'))x.setAttribute('aria-current','page');sub.append(x)}
   d.append(head,sub);d.open=children.some(x=>x.classList.contains('active'))||(navOpen.get(group.key)??true);
-  d.addEventListener('toggle',()=>{if(d.isConnected)navOpen.set(group.key,d.open)});out.append(d);
+  d.addEventListener('toggle',()=>{if(d.isConnected&&!nav.querySelector('.mc-nav-search')?.value.trim())navOpen.set(group.key,d.open)});out.append(d);
  }
  nav.replaceChildren(out);
+ setupNavSearch(nav);
+}
+function setupNavSearch(nav){
+ const input=document.createElement('input');input.type='search';input.className='mc-nav-search';input.placeholder='بحث عن قسم…';input.setAttribute('aria-label','بحث عن قسم');
+ nav.prepend(input);
+ const norm=s=>s.trim().toLocaleLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/[\u064b-\u065f]/g,'');
+ const expanded=new Map();let filtering=false;
+ input.addEventListener('input',()=>{const q=norm(input.value);const groups=[...nav.querySelectorAll('.mc-nav-group')];
+  if(q&&!filtering){for(const d of groups)expanded.set(d,d.open);filtering=true;}
+  for(const b of nav.querySelectorAll('button[data-nav]'))b.hidden=!!q&&!norm(b.textContent).includes(q)&&!norm(b.closest('.mc-nav-group')?.querySelector('summary')?.textContent||'').includes(q);
+  for(const d of groups){d.hidden=!!q&&![...d.querySelectorAll('button[data-nav]')].some(b=>!b.hidden);if(q&&!d.hidden)d.open=true;else if(!q&&filtering)d.open=expanded.get(d)??true;}
+  if(!q){filtering=false;expanded.clear();}
+ });
+ input.addEventListener('keydown',e=>{if(e.key==='Escape'){input.value='';input.dispatchEvent(new Event('input'));}if(e.key==='Enter'){const b=[...nav.querySelectorAll('button[data-nav]')].find(b=>!b.hidden&&!b.closest('details:not([open])'));if(input.value.trim()&&b){e.preventDefault();b.click();}}});
 }
 /* V39 Windows command ribbon: move original commands, never financial handlers. */
 function commandRibbon(main,page){
@@ -93,7 +107,7 @@ function commandRibbon(main,page){
  const more=document.createElement('details');more.className='mc-ribbon-more';
  const summary=document.createElement('summary');summary.textContent='⋯ المزيد';more.append(summary);
  const grid=document.createElement('div');grid.className='mc-ribbon-extra';more.append(grid);
- const eligible=b=>b.matches('button[data-action],button[data-nav]')&&!b.closest('form,table,.kpis,.note,.mc-insight')&&(!b.closest('details')||b.closest('details').classList.contains('mc-tools'));
+ const eligible=b=>b.matches('button[data-action],button[data-nav]')&&!b.closest('form,table,.kpis,.note,.mc-insight,.partner-card')&&(!b.closest('details')||b.closest('details').classList.contains('mc-tools'));
  const buttons=[...main.querySelectorAll('.page-head .actions button,.period .actions button,.panel-head button,.panel .actions button,.partner-tools button')].filter(eligible);
  const rank=b=>{const k=b.dataset.action||'',id=b.dataset.id||'';if(page==='deposit'&&k==='v35-deposit-pending')return 1;if(b.closest('.page-head')&&b.classList.contains('primary'))return 0;if(k==='v35-deposit-register')return 2;if(k==='period')return 5;if(b.closest('.page-head'))return 3;if(b.classList.contains('primary'))return 4;if(k==='v35-section-sheet'||k==='import'||k==='v35-reconcile')return 6;if(k==='plus-selection'||k==='print')return 7;return 10;};
  buttons.sort((a,b)=>rank(a)-rank(b));

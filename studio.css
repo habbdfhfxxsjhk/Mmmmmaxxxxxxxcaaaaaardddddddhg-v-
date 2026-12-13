@@ -188,3 +188,16 @@ dialog{border:1px solid #35c7db70;border-radius:21px;box-shadow:0 0 28px #07c6cf
  #main .mc-ribbon-head{position:static;box-shadow:none;border:0}
  #main[data-section=dashboard] .kpi strong{color:#111}
 }
+
+/* Search and contextual partner actions remain directly usable. */
+#sidebar .mc-nav-search{min-height:39px;width:100%;background:#081d2a;border:1px solid #3c9fae70;border-radius:15px;color:#edfaff;font-size:.83rem;padding:8px 12px;outline-offset:2px}
+#sidebar .mc-nav-search::placeholder{color:#a4c5d0}
+#sidebar .mc-nav-search:focus{border-color:#65e4dc}
+#main .partner-card .actions{gap:6px;flex-wrap:wrap}
+#main .partner-card .actions button{min-height:36px}
+@media(min-width:901px) and (max-width:1250px){
+ #main[data-section=dashboard] .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:651px) and (max-width:800px){
+ #main[data-section=dashboard] .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

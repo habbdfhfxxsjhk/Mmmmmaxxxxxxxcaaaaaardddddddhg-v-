@@ -41,6 +41,13 @@ with sync_playwright() as p:
             expect(page.locator("#sidebar")).not_to_be_visible()
             page.locator("#menu").click()
             expect(page.locator("#menu")).to_have_attribute("aria-expanded","true")
+        open_nav()
+        search=page.locator('.mc-nav-search')
+        search.fill('الإيداعات')
+        expect(page.locator('#nav [data-nav=deposit]')).to_be_visible()
+        expect(page.locator('#nav [data-nav=charge]')).not_to_be_visible()
+        search.press('Escape')
+        expect(page.locator('#nav [data-nav=charge]')).to_be_visible()
         original_state=page.evaluate("localStorage.getItem('mc_finance_v36_clean_workspace')")
         keys=page.locator("#nav button[data-nav]").evaluate_all("(els)=>els.map(el=>el.dataset.nav)")
         assert len(keys)==18,keys
