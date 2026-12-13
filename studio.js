@@ -57,8 +57,50 @@ function organize(main,page){
  }
  if(page==='settings'){const sections=[...main.querySelectorAll(':scope > .panel')];sections.slice(1).forEach(panel=>{const title=panel.querySelector('.panel-head h2')?.textContent;if(!title)return;const d=fold(title,[]);panel.before(d);d.append(panel)})}
  const more=[...main.querySelectorAll(':scope > .mc-fold')];if(more.length>1){const area=document.createElement('section');area.className='mc-more';const h=document.createElement('h2');h.textContent='التفاصيل والأدوات';area.append(h,...more);main.append(area)}
- decorateTables(main);countUp(main);
+ decorateTables(main);commandRibbon(main,page);countUp(main);
 }
+
+/* V39 Windows command ribbon: move original commands, never financial handlers. */
+function commandRibbon(main,page){
+ const head=main.querySelector(':scope > .page-head');if(!head||head.querySelector('.mc-ribbon'))return;
+ const ribbon=document.createElement('div');ribbon.className='mc-ribbon';ribbon.setAttribute('role','group');ribbon.setAttribute('aria-label','أوامر القسم');
+ const primary=document.createElement('div');primary.className='mc-ribbon-primary';
+ const more=document.createElement('details');more.className='mc-ribbon-more';
+ const summary=document.createElement('summary');summary.textContent='⋯ المزيد';more.append(summary);
+ const grid=document.createElement('div');grid.className='mc-ribbon-extra';more.append(grid);
+ const eligible=b=>b.matches('button[data-action],button[data-nav]')&&!b.closest('form,table,.kpis,.note,.mc-insight')&&(!b.closest('details')||b.closest('details').classList.contains('mc-tools'));
+ const buttons=[...main.querySelectorAll('.page-head .actions button,.period .actions button,.panel-head button,.panel .actions button,.partner-tools button')].filter(eligible);
+ const rank=b=>{const k=b.dataset.action||'',id=b.dataset.id||'';if(page==='deposit'&&k==='v35-deposit-pending')return 1;if(b.closest('.page-head')&&b.classList.contains('primary'))return 0;if(k==='v35-deposit-register')return 2;if(k==='period')return 5;if(b.closest('.page-head'))return 3;if(b.classList.contains('primary'))return 4;if(k==='v35-section-sheet'||k==='import'||k==='v35-reconcile')return 6;if(k==='plus-selection'||k==='print')return 7;return 10;};
+ buttons.sort((a,b)=>rank(a)-rank(b));
+ const seen=new Set();
+ let count=0;
+ for(const b of buttons){
+  const key=[b.dataset.action||'',b.dataset.nav||'',b.dataset.id||''].join('|');
+  if(seen.has(key)){continue;}seen.add(key);
+  b.classList.add('mc-command');b.title=b.textContent.trim();
+  if(count<4&&(rank(b)<10||count===0)){primary.append(b);count++}else grid.append(b);
+ }
+ const search=main.querySelector('#tableSearch, .mc-table-tools input[type=search]');
+ const table=main.querySelector('.table-wrap');
+ const target=search||table||main.querySelector('form, .panel');
+ if(target){
+  const jump=document.createElement('button');jump.type='button';jump.className='quiet mc-command';jump.innerHTML=svg('view')+'<span>'+ (search?'بحث':table?'عرض السجل':'عرض التفاصيل')+'</span>';jump.addEventListener('click',()=>{target.scrollIntoView({block:'center',behavior:'auto'});if(search)search.focus({preventScroll:true})});primary.append(jump);
+ }
+ if(!primary.childElementCount){const jump=document.createElement('button');jump.type='button';jump.className='quiet mc-command';jump.textContent='عرض القسم';jump.onclick=()=>window.scrollTo(0,0);primary.append(jump);}
+ for(const d of main.querySelectorAll('.mc-tools'))if(!d.querySelector('button'))d.remove();
+ for(const bar of main.querySelectorAll('.actions'))if(!bar.childElementCount)bar.classList.add('mc-empty-actions');
+ ribbon.append(primary);if(grid.childElementCount)ribbon.append(more);head.append(ribbon);head.classList.add('mc-ribbon-head');
+ more.addEventListener('click',e=>{if(e.target.closest('button'))more.open=false});
+ ribbon.addEventListener('keydown',e=>{if(e.key==='Escape'&&more.open){more.open=false;summary.focus()}});
+}
+function desktopMenu(){
+ const b=document.getElementById('menu');if(!b)return;
+ const mq=matchMedia('(min-width:901px)');
+ function sync(){const hidden=mq.matches?document.body.classList.contains('mc-sidebar-hidden'):!document.body.classList.contains('drawer');b.setAttribute('aria-expanded',String(!hidden));b.setAttribute('aria-controls','sidebar');b.title=hidden?'إظهار القائمة الجانبية':'إخفاء القائمة الجانبية';}
+ b.addEventListener('click',e=>{if(!mq.matches){queueMicrotask(sync);return;}e.preventDefault();e.stopImmediatePropagation();document.body.classList.toggle('mc-sidebar-hidden');document.body.classList.remove('drawer');document.getElementById('shade').hidden=true;sync();},true);
+ mq.addEventListener?.('change',sync);new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});sync();
+}
+
 function depositStages(){
  const d=document.getElementById('modal');if(!d?.open)return;
  const title=d.querySelector('.modal-head h2')?.textContent||'';
@@ -83,7 +125,7 @@ function ripple(e){
 }
 
 function init(){
- if(!Array.isArray(prefs.muted))prefs.muted=[];prefs.volume=Math.max(0,Math.min(100,Number(prefs.volume)||0));apply();save();decorate();document.addEventListener('pointerdown',ripple,{passive:true});
+ if(!Array.isArray(prefs.muted))prefs.muted=[];prefs.volume=Math.max(0,Math.min(100,Number(prefs.volume)||0));apply();save();decorate();desktopMenu();document.addEventListener('pointerdown',ripple,{passive:true});
  observer=new MutationObserver(rs=>{if(rs.some(r=>r.addedNodes.length)){decorate();const modal=document.getElementById('modal');if(modal?.open){decorateTables(modal);depositStages()}}});observer.observe(document.body,{childList:true,subtree:true});
  document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
  if(b.id==='mc-sound-toggle'){prefs.sound=!prefs.sound;save();apply();const x=document.querySelector('[data-mc-setting=sound]');if(x)x.checked=prefs.sound;if(prefs.sound)play('tap',true);return}
