@@ -39,16 +39,24 @@ function organize(main,page){
  main.dataset.section=page;
  const insight=main.querySelector(':scope > .mc-insight');if(insight){const d=fold('تحليلات إضافية',[]);insight.before(d);d.append(insight)}
  const panels=[...main.querySelectorAll(':scope > .panel')];
+ const secondary={
+  dashboard:['ملخص حركة رأس المال','ملخص الأقسام','آخر تحديث'],
+  capital:['سلامة السجلات المالية'],wallets:['الإيداعات غير المرتبطة بمحفظة معرّفة'],
+  periods:['الفترات المستبعدة من العرض','الفترات المغلقة'],
+  monthly:['التقارير المحفوظة']
+ };
  for(const panel of panels){const title=panel.querySelector('.panel-head h2')?.textContent||'';
-  if(title==='سلامة السجلات المالية'||page==='dashboard'&&['ملخص حركة رأس المال','ملخص الأقسام','آخر تحديث'].includes(title)){const d=fold(title,[]);panel.before(d);d.append(panel)}
+  if(title==='سلامة السجلات المالية'||(secondary[page]||[]).includes(title)){const d=fold(title,[]);panel.before(d);d.append(panel)}
   if(page==='deposit'&&title==='متابعة الإيداعات اليدوية'){const grid=main.querySelector(':scope > .mini-grid');if(grid)grid.after(panel);panel.classList.add('mc-pending')}
  }
  for(const bar of main.querySelectorAll('.actions')){
   if(bar.closest('td,form'))continue;bar.classList.add('mc-actionbar');
-  const buttons=[...bar.querySelectorAll(':scope > button')];if(buttons.length<4)continue;
-  const extras=buttons.filter(b=>/plus-(pick-all|pick-none|selection|omit|unomit|export-entries|columns|export-selected)|plus-print/.test(b.dataset.action||''));
+  const buttons=[...bar.querySelectorAll(':scope > button')];if(buttons.length<3)continue;
+  const extras=buttons.filter(b=>!b.classList.contains('primary')&&/^(plus-(pick-all|pick-none|selection|omit|unomit|export-entries|columns|export-selected|print|custom-report|compare|batch)|csv|print|import|export|new)$/.test(b.dataset.action||'')&&(b.dataset.action!=='new'||['settlement','correction'].includes(b.dataset.id)));
   if(extras.length>1){const d=fold('أدوات إضافية',extras);d.classList.add('mc-tools');bar.append(d)}
  }
+ if(page==='settings'){const sections=[...main.querySelectorAll(':scope > .panel')];sections.slice(1).forEach(panel=>{const title=panel.querySelector('.panel-head h2')?.textContent;if(!title)return;const d=fold(title,[]);panel.before(d);d.append(panel)})}
+ const more=[...main.querySelectorAll(':scope > .mc-fold')];if(more.length>1){const area=document.createElement('section');area.className='mc-more';const h=document.createElement('h2');h.textContent='التفاصيل والأدوات';area.append(h,...more);main.append(area)}
  decorateTables(main);countUp(main);
 }
 function depositStages(){
