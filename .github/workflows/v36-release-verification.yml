@@ -1,0 +1,26 @@
+name: V36 release verification
+on:
+  push:
+    branches: [v35-rebuild]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/v35-rebuild.js
+      - run: node tests/v36-confirmation.js
+      - run: for file in accounting.js reconciliation.js deposit-register.js wallet-ledger.js monthly.js excel.js app.js sw.js; do node --check "$file" || exit 1; done
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/browser-v36.py
