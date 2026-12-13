@@ -20,7 +20,49 @@ with sync_playwright() as p:
         expect(page.locator("h1")).to_have_text("لوحة التحكم")
         expect(page.locator("html")).to_have_attribute("data-theme","dark")
         expect(page.locator("html")).to_have_attribute("data-motion","on")
-        assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()")=="#7044c4"
+        assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()")=="#087d82"
+        # V39: actual circular geometry, sidebar toggle, and a command ribbon on every page.
+        expect(page.locator("#main .mc-ribbon")).to_be_visible()
+        assert page.locator("#main .kpis .kpi").count()==8
+        for card in page.locator("#main .kpis .kpi").all():
+            rect=card.bounding_box()
+            assert rect and abs(rect["width"]-rect["height"])<=2,(width,rect)
+            assert card.evaluate("(el)=>getComputedStyle(el).borderTopLeftRadius")=="50%"
+        def open_nav():
+            if width<=900:
+                if not page.locator("body").evaluate("(el)=>el.classList.contains('drawer')"):
+                    page.locator("#menu").click()
+            elif page.locator("body").evaluate("(el)=>el.classList.contains('mc-sidebar-hidden')"):
+                page.locator("#menu").click()
+        if width>900:
+            page.locator("#menu").click()
+            expect(page.locator("#menu")).to_have_attribute("aria-expanded","false")
+            expect(page.locator("#sidebar")).not_to_be_visible()
+            page.locator("#menu").click()
+            expect(page.locator("#menu")).to_have_attribute("aria-expanded","true")
+        original_state=page.evaluate("localStorage.getItem('mc_finance_v36_clean_workspace')")
+        keys=page.locator("#nav button[data-nav]").evaluate_all("(els)=>els.map(el=>el.dataset.nav)")
+        assert len(keys)==18,keys
+        for key in keys:
+            open_nav()
+            page.locator("#nav [data-nav="+key+"]").click()
+            expect(page.locator("#main")).to_have_attribute("data-section",key)
+            expect(page.locator("#main .mc-ribbon")).to_be_visible()
+            assert page.locator("#main .mc-ribbon-primary button").count()>0,key
+            assert page.evaluate("document.body.scrollWidth<=innerWidth+3"),(width,key)
+            if key in ("charge","salary","deposit","expense"):
+                expect(page.locator("#main .mc-ribbon-primary [data-action=new][data-id="+key+"]")).to_be_visible()
+            if key=="deposit":
+                expect(page.locator("#main .mc-ribbon-primary [data-action=v35-deposit-pending]")).to_be_visible()
+            more=page.locator("#main .mc-ribbon-more")
+            if more.count():
+                more.locator("summary").click()
+                expect(more).to_have_attribute("open","")
+                expect(more.locator(".mc-ribbon-extra button").first).to_be_visible()
+                more.locator("summary").click()
+        assert page.evaluate("localStorage.getItem('mc_finance_v36_clean_workspace')")==original_state
+        open_nav()
+        page.locator("#nav [data-nav=dashboard]").click()
         page.locator("[data-action=v36-opening]").click()
         page.locator("#modal [name=amount]").fill("150")
         page.locator("#modal button[type=submit]").click()
@@ -31,6 +73,7 @@ with sync_playwright() as p:
         page.locator("#mc-sound-toggle").click()
         expect(page.locator("#mc-sound-toggle")).to_have_attribute("aria-pressed","false")
         page.locator("header [data-nav=settings]").click()
+        page.locator("summary").filter(has_text="التفاعل والصوت").click()
         expect(page.locator("[data-mc-setting=sound]")).not_to_be_checked()
         assert page.evaluate("document.querySelectorAll('[data-mc-preview]').length")==11
         notes=page.evaluate("window.__audioNotes.length")
@@ -46,6 +89,7 @@ with sync_playwright() as p:
         expect(page.locator("#mc-sound-toggle")).to_have_attribute("aria-pressed","false")
         expect(page.locator("html")).to_have_attribute("data-motion","off")
         page.locator("header [data-nav=settings]").click()
+        page.locator("summary").filter(has_text="التفاعل والصوت").click()
         expect(page.locator("[data-mc-setting=profile]")).to_have_value("digital")
         expect(page.locator("[data-mc-setting=volume]")).to_have_value("45")
         expect(page.locator("[data-mc-event=delete]")).not_to_be_checked()
