@@ -12,8 +12,9 @@ with sync_playwright() as p:
         page=context.new_page(); errors=[]
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.goto(f"http://127.0.0.1:{server.server_port}/")
+        page.locator("summary").filter(has_text="تحليلات إضافية").click()
         expect(page.locator(".mc-insight")).to_be_visible()
-        expect(page.locator(".mc-jump-select")).to_be_visible()
+        expect(page.locator(".mc-ribbon")).to_be_visible()
         page.locator("[data-action=v36-opening]").click()
         page.locator("#modal [name=amount]").fill("300")
         page.locator("#modal button[type=submit]").click()
@@ -24,18 +25,21 @@ with sync_playwright() as p:
         for k in ["charge","salary","deposit","expense","receivable","payable","capital","wallets","auditcenter","reports","monthly","periods","archive","history","documents","settings","help","dashboard"]:
             if width<=900:page.locator("#menu").click()
             page.locator("#nav [data-nav="+k+"]").click()
+            page.locator("summary").filter(has_text="تحليلات إضافية").click()
             expect(page.locator(".mc-insight")).to_be_visible()
             assert page.evaluate("document.body.scrollWidth<=innerWidth+3"),(width,k)
-        page.locator(".mc-jump-select").select_option(index=1)
-        assert page.locator(".mc-jump-select").input_value()==""
+        page.locator("[data-mc-jump]").click()
+        expect(page.locator(".mc-ribbon")).to_be_visible()
         page.locator("header [data-nav=settings]").click()
-        expect(page.locator("[data-mc-setting=volume]")).to_have_value("75")
+        page.locator("summary").filter(has_text="التفاعل والصوت").click()
+        expect(page.locator("[data-mc-setting=volume]")).to_have_value("85")
         page.locator("[data-mc-setting=volume]").fill("85")
         page.locator("[data-mc-setting=motion]").uncheck()
         assert page.evaluate("(k)=>localStorage.getItem(k)",key)==before
         page.reload()
         expect(page.locator("html")).to_have_attribute("data-motion","off")
         page.locator("header [data-nav=settings]").click()
+        page.locator("summary").filter(has_text="التفاعل والصوت").click()
         expect(page.locator("[data-mc-setting=volume]")).to_have_value("85")
         assert not errors,errors
         context.close()
