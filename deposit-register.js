@@ -22,7 +22,7 @@ function normalize(s,q){
  return {date:q.date,time,reference,wallet,method,base,currency,original,fields:f,fee,methodLabel:custom?.name||calc.data.methodLabel,note:txt(q.note,500),equivalentCents:calc.data.equivalentCents,profitCents:calc.profitCents-fee};
 }
 const key=q=>q.base+'|'+q.reference.normalize('NFKC').toLowerCase();
-function register(s,qs){must(Array.isArray(qs)&&qs.length>0&&qs.length<=100,'أدخل من 1 إلى 100 إيداع');const items=qs.map(q=>normalize(s,q)),keys=new Set(list(s).map(key));for(const r of items){must(!keys.has(key(r)),'رقم عملية مكرر: '+r.reference);keys.add(key(r));}
+function register(s,qs){must(Array.isArray(qs)&&qs.length>0&&qs.length<=100,'أدخل من 1 إلى 100 إيداع');const items=qs.map(q=>normalize(s,q)),keys=new Set(list(s).filter(r=>r.status!=='rejected').map(key));for(const r of items){must(!keys.has(key(r)),'رقم عملية مكرر: '+r.reference);keys.add(key(r));}
  const now=new Date().toISOString(),records=items.map(x=>({...x,id:E.id(),status:'pending',createdAt:now}));s.settings.depositRegisterV35=[...list(s),...records];for(const r of records)E.log(s,'register','deposit',r.id,r.date,'إيداع بانتظار تأكيد وصوله',null,r);return records;
 }
 function confirm(s,id,proof){
@@ -33,11 +33,21 @@ function confirm(s,id,proof){
  const before=clone(r);Object.assign(r,{status:'confirmed',entryId:e.id,confirmedAt:new Date().toISOString(),proof:p});E.log(s,'confirm','deposit',r.id,r.date,'تأكيد وصول الإيداع يدوياً',before,r);return e;
 }
 function reject(s,id,note){const r=list(s).find(x=>x.id===id);must(r?.status==='pending','الإيداع غير متاح للرفض');E.assertWritable(s,r.date);const reason=txt(note,300);must(reason,'سبب الرفض إلزامي');const before=clone(r);Object.assign(r,{status:'rejected',reason,rejectedAt:new Date().toISOString()});E.log(s,'reject','deposit',r.id,r.date,'رفض إيداع غير مؤكد',before,r);return r}
+function confirmBatch(s,ids,proof){
+ must(Array.isArray(ids)&&ids.length>0&&new Set(ids).size===ids.length,'حدد مجموعة إيداعات صالحة');
+ const p=txt(proof,240);must(p,'يجب تأكيد المطابقة اليدوية');
+ const tmp=structuredClone(s),items=ids.map(id=>list(tmp).find(r=>r.id===id));
+ for(const r of items){must(r?.status==='pending','تغيرت حالة أحد الإيداعات');E.assertWritable(tmp,r.date)}
+ const entries=items.map(r=>confirm(tmp,r.id,p+' | '+r.reference));
+ E.verify(tmp);E.preserveClosed(s,tmp);
+ const batchId=E.id();E.log(tmp,'confirm-batch','deposit',batchId,E.localToday(),'اعتماد جماعي للإيداعات حسب تواريخها الأصلية',null,{ids,entryIds:entries.map(e=>e.id)});
+ Object.assign(s,tmp);return entries;
+}
 const verify=E.verify;
-E.verify=function(s){verify(s);must(Array.isArray(list(s)),'سجل الإيداعات غير صالح');const keys=new Set(),ids=new Set();for(const r of list(s)){must(typeof r.id==='string'&&!ids.has(r.id)&&['pending','confirmed','rejected'].includes(r.status),'حالة إيداع غير صالحة');ids.add(r.id);E.parseDate(r.date);must(!keys.has(key(r)),'رقم إيداع مكرر');keys.add(key(r));const c=E.calculateDeposit(r.fields);must(c.data.equivalentCents===r.equivalentCents&&c.profitCents-r.fee===r.profitCents&&Number.isSafeInteger(r.fee)&&r.fee>=0,'حساب إيداع غير مطابق');if(r.status==='confirmed'){const e=s.entries.find(e=>e.id===r.entryId);must(e?.data.depositRegisterId===r.id&&e.date===r.date&&e.profitCents===r.profitCents&&e.data.originalExact===r.original&&e.data.operationReference===r.reference,'ربط الإيداع المؤكد غير مطابق')}else must(!s.entries.some(e=>e.data.depositRegisterId===r.id),'إيداع غير مؤكد له حركة مالية')}return true};
+E.verify=function(s){verify(s);must(Array.isArray(list(s)),'سجل الإيداعات غير صالح');const keys=new Set(),ids=new Set();for(const r of list(s)){must(typeof r.id==='string'&&!ids.has(r.id)&&['pending','confirmed','rejected'].includes(r.status),'حالة إيداع غير صالحة');ids.add(r.id);E.parseDate(r.date);if(r.status!=='rejected'){must(!keys.has(key(r)),'رقم إيداع مكرر');keys.add(key(r));}const c=E.calculateDeposit(r.fields);must(c.data.equivalentCents===r.equivalentCents&&c.profitCents-r.fee===r.profitCents&&Number.isSafeInteger(r.fee)&&r.fee>=0,'حساب إيداع غير مطابق');if(r.status==='confirmed'){const e=s.entries.find(e=>e.id===r.entryId);must(e?.data.depositRegisterId===r.id&&e.date===r.date&&e.profitCents===r.profitCents&&e.data.originalExact===r.original&&e.data.operationReference===r.reference,'ربط الإيداع المؤكد غير مطابق')}else must(!s.entries.some(e=>e.data.depositRegisterId===r.id),'إيداع غير مؤكد له حركة مالية')}return true};
 const preserve=E.preserveClosed;
 E.preserveClosed=function(a,b){preserve(a,b);for(const r of list(a)){const n=list(b).find(x=>x.id===r.id);must(n,'لا يمكن حذف سجل إيداع');if(r.status!=='pending')must(JSON.stringify(r)===JSON.stringify(n),'لا يمكن تعديل سجل إيداع معتمد');else{const {status,entryId,confirmedAt,proof,reason,rejectedAt,...core}=n;const {status:old,...before}=r;must(JSON.stringify(core)===JSON.stringify(before),'لا يمكن تعديل أصل الإيداع المسجل')}}return true};
 const replace=E.replaceEntry;E.replaceEntry=function(s,id,...args){must(!s.entries.find(e=>e.id===id)?.data.depositRegisterId,'الإيداع المؤكد لا يعدل مباشرة؛ استخدم إلغاء موثق');return replace(s,id,...args)};
 const seal=E.seal;E.seal=function(s,from,to,now){must(!list(s).some(r=>r.status==='pending'&&r.date<=to),'يوجد إيداع غير مؤكد حتى نهاية الفترة؛ أكده أو ارفضه أولاً');return seal(s,from,to,now)};
-E.depositRegister={list,normalize,register,confirm,reject};
+E.depositRegister={list,normalize,register,confirm,reject,confirmBatch};
 })(typeof module!=='undefined'&&module.exports?require('./accounting.js'):window.MCFinance);
