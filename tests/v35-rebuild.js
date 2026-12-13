@@ -29,3 +29,13 @@ assert.ok(R.inspect(s,day,[row]).matched);
 assert.ok(!R.calculate([{name:"Sham",kind:"asset",currency:"SYP",reference:"statement",rate:"13000",expected:"1300000",actual:"1300001"}],10000).matched);
 R.save(s,day,[row],"");assert.ok(E.verify(s));const c=E.seal(s,day,day);assert.ok(c.reconciliationV35.matched);assert.ok(E.verify(s));
 console.log('V35 integration checks passed');
+
+// Individual sequential entry: a register + confirmation is one atomic UI commit.
+const next=E.makeState(day);
+for(let i=1;i<=4;i++){
+ const before=structuredClone(next),r=D.register(next,[{...q,reference:'00'+i}])[0];
+ D.confirm(next,r.id,'receipt '+i);
+ assert.ok(E.verify(next));assert.ok(E.preserveClosed(before,next));
+ assert.equal(E.capitalAsOf(next,day),15000+i*30);
+}
+assert.ok(R.auditLedger(next,day).ok);
