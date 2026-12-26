@@ -20,7 +20,14 @@ with sync_playwright() as p:
         expect(page.locator("h1")).to_have_text("لوحة التحكم")
         expect(page.locator("html")).to_have_attribute("data-theme","dark")
         expect(page.locator("html")).to_have_attribute("data-motion","on")
-        assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()")=="#087d82"
+        assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()")=="#7545c9"
+        expect(page.locator("#smart-favorites")).to_be_visible()
+        expect(page.locator("header [data-action=smart-alerts]")).to_be_visible()
+        page.locator("header [data-action=smart-alerts]").click()
+        expect(page.locator("#modal")).to_contain_text("مركز التنبيهات")
+        page.locator("#modal [data-action=close]").click()
+        if width<=900:expect(page.locator("#mobile-nav")).to_be_visible()
+        else:expect(page.locator("#mobile-nav")).not_to_be_visible()
         # V39 reference: rounded rectangular bubbles, grouped navigation, ribbon only outside dashboard.
         expect(page.locator("#main .mc-ribbon")).to_have_count(0)
         assert page.locator("#nav .mc-nav-group").count()==5
@@ -87,6 +94,7 @@ with sync_playwright() as p:
         expect(page.locator("#mc-sound-toggle")).to_have_attribute("aria-pressed","false")
         page.locator("header [data-nav=settings]").click()
         assert page.locator(".settings-group-title").all_text_contents()[:2]==["الحسابات والبيانات","المظهر والتنقل"]
+        page.locator("#settings-tab-1").click()
         page.locator("summary").filter(has_text="التفاعل والصوت").click()
         expect(page.locator("[data-mc-setting=sound]")).not_to_be_checked()
         assert page.evaluate("document.querySelectorAll('[data-mc-preview]').length")==11
@@ -103,6 +111,7 @@ with sync_playwright() as p:
         expect(page.locator("#mc-sound-toggle")).to_have_attribute("aria-pressed","false")
         expect(page.locator("html")).to_have_attribute("data-motion","off")
         page.locator("header [data-nav=settings]").click()
+        page.locator("#settings-tab-1").click()
         page.locator("summary").filter(has_text="التفاعل والصوت").click()
         expect(page.locator("[data-mc-setting=profile]")).to_have_value("digital")
         expect(page.locator("[data-mc-setting=volume]")).to_have_value("45")

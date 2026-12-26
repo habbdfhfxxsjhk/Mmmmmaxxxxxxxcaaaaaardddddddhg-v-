@@ -18,3 +18,7 @@ Run the existing accounting, analytics, period, clean-workspace, deposit and con
 - Dashboard leads with grouped financial indicators and operating activity, followed by quick actions, audit readiness, recent transactions and charts. Display order is customizable inside each group.
 - Settings are grouped into accounts/data and appearance/navigation, with accessible expandable sections. Quick-entry dialog is split into daily operations and funds/debts.
 - No financial calculations, storage keys, schema, backup compatibility, or existing V41 records are changed. This release does not reset data.
+
+## V43 — Smart Interface
+- Purple visual refresh, local favorites, financial alert center, mobile bottom navigation, focus mode, equal-length prior-period profit comparison, section + record search, draggable KPI ordering within each group (numeric ordering remains available in settings), sortable read-only tables and sticky headers. Existing live financial form previews are preserved. Table sorting/filtering affects display only. Alert badge counts categories, not individual records; no push or background notifications.
+- Existing V41 storage keys, accounting formulas and backup compatibility unchanged. Native chart point title/keyboard focus improved; no external chart library or cloud sync. Small phone favorites remain configurable through their strip; focus is in the header. Settings now have keyboard-accessible tabs and charts show a readout on focus, tap or hover. No complete redesign of the existing forms or virtualized rendering.
