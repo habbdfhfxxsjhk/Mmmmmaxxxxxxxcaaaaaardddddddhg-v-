@@ -1,41 +1,14 @@
-# MC جرد — Clean Finance V30
-Rebuilt single-page interface, calm light/dark, responsive, sections instead of stacked desktop windows. Old workspace files removed from current tree; commit history preserved. The schema-4 financial storage key is unchanged, so existing data remains available at the same origin. Tested accounting core and monthly text report reused under new filenames. No automatic deletion or reopening of sealed periods. Display exclusions affect period flows, not real capital or outstanding debt balances. Close any non-overlapping past interval; immutable snapshot is as recorded at close. Older open dates remain writable. Corrections are capital-only. Monthly reports cover full calendar months independent of dashboard exclusions. No drafts, simulator, advanced search, cloud sync or background reminders. Documents are basic linked records/text exports, not a full PDF designer. CSV/XLSX uses fixed columns. Local backups recommended.
-
-V31: optional two-person partnership with four effective-dated ratios, automatic allocations, personal capital and profit withdrawals, capital-neutral transfers, and frozen close snapshots. Hide/show affects visibility only. Past open-date changes can affect live balances, not archived snapshots.
-
-V32: smart partner overview, actual balance shares, accounting-only payout availability, joint payout records, per-movement allocation explanations, scheduled ratios, documented open personal cancellation and linked transfer reversal. No real payment transfer or cash verification. Prior open-date edits may affect live balances but not closed snapshots.
-
-V33: selection-only views, repeated entries, batch charge/salary entry, remembered deposit rates and salary percentages, expense site tags, grouped debt accounts and batch repayments, receivable waivers, immutable annotations, saved periods, capital before/after, report comparison and custom sections, partner source allocations, monthly partner summary, dashboard per-card periods and order, validated display preferences import. CSV opens in Excel; PDF uses browser print. No cloud or direct payment.
-
-V34: custom deposit methods using existing formulas, enable/disable with default fallback, configurable table columns, settlement preview, specific dashboard card ranges passed into detail navigation, print documents, richer explanations. Debt grouping uses matching names within same direction; distinguish people with identical names.
-
-## V35 rebuild preview (development branch only)
-- Manual deposit register with individual modal input, save-and-next workflow, full review table, reference uniqueness per base payment method, original currency/amount, date/time, wallet, pending/confirmed/rejected states and manual confirmation proof. Pending records have no profit or capital impact; unresolved deposits block closing. Confirmed entries cannot be directly edited. Legacy entries remain available without invented confirmation metadata. CSV export is not native XLSX.
-- Native-currency reconciliation supports SYP (whole units), USD (cents), USDT (six decimals) using exact integer comparisons and rate conversion; source records and balances must be independently supplied. No payment-provider API or automatic transaction verification. Closing requires matching account rows and ledger audit. Receivable bridge preserves legacy capital policy.
-- Partner closing statement proves opening + movements = closing for each partner. Four existing effective-dated ratios are retained.
-- Grid batch entry for charge, salary and USD expenses; review of pending deposits across periods. Dashboard now presents one concise overview of all sections, balances, operating losses, pending deposits, reconciliation state and activity; per-card period buttons removed to reduce clutter, general period selection retained. Existing schema/key retained. No live data migrated or erased. Browser and migration testing are required before release. This is a partial rebuild, not a completed replacement.
-- Integration checks: `node tests/v35-rebuild.js`.
-
-
-## V36 — clean workspace and release candidate
-- Clean localStorage workspace key `mc_finance_v36_clean_workspace`: starts with zero capital and no entries, movements, debts or archives. The previous key is untouched; no automatic migration. Set the real opening capital and wallet balances before recording activity.
-- Confirmed operations alone affect accounting. A central UI commit guard checks financial changes against an explicit confirmation context and records manual approvals. Deposit drafts persist without any ledger effect; batch approval is atomic, preserves each transaction date, and rejects duplicate active references. Removed drafts remain auditable and their reference may be re-entered.
-- Wallet ledger records SYP whole units, USD cents and USDT six decimals. Confirmed deposits link by exact normalized wallet name and currency. Manual wallet movements, transfers and reversals do not themselves duplicate profit or capital. Record all other cash movements from independent statements; direct provider feeds and cloud sync are not implemented.
-- Reconciliation requires inclusion of all registered wallets and agreement with the native-currency wallet ledger. Changing a wallet movement invalidates earlier same-date reconciliation. Open drafts, mismatches or ledger audit issues prevent closing.
-- Independent audit center lists closing blockers, losses and recent reconciliations. The original two-partner capital, profit, expense and loss policies remain.
-- Tests: `node tests/v35-rebuild.js`, `node tests/v36-confirmation.js`, existing core regression suite, and `python tests/browser-v36.py` plus the updated prior browser suite. GitHub Actions runs Chromium checks for desktop, tablet and phone layouts. Release only after successful checks on the exact candidate revision; no production publication is implied by the development branch.
-
-
-## V37 — Violet Studio
-Presentation-only release: purple/charcoal interface, light and dark themes, interactive buttons, section icons, animated cards/dialogs, eleven original synthesized UI sound cues, three sound profiles, quick mute, individual event switches, volume and reduced-motion controls. Audio starts after user interaction and uses the browser Web Audio API, not downloaded music. Preference changes are local to the current browser and do not change the V36 financial storage key or accounting formulas. Automated audio tests verify triggering and settings using a simulated AudioContext; real speaker playback depends on browser and device settings.
-
-## V38 Studio Plus
-Read-only section indicators, in-section jump navigation, table filtering for long non-editable tables, action styling, ripple feedback, louder synthesized audio (75% fresh default, raised gain, zero volume silent). Existing custom volume and mute settings are preserved except the former default 32% is upgraded once. Table filtering does not change ledger totals. V36 storage key and accounting modules unchanged. Device speaker loudness is controlled by the browser and OS. Automated browser checks added for 18 sections and preference isolation.
-
-
-## V40 — single-owner rebuild candidate
-- Removed the active partnership UI, configuration, allocation, payout and transfer workflows, and new partner closing snapshots. Historical settings, original capital entries and sealed snapshots remain untouched and inert; no automatic settlement, money transfer or balance change. Historical capital entries are read-only; use documented capital corrections. An old reconciliation with active allocation metadata may become stale and require a new independent reconciliation for an open period. Existing closed snapshots are retained.
-- Dashboard adds direct operation shortcuts, reconciliation readiness, pending-deposit count and local backup-request date. The ratio is total net profit divided by charge sales, not a charge-only margin. The storage key and existing formulas are unchanged. This is a staged refactor, not a full rewrite or cloud-backed release.
-- Local backup date records a download request, not proof that the backup was saved. Take a verified JSON backup before updating. Run the full existing test suite plus the updated single-owner regression and browser tests before merging.
-
-- V40 r2: global search across all dates for entries, debts and deposits; Ctrl/Cmd+K. Fresh-browser restore accepts a legacy backup without activating its historical allocation metadata.
+# MAX CARD FINANCE PRO 41
+Arabic RTL, local single-owner financial workspace. V41 begins at zero, with no entries, debts, wallets, pending deposits, capital movements, reconciliation, audit events or archived periods. At launch, the workspace removes previous project-specific localStorage keys beginning with mc_finance_ except the three V41 keys. No legacy migration; V41 JSON restores only. Old downloaded files, other browsers and offline devices are not remotely erased. Unrelated localStorage keys are retained. Close old tabs and launch the updated app on each device. The financial engine remains schema 4 internally and workspaceGeneration is 41.
+ 
+## Features
+- Dashboard, operational shortcuts, global search (Ctrl/Cmd+K), reconciliation readiness and backup-request date.
+- Charge sales and purchase journal, salary withdrawals, deposit register and review, expenses, receivables and payables, capital and native-currency wallets.
+- Explicit financial approval; linked audit trail; immutable sealed periods; independent wallet reconciliation; USD cents, SYP whole units, USDT six decimals.
+- Period reports, monthly text reports, CSV export with formula-injection mitigation, browser PDF print, Excel/CSV charge import and JSON backup/restore.
+- Responsive dark/light layouts, local preferences, sound and motion controls, offline app shell.
+- No partnership functionality. No payment-provider API, cloud sync, server authentication or remote data deletion. This is a local tool; no sensitive data should be committed to the public repo.
+- Opening capital and wallet balances must be configured from real figures. Default rates start at zero.
+ 
+## Verification
+Run the existing accounting, analytics, period, clean-workspace, deposit and confirmation tests, and the Playwright browser suites on desktop/tablet/mobile. GitHub Pages deployment is gated by tests. This release is a staged refactor of the existing tested accounting engine, not a ground-up rewrite of every module.

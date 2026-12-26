@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright, expect
 
 server = ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=str(Path(__file__).resolve().parents[1])))
 Thread(target=server.serve_forever,daemon=True).start()
-KEY="mc_finance_v36_clean_workspace"
+KEY="mc_finance_v41_workspace"
 with sync_playwright() as p:
     browser=p.chromium.launch(headless=True,args=["--no-sandbox"])
     for width,height in [(1440,900),(900,1100),(390,850)]:

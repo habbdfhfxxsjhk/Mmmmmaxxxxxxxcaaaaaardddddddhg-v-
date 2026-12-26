@@ -10,7 +10,10 @@ with sync_playwright() as p:
  for width,height in [(1440,900),(900,1100),(390,850)]:
   ctx=b.new_context(viewport={"width":width,"height":height},service_workers="block")
   page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+  page.add_init_script("""if(!sessionStorage.getItem('seeded')){localStorage.setItem('mc_finance_v36_clean_workspace','old-data');localStorage.setItem('unrelated-app','keep');sessionStorage.setItem('seeded','1')}""")
   page.goto(f"http://127.0.0.1:{server.server_port}/");expect(page.locator("h1")).to_have_text("لوحة التحكم")
+  assert page.evaluate("localStorage.getItem('mc_finance_v36_clean_workspace')===null && localStorage.getItem('unrelated-app')==='keep'")
+  expect(page.locator(".kpi[data-nav=capital] strong")).to_have_text("$0.00")
   page.locator("[data-action=v36-opening]").click()
   page.locator("#modal [name=amount]").fill("150")
   page.locator("#modal button[type=submit]").click()
@@ -51,8 +54,8 @@ with sync_playwright() as p:
   expect(page.locator("#global-results")).to_contain_text("test-001")
   page.locator("#modal [data-action=close]").click()
   page.locator(".kpi[data-nav=capital]").click()
-   expect(page.locator("[data-action^=partner-]")).to_have_count(0)
-   expect(page.locator(".partner-card")).to_have_count(0)
+  expect(page.locator("[data-action^=partner-]")).to_have_count(0)
+  expect(page.locator(".partner-card")).to_have_count(0)
   if width<=900:page.locator("#menu").click()
   page.locator(".brand").click()
   expect(page.locator(".kpi[data-nav=capital] strong")).to_have_text("$187.00")
@@ -79,6 +82,7 @@ with sync_playwright() as p:
   page.locator("#modal button[type=submit]").click()
   expect(page.locator(".period")).to_contain_text("2026-01-01")
   page.reload();expect(page.locator(".period")).to_contain_text("2026-01-01")
+  assert page.evaluate("JSON.parse(localStorage.getItem('mc_finance_v41_workspace')).entries.length") == 4
   assert page.evaluate("document.body.scrollWidth<=innerWidth+3")
   assert not errors,errors
   ctx.close()

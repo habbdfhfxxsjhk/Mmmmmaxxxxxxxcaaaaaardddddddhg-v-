@@ -1,7 +1,7 @@
 /* Original synthesized UI sound cues. Local preferences; no external audio. */
 (function(){
 'use strict';
-const KEY='mc_finance_studio_v37',defaults={sound:true,volume:85,motion:true,profile:'soft',muted:[]};
+const KEY='mc_finance_v41_studio',defaults={sound:true,volume:85,motion:true,profile:'soft',muted:[]};
 let prefs={...defaults},ctx=null,last=0,observer;
 try{const old=JSON.parse(localStorage.getItem(KEY)||'{}');prefs={...defaults,...old};if(!old.volumeV38&&old.volume===32)prefs.volume=75;prefs.volumeV38=true}catch{}
 const profiles=['soft','digital','minimal'],events={tap:'ضغط الأزرار',navigate:'التنقل بين الأقسام',open:'فتح النوافذ',close:'إغلاق وإلغاء',review:'طلب التأكيد',confirm:'اعتماد ناجح',success:'الحفظ والنجاح',error:'خطأ أو رفض',select:'تغيير الاختيارات',delete:'حذف أو عكس',export:'تنزيل وتصدير'};
@@ -107,8 +107,8 @@ function commandRibbon(main,page){
  const more=document.createElement('details');more.className='mc-ribbon-more';
  const summary=document.createElement('summary');summary.textContent='⋯ المزيد';more.append(summary);
  const grid=document.createElement('div');grid.className='mc-ribbon-extra';more.append(grid);
- const eligible=b=>b.matches('button[data-action],button[data-nav]')&&!b.closest('form,table,.kpis,.note,.mc-insight,.partner-card')&&(!b.closest('details')||b.closest('details').classList.contains('mc-tools'));
- const buttons=[...main.querySelectorAll('.page-head .actions button,.period .actions button,.panel-head button,.panel .actions button,.partner-tools button')].filter(eligible);
+ const eligible=b=>b.matches('button[data-action],button[data-nav]')&&!b.closest('form,table,.kpis,.note,.mc-insight')&&(!b.closest('details')||b.closest('details').classList.contains('mc-tools'));
+ const buttons=[...main.querySelectorAll('.page-head .actions button,.period .actions button,.panel-head button,.panel .actions button')].filter(eligible);
  const rank=b=>{const k=b.dataset.action||'',id=b.dataset.id||'';if(page==='deposit'&&k==='v35-deposit-pending')return 1;if(b.closest('.page-head')&&b.classList.contains('primary'))return 0;if(k==='v35-deposit-register')return 2;if(k==='period')return 5;if(b.closest('.page-head'))return 3;if(b.classList.contains('primary'))return 4;if(k==='v35-section-sheet'||k==='import'||k==='v35-reconcile')return 6;if(k==='plus-selection'||k==='print')return 7;return 10;};
  buttons.sort((a,b)=>rank(a)-rank(b));
  const seen=new Set();

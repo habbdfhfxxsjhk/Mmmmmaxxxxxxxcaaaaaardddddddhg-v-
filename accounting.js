@@ -175,9 +175,3 @@ const verify=E.verify;E.verify=function(s){verify(s);if(s.settings.annotations!=
 const preserve=E.preserveClosed;E.preserveClosed=function(a,b){preserve(a,b);for(const n of a.settings.annotations||[])if(!(b.settings.annotations||[]).some(x=>JSON.stringify(x)===JSON.stringify(n)))throw Error('لا يمكن حذف ملاحظة موثقة')};
 Object.assign(E,{annotate,debtGroup,batchDebt,capitalLedger});
 })(typeof module!=='undefined'&&module.exports?module.exports:window.MCFinance);
-
-/* V40: legacy allocation metadata remains inert and immutable. No new partnership API. */
-(function(E){'use strict';
-const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),preserve=E.preserveClosed;
-E.preserveClosed=function(a,b){preserve(a,b);if(a.settings.partnership!==undefined&&!eq(a.settings.partnership,b.settings.partnership))throw Error('بيانات تاريخية محمية');if(a.settings.partnership===undefined&&b.settings.partnership!==undefined)throw Error('لا يمكن إدخال إعدادات توزيع جديدة في مساحة عمل قائمة');for(const e of a.entries.filter(x=>x.data?.partner)){if(!b.entries.some(x=>eq(x,e)))throw Error('حركة رأس مال تاريخية محمية؛ استخدم تصحيحاً موثقاً')}for(const e of b.entries.filter(x=>x.data?.partner)){if(!a.entries.some(x=>eq(x,e)))throw Error('لا يمكن إنشاء حركة توزيع جديدة')}return true};
-})(typeof module!=='undefined'&&module.exports?module.exports:window.MCFinance);
