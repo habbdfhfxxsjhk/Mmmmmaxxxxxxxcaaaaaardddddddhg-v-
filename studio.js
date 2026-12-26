@@ -40,6 +40,7 @@ function organize(main,page){
  document.body.dataset.section=page;
  styleNavigation();
  const insight=main.querySelector(':scope > .mc-insight');if(insight){const d=fold('تحليلات إضافية',[]);insight.before(d);d.append(insight)}
+ if(page==='dashboard')orderDashboard(main);
  const panels=[...main.querySelectorAll(':scope > .panel')];
  const secondary={
   dashboard:['ملخص حركة رأس المال','ملخص الأقسام','آخر تحديث'],
@@ -57,24 +58,48 @@ function organize(main,page){
   const extras=buttons.filter(b=>!b.classList.contains('primary')&&/^(plus-(pick-all|pick-none|selection|omit|unomit|export-entries|columns|export-selected|print|custom-report|compare|batch)|csv|print|import|export|new)$/.test(b.dataset.action||'')&&(b.dataset.action!=='new'||['settlement','correction'].includes(b.dataset.id)));
   if(extras.length>1){const d=fold('أدوات إضافية',extras);d.classList.add('mc-tools');bar.append(d)}
  }
- if(page==='settings'){const sections=[...main.querySelectorAll(':scope > .panel')];sections.slice(1).forEach(panel=>{const title=panel.querySelector('.panel-head h2')?.textContent;if(!title)return;const d=fold(title,[]);panel.before(d);d.append(panel)})}
+ if(page==='settings')organizeSettings(main);
  const more=[...main.querySelectorAll(':scope > .mc-fold')];if(more.length>1){const area=document.createElement('section');area.className='mc-more';const h=document.createElement('h2');h.textContent='التفاصيل والأدوات';area.append(h,...more);main.append(area)}
  decorateTables(main);commandRibbon(main,page);countUp(main);
 }
 
-/* V39 reference navigation — keep original navigation buttons and handlers. */
+/* V42: keep dashboard and settings ordered by operational priority. */
+function orderDashboard(main){
+ const heading=title=>[...main.querySelectorAll(':scope > .panel')].find(p=>p.querySelector('.panel-head h2')?.textContent===title);
+ const quick=main.querySelector(':scope > .owner-overview'),audit=heading('حالة الجرد'),latest=heading('آخر العمليات'),graphs=main.querySelector(':scope > .panels');
+ if(quick&&audit)quick.after(audit);
+ if(audit&&latest)audit.after(latest);
+ if(latest&&graphs)latest.after(graphs);
+}
+function organizeSettings(main){
+ const sections=[...main.querySelectorAll(':scope > .panel')],title=p=>p.querySelector('.panel-head h2')?.textContent||'';
+ const definitions=[['الحسابات والبيانات',['إعدادات الحساب','البيانات والنسخ الاحتياطية']],['المظهر والتنقل',['المظهر والواجهة','تخصيص لوحة التحكم','التحكم المتقدم بالعرض','التفاعل والصوت']]];
+ const area=document.createElement('div');area.className='settings-workspace';
+ const used=new Set();
+ for(const [label,titles] of definitions){
+  const group=document.createElement('section');group.className='settings-group';
+  const h=document.createElement('h2');h.className='settings-group-title';h.textContent=label;group.append(h);
+  for(const name of titles){const p=sections.find(x=>title(x)===name);if(!p)continue;used.add(p);const d=fold(name,[]);d.dataset.settingsPanel=name;d.append(p);d.open=name==='إعدادات الحساب';group.append(d)}
+  if(group.childElementCount>1)area.append(group);
+ }
+ const remaining=sections.filter(p=>!used.has(p));
+ if(remaining.length){const group=document.createElement('section');group.className='settings-group';const h=document.createElement('h2');h.className='settings-group-title';h.textContent='خيارات إضافية';group.append(h);for(const p of remaining){const d=fold(title(p)||'خيارات',[]);d.append(p);group.append(d)}area.append(group)}
+ main.append(area);
+}
+/* V42 navigation: one group definition in app.js, rendered without replacing handlers. */
 const navOpen=new Map();
 function styleNavigation(){
  const nav=document.getElementById('nav');if(!nav)return;
  const buttons=[...nav.querySelectorAll('button[data-nav]')];if(!buttons.length||nav.querySelector('.mc-nav-group'))return;
- const sections=[{key:'inventory',label:'الجرد والمحاسبة',keys:['charge','salary'],icon:'M4 8l8-4 8 4-8 4z M4 12l8 4 8-4 M4 16l8 4 8-4'},{key:'finance',label:'العمليات المالية',keys:['deposit','expense','receivable','payable','capital','wallets'],icon:'M3 6h18v12H3z M3 10h18 M15 14h3'}];
+ const paths={daily:'M4 8l8-4 8 4-8 4z M4 12l8 4 8-4 M4 16l8 4 8-4',funds:'M3 6h18v12H3z M3 10h18 M15 14h3',review:'M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6z M8 12l3 3 5-6',reporting:'M3 3v18h18 M7 17v-5 M12 17V6 M17 17v-9',system:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M12 2v3 M12 19v3 M2 12h3 M19 12h3'};
+ const sections=[...nav.querySelectorAll('.nav-label[data-group]')].filter(x=>x.dataset.group!=='home').map(x=>({key:x.dataset.group,label:x.textContent,keys:buttons.filter(b=>b.dataset.group===x.dataset.group).map(b=>b.dataset.nav),icon:paths[x.dataset.group]||paths.system}));
  const added=new Set(),out=document.createDocumentFragment();
  for(const b of buttons){
   if(b.classList.contains('active'))b.setAttribute('aria-current','page');
   const group=sections.find(s=>s.keys.includes(b.dataset.nav));
   if(!group){out.append(b);continue}
   if(added.has(group.key))continue;added.add(group.key);
-  const d=document.createElement('details');d.className='mc-nav-group';d.dataset.group=group.key;
+  const d=document.createElement('details');d.className='mc-nav-group';d.dataset.group=group.key;d.classList.toggle('has-current',buttons.some(b=>group.keys.includes(b.dataset.nav)&&b.classList.contains('active')));
   const head=document.createElement('summary');head.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+group.icon+'"/></svg><span>'+group.label+'</span><svg class="mc-nav-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
   const sub=document.createElement('div');sub.className='mc-nav-children';
   const children=buttons.filter(x=>group.keys.includes(x.dataset.nav));
