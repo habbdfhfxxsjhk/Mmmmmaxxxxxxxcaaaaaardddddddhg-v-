@@ -35,12 +35,17 @@ function countUp(main){
   const start=performance.now();function frame(t){if(!n.isConnected)return;if(document.body.classList.contains('privacy')||!prefs.motion){n.textContent=raw;return}const f=Math.min(1,(t-start)/300);n.textContent=f===1?raw:(m[1]||'')+'$'+(Math.round(cents*(1-(1-f)**3))/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});if(f<1)requestAnimationFrame(frame)}requestAnimationFrame(frame);
  }
 }
+function signaturePanels(main,page){
+ const titleMap={'حالة الجرد':'review','آخر العمليات':'records','اتجاه صافي الربح':'chart','الأرباح والمصاريف حسب المصدر':'chart','ملخص حركة رأس المال':'summary','ملخص الأقسام':'summary','آخر تحديث':'meta','متابعة الإيداعات اليدوية':'review'};
+ for(const panel of main.querySelectorAll('.panel')){const h=panel.querySelector(':scope > .panel-head h2');if(!h)continue;const title=h.textContent.trim();panel.dataset.signatureRole=titleMap[title]||(/سجل|كشف/.test(title)?'records':'default')}
+}
 function organize(main,page){
  main.dataset.section=page;
  document.body.dataset.section=page;
  styleNavigation();
  const insight=main.querySelector(':scope > .mc-insight');if(insight){const d=fold('تحليلات إضافية',[]);insight.before(d);d.append(insight)}
  if(page==='dashboard')orderDashboard(main);
+ signaturePanels(main,page);
  const panels=[...main.querySelectorAll(':scope > .panel')];
  const secondary={
   dashboard:['ملخص حركة رأس المال','ملخص الأقسام','آخر تحديث'],

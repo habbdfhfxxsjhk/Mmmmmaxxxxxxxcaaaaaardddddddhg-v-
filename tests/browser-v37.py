@@ -18,6 +18,8 @@ with sync_playwright() as p:
         };""")
         page.goto(f"http://127.0.0.1:{server.server_port}/")
         expect(page.locator("h1")).to_have_text("لوحة التحكم")
+        expect(page.locator(".signature-heading .signature-eyebrow")).to_be_visible()
+        assert page.locator("link[href='signature.css?v=46']").count()==1
         expect(page.locator("html")).to_have_attribute("data-theme","dark")
         expect(page.locator("html")).to_have_attribute("data-motion","on")
         assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()")=="#7545c9"
