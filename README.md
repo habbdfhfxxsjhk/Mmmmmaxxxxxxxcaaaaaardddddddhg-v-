@@ -44,3 +44,6 @@ Explicit owner-requested reset of all earlier local financial records and drafts
 Rebuilt sidebar from accordion groups to flat labeled sections with independent scrolling, a new two-row header with full search control, grouped quick commands and tabs, and a popover for display utilities. All existing sections remain available, including icon-only rail mode. V47 financial storage and generation are unchanged; no second reset. Service worker asset URLs and cache updated.
 
 V48.1: fixes the toolbar's inherited fixed icon widths, prevents overlapping action targets, and explicitly hides desktop-only split view controls on narrower screens. New cache version; V47 financial data remains unchanged.
+
+## V49 — Neon Horizon
+Independent single-stylesheet RTL presentation rebuild; older CSS layers no longer load. New face-on raised neon financial tiles, ambient animation, refined responsive shell, forms, tables, dialogs and report styling. Local priorities assistant ranks existing alerts; it never modifies financial data or uses external AI. New Web Audio cues for 20 interaction categories with per-action tonal variation, preview, volume, mute and reduced-motion options. V47 data generation and accounting engine remain unchanged. The existing application view/transaction controllers are reused rather than rewriting tested financial logic.

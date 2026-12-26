@@ -19,13 +19,16 @@ with sync_playwright() as p:
         page.goto(f"http://127.0.0.1:{server.server_port}/")
         expect(page.locator("h1")).to_have_text("لوحة التحكم")
         expect(page.locator(".signature-heading .signature-eyebrow")).to_be_visible()
-        assert page.locator("link[href='signature.css?v=48.1']").count()==1
+        expect(page.locator(".horizon-guide")).to_be_visible()
+        assert page.locator(".horizon-ambient i").count()==3
+        assert page.locator("link[rel=stylesheet]").count()==1
+        assert page.locator("link[href='horizon.css?v=49']").count()==1
         expect(page.locator("html")).to_have_attribute("data-theme","dark")
         expect(page.locator("html")).to_have_attribute("data-motion","on")
         assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()")=="#7545c9"
         expect(page.locator("#smart-favorites")).to_be_visible()
         assert page.locator("header #menu svg").count()==1
-        assert page.locator("link[href='navigation.css?v=48.1']").count()==1
+        assert page.locator("link[href='horizon.css?v=49']").count()==1
         expect(page.locator("header .top-search")).to_be_visible()
         expect(page.locator("header .topbar-work")).to_be_visible()
         for action in ["work-command","work-drafts"]:
@@ -116,7 +119,7 @@ with sync_playwright() as p:
         page.locator("#settings-tab-1").click()
         page.locator("summary").filter(has_text="التفاعل والصوت").click()
         expect(page.locator("[data-mc-setting=sound]")).not_to_be_checked()
-        assert page.evaluate("document.querySelectorAll('[data-mc-preview]').length")==11
+        assert page.evaluate("document.querySelectorAll('[data-mc-preview]').length")==20
         notes=page.evaluate("window.__audioNotes.length")
         page.locator("[data-mc-preview=error]").click()
         assert page.evaluate("window.__audioNotes.length")>notes
