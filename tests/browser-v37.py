@@ -20,7 +20,14 @@ with sync_playwright() as p:
         expect(page.locator("h1")).to_have_text("لوحة التحكم")
         expect(page.locator("html")).to_have_attribute("data-theme","dark")
         expect(page.locator("html")).to_have_attribute("data-motion","on")
-        assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()")=="#087d82"
+        assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()")=="#7545c9"
+        expect(page.locator("#smart-favorites")).to_be_visible()
+        expect(page.locator("header [data-action=smart-alerts]")).to_be_visible()
+        page.locator("header [data-action=smart-alerts]").click()
+        expect(page.locator("#modal")).to_contain_text("مركز التنبيهات")
+        page.locator("#modal [data-action=close]").click()
+        if width<=900:expect(page.locator("#mobile-nav")).to_be_visible()
+        else:expect(page.locator("#mobile-nav")).not_to_be_visible()
         # V39 reference: rounded rectangular bubbles, grouped navigation, ribbon only outside dashboard.
         expect(page.locator("#main .mc-ribbon")).to_have_count(0)
         assert page.locator("#nav .mc-nav-group").count()==5

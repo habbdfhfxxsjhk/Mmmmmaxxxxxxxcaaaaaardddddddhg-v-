@@ -173,10 +173,15 @@ function depositStages(){
  const el=document.createElement('div');el.className='mc-steps';el.setAttribute('aria-label','مراحل تسجيل الإيداع');
  ['بيانات الإيداع','التأكيد','تم الاعتماد'].forEach((label,i)=>{const x=document.createElement('span');x.className=i+1===step?'active':i+1<step?'done':'';const n=document.createElement('b');n.textContent=i+1<step?'✓':String(i+1);x.append(n,document.createTextNode(label));if(i+1===step)x.setAttribute('aria-current','step');el.append(x)});d.querySelector('.modal-body')?.prepend(el);
 }
+function installSort(wrap,rows){
+ const tbody=wrap.querySelector('tbody'),headers=[...wrap.querySelectorAll('thead th')];if(!tbody||!headers.length)return;
+ const value=(row,i)=>{const t=row.cells[i]?.textContent.trim()||'',n=t.replace(/[,$\s]/g,'').replace('−','-');return /^-?\d+(\.\d+)?$/.test(n)?Number(n):t};
+ headers.forEach((h,i)=>{if(!h.textContent.trim()||h.querySelector('input,button')||rows.some(r=>r.cells[i]?.querySelector('button,input,select')))return;const b=document.createElement('button');b.type='button';b.className='smart-sort';b.textContent=h.textContent+' ↕';b.setAttribute('aria-label','فرز حسب '+h.textContent);h.replaceChildren(b);let dir=1;b.onclick=()=>{if(document.body.classList.contains('privacy')&&rows.some(r=>r.cells[i]?.querySelector('.money')))return;for(const other of headers)other.removeAttribute('aria-sort');h.setAttribute('aria-sort',dir===1?'ascending':'descending');const sorted=rows.slice().sort((x,y)=>{const a=value(x,i),b=value(y,i);return dir*(typeof a==='number'&&typeof b==='number'?a-b:String(a).localeCompare(String(b),'ar',{numeric:true}))});for(const r of sorted)tbody.append(r);dir=-dir}});
+}
 function decorateTables(root){
  for(const wrap of root.querySelectorAll('.table-wrap:not([data-mc-filtered])')){
-  if(wrap.closest('form,#entryList,#pendingBody,#depositRegisterRows')||wrap.querySelector('input,select,textarea'))continue;
-  const rows=[...wrap.querySelectorAll('tbody > tr')];if(rows.length<8)continue;
+  if(wrap.closest('form,#pendingBody,#depositRegisterRows')||wrap.querySelector('select,textarea,input:not([type=checkbox])'))continue;
+  const rows=[...wrap.querySelectorAll('tbody > tr')];if(rows.length<2)continue;installSort(wrap,rows);
   wrap.dataset.mcFiltered='1';const bar=document.createElement('div');bar.className='mc-table-tools';const input=document.createElement('input');input.type='search';input.placeholder='بحث ضمن هذا الجدول';input.setAttribute('aria-label','بحث ضمن هذا الجدول');const count=document.createElement('small');const clear=document.createElement('button');clear.type='button';clear.className='quiet';clear.textContent='مسح البحث';
   const update=()=>{const query=input.value.trim().toLocaleLowerCase();let shown=0;for(const r of rows){const visible=!query||r.textContent.toLocaleLowerCase().includes(query);r.classList.toggle('mc-row-filtered',!visible);if(visible)shown++;}count.textContent=shown+' / '+rows.length+' سجل · العرض فقط';};input.addEventListener('input',update);clear.onclick=()=>{input.value='';update();input.focus()};bar.append(input,count,clear);wrap.before(bar);update();
  }
@@ -190,7 +195,7 @@ function ripple(e){
 
 function init(){
  if(!Array.isArray(prefs.muted))prefs.muted=[];prefs.volume=Math.max(0,Math.min(100,Number(prefs.volume)||0));apply();save();decorate();desktopMenu();document.addEventListener('pointerdown',ripple,{passive:true});
- observer=new MutationObserver(rs=>{if(rs.some(r=>r.addedNodes.length)){decorate();const modal=document.getElementById('modal');if(modal?.open){decorateTables(modal);depositStages()}}});observer.observe(document.body,{childList:true,subtree:true});
+ observer=new MutationObserver(rs=>{if(rs.some(r=>r.addedNodes.length)){decorate();const entry=document.getElementById('entryList');if(entry)decorateTables(entry);const modal=document.getElementById('modal');if(modal?.open){decorateTables(modal);depositStages()}}});observer.observe(document.body,{childList:true,subtree:true});
  document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
  if(b.id==='mc-sound-toggle'){prefs.sound=!prefs.sound;save();apply();const x=document.querySelector('[data-mc-setting=sound]');if(x)x.checked=prefs.sound;if(prefs.sound)play('tap',true);return}
  if(b.dataset.mcPreview){play(b.dataset.mcPreview,true);return}
