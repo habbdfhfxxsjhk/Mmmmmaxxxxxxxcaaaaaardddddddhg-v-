@@ -54,3 +54,15 @@
 @media(max-width:600px){.topbar-main{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;padding:9px 9px 7px}.topbar-context{grid-column:1/-1}.topbar-title .breadcrumb{max-width:none}#shell>header .top-search{grid-column:1;max-width:none;width:100%;min-height:36px;padding:7px;gap:5px;font-size:11px}.top-search svg{width:15px;height:15px}.topbar-kicker{font-size:8px}#shell>header .top-actions{grid-column:2;gap:3px}#shell>header .top-actions>.quiet,#header-utilities>summary{width:31px;min-width:31px;height:36px;min-height:36px}#shell>header #menu{width:35px;min-width:35px;height:35px;min-height:35px}#shell>header .top-actions .primary{padding:0 6px;height:36px;min-height:36px;font-size:10px;gap:3px}#shell>header .top-actions .primary svg{width:15px;height:15px}.topbar-work{display:block;padding:0 9px}.topbar-work .workspace-tools{padding:3px 0;border:0}.topbar-work #work-tabs{padding:3px 0;border:0;border-top:1px solid var(--line)}.topbar-work .workspace-tools button,.topbar-work #work-tabs button{min-height:30px;font-size:11px}#favorite-current{display:flex!important}.utility-panel{width:180px}}
 @media(max-width:360px){#shell>header .top-search span{display:none}#shell>header .top-search{justify-content:center}.topbar-main{grid-template-columns:36px minmax(0,1fr)}#shell>header .top-actions{justify-content:flex-end}}
 @media print{#shell>header.navigation-studio{display:none!important}}
+
+/* V48.1: isolate toolbar button geometry from legacy header rules. */
+#shell>header.navigation-studio .topbar-work .workspace-tools{display:flex;flex-wrap:nowrap;align-items:center;flex:0 0 auto;max-width:100%;overflow-x:auto;overflow-y:hidden;gap:6px}
+#shell>header.navigation-studio .topbar-work .workspace-tools>button{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:7px;width:max-content;max-width:none;min-width:0;height:auto;min-height:36px;padding:6px 10px;white-space:nowrap;overflow:hidden;translate:none;transform:none}
+#shell>header.navigation-studio .topbar-work .workspace-tools>button>span{display:inline-block;flex:none;white-space:nowrap}
+#shell>header.navigation-studio .topbar-work .workspace-tools>button>svg{flex:0 0 17px;width:17px;height:17px;pointer-events:none}
+#shell>header.navigation-studio .topbar-work .workspace-tools>button:hover{background:var(--soft);box-shadow:none}
+#header-utilities:not([open]) .utility-panel{display:none}
+#header-utilities[open] .utility-panel{display:grid}
+#shell>header.navigation-studio .utility-panel .quiet{width:100%;min-width:0;height:auto;max-width:none}
+@media(max-width:1199px){#shell>header.navigation-studio .topbar-work .workspace-tools>button.split-control{display:none}}
+@media(max-width:600px){#shell>header.navigation-studio .topbar-work .workspace-tools{width:100%;max-width:100%;padding-block:3px}#shell>header.navigation-studio .topbar-work .workspace-tools>button{min-height:32px;padding:5px 8px}}
