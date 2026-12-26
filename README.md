@@ -42,3 +42,5 @@ Explicit owner-requested reset of all earlier local financial records and drafts
 
 ## V48 — Navigation Studio
 Rebuilt sidebar from accordion groups to flat labeled sections with independent scrolling, a new two-row header with full search control, grouped quick commands and tabs, and a popover for display utilities. All existing sections remain available, including icon-only rail mode. V47 financial storage and generation are unchanged; no second reset. Service worker asset URLs and cache updated.
+
+V48.1: fixes the toolbar's inherited fixed icon widths, prevents overlapping action targets, and explicitly hides desktop-only split view controls on narrower screens. New cache version; V47 financial data remains unchanged.
