@@ -84,8 +84,13 @@ function organizeSettings(main){
  }
  const remaining=sections.filter(p=>!used.has(p));
  if(remaining.length){const group=document.createElement('section');group.className='settings-group';const h=document.createElement('h2');h.className='settings-group-title';h.textContent='خيارات إضافية';group.append(h);for(const p of remaining){const d=fold(title(p)||'خيارات',[]);d.append(p);group.append(d)}area.append(group)}
- main.append(area);
+ const tabs=document.createElement('div');tabs.className='settings-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','تصنيف الإعدادات');
+ const panels=[...area.children],buttons=[];
+ function activate(i){panels.forEach((p,j)=>{p.hidden=j!==i;buttons[j].setAttribute('aria-selected',String(j===i));buttons[j].tabIndex=j===i?0:-1});settingsTab=i;}
+ panels.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.className='secondary';b.id='settings-tab-'+i;b.dataset.settingsTab=String(i);b.setAttribute('role','tab');b.setAttribute('aria-controls','settings-pane-'+i);b.textContent=p.querySelector('h2').textContent;p.id='settings-pane-'+i;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',b.id);b.onclick=()=>activate(i);b.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const j=e.key==='Home'?0:e.key==='End'?panels.length-1:(i+(e.key==='ArrowLeft'?1:-1)+panels.length)%panels.length;activate(j);buttons[j].focus()};buttons.push(b);tabs.append(b)});
+ main.append(tabs,area);activate(Math.min(settingsTab,panels.length-1));
 }
+let settingsTab=0;
 /* V42 navigation: one group definition in app.js, rendered without replacing handlers. */
 const navOpen=new Map();
 function styleNavigation(){
@@ -183,7 +188,7 @@ function decorateTables(root){
   if(wrap.closest('form,#pendingBody,#depositRegisterRows')||wrap.querySelector('select,textarea,input:not([type=checkbox])'))continue;
   const rows=[...wrap.querySelectorAll('tbody > tr')];if(rows.length<2)continue;installSort(wrap,rows);
   wrap.dataset.mcFiltered='1';const bar=document.createElement('div');bar.className='mc-table-tools';const input=document.createElement('input');input.type='search';input.placeholder='بحث ضمن هذا الجدول';input.setAttribute('aria-label','بحث ضمن هذا الجدول');const count=document.createElement('small');const clear=document.createElement('button');clear.type='button';clear.className='quiet';clear.textContent='مسح البحث';
-  const update=()=>{const query=input.value.trim().toLocaleLowerCase();let shown=0;for(const r of rows){const visible=!query||r.textContent.toLocaleLowerCase().includes(query);r.classList.toggle('mc-row-filtered',!visible);if(visible)shown++;}count.textContent=shown+' / '+rows.length+' سجل · العرض فقط';};input.addEventListener('input',update);clear.onclick=()=>{input.value='';update();input.focus()};bar.append(input,count,clear);wrap.before(bar);update();
+  const update=()=>{const query=input.value.trim().toLocaleLowerCase();let shown=0;for(const r of rows){const visible=!query||r.textContent.toLocaleLowerCase().includes(query);r.classList.toggle('mc-row-filtered',!visible);if(visible)shown++;}count.textContent=shown+' / '+rows.length+' سجل · العرض فقط (لا يغيّر التصدير أو التحديد)';};input.addEventListener('input',update);clear.onclick=()=>{input.value='';update();input.focus()};bar.append(input,count,clear);wrap.before(bar);update();
  }
 }
 function ripple(e){

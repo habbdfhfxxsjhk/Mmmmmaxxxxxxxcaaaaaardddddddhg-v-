@@ -34,6 +34,7 @@ with sync_playwright() as p:
         page.locator("[data-mc-jump]").click()
         expect(page.locator(".mc-ribbon")).to_be_visible()
         page.locator("header [data-nav=settings]").click()
+        page.locator("#settings-tab-1").click()
         page.locator("summary").filter(has_text="التفاعل والصوت").click()
         expect(page.locator("[data-mc-setting=volume]")).to_have_value("85")
         page.locator("[data-mc-setting=volume]").fill("85")
@@ -42,6 +43,7 @@ with sync_playwright() as p:
         page.reload()
         expect(page.locator("html")).to_have_attribute("data-motion","off")
         page.locator("header [data-nav=settings]").click()
+        page.locator("#settings-tab-1").click()
         page.locator("summary").filter(has_text="التفاعل والصوت").click()
         expect(page.locator("[data-mc-setting=volume]")).to_have_value("85")
         assert not errors,errors
