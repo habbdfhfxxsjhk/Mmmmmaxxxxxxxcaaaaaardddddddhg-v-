@@ -31,3 +31,9 @@ Presentation-only release: purple/charcoal interface, light and dark themes, int
 
 ## V38 Studio Plus
 Read-only section indicators, in-section jump navigation, table filtering for long non-editable tables, action styling, ripple feedback, louder synthesized audio (75% fresh default, raised gain, zero volume silent). Existing custom volume and mute settings are preserved except the former default 32% is upgraded once. Table filtering does not change ledger totals. V36 storage key and accounting modules unchanged. Device speaker loudness is controlled by the browser and OS. Automated browser checks added for 18 sections and preference isolation.
+
+
+## V40 — single-owner rebuild candidate
+- Removed the active partnership UI, configuration, allocation, payout and transfer workflows, and new partner closing snapshots. Historical settings, original capital entries and sealed snapshots remain untouched and inert; no automatic settlement, money transfer or balance change. Historical capital entries are read-only; use documented capital corrections. An old reconciliation with active allocation metadata may become stale and require a new independent reconciliation for an open period. Existing closed snapshots are retained.
+- Dashboard adds direct operation shortcuts, reconciliation readiness, pending-deposit count and local backup-request date. The ratio is total net profit divided by charge sales, not a charge-only margin. The storage key and existing formulas are unchanged. This is a staged refactor, not a full rewrite or cloud-backed release.
+- Local backup date records a download request, not proof that the backup was saved. Take a verified JSON backup before updating. Run the full existing test suite plus the updated single-owner regression and browser tests before merging.

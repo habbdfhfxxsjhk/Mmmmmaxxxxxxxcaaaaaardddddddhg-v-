@@ -13,7 +13,7 @@ function units(x,d){
 function decimal(n,d){let s=n.toString().padStart(d+1,'0');return d?s.slice(0,-d)+'.'+s.slice(-d):s}
 function rounded(n,d){must(d>0n,'سعر الصرف يجب أن يكون أكبر من صفر');return (n+d/2n)/d}
 function safe(n){must(n>=-9007199254740991n&&n<=9007199254740991n,'إجمالي خارج الحدود الآمنة');return Number(n)}
-function stamp(s,date){const p=E.partnership?.get(s);return JSON.stringify([s.startingCapitalCents,s.movements.filter(m=>!m.voided&&m.date<=date).map(m=>[m.id,m.source,m.sourceId,m.date,m.profitCents,m.capitalCents]).sort((a,b)=>String(a[0]).localeCompare(String(b[0]))),s.debts.filter(d=>d.date<=date).map(d=>[d.id,d.kind,d.date,d.amountCents,d.payments.filter(x=>x.date<=date),d.waivers.filter(x=>x.date<=date)]),p&&p.start<=date?[p.start,p.versions.filter(x=>x.date<=date),p.transfers.filter(x=>x.date<=date)]:null,E.wallets?.cfg(s).filter(x=>x.date<=date)||[],E.wallets?.log(s).filter(x=>x.date<=date)||[]])}
+function stamp(s,date){return JSON.stringify([s.startingCapitalCents,s.movements.filter(m=>!m.voided&&m.date<=date).map(m=>[m.id,m.source,m.sourceId,m.date,m.profitCents,m.capitalCents]).sort((a,b)=>String(a[0]).localeCompare(String(b[0]))),s.debts.filter(d=>d.date<=date).map(d=>[d.id,d.kind,d.date,d.amountCents,d.payments.filter(x=>x.date<=date),d.waivers.filter(x=>x.date<=date)]),null,E.wallets?.cfg(s).filter(x=>x.date<=date)||[],E.wallets?.log(s).filter(x=>x.date<=date)||[]])}
 function calculate(rows,capital){
  must(Number.isSafeInteger(capital),'رأس المال غير صالح');must(Array.isArray(rows)&&rows.length>0&&rows.length<=200,'أدخل حساباً واحداً على الأقل وحتى 200 حساب');
  let expected=0n,actual=0n;const names=new Set();
@@ -31,7 +31,7 @@ function calculate(rows,capital){
 }
 function bridge(s,date){const receivables=s.debts.filter(d=>d.kind==='receivable'&&d.date<=date).reduce((n,d)=>n+BigInt(d.amountCents)-[...d.payments,...d.waivers].filter(x=>x.date<=date).reduce((a,x)=>a+BigInt(x.amountCents),0n),0n);const ledgerCapital=E.capitalAsOf(s,date);return {ledgerCapitalCents:ledgerCapital,receivableBridgeCents:safe(receivables),targetCents:safe(BigInt(ledgerCapital)+receivables)}}
 function walletIssues(s,date,lines){if(!E.wallets)return [];const w=E.wallets.report(s,date),issues=w.unassigned.map(x=>'إيداع بلا محفظة مرتبطة: '+x.reference+' ('+x.wallet+')');for(const x of w.wallets){const line=lines.find(l=>l.name.trim().normalize('NFKC').toLowerCase()===x.name.trim().normalize('NFKC').toLowerCase()&&l.currency===x.currency);if(!line){issues.push('محفظة غير مدرجة في المطابقة: '+x.name+' '+x.currency);continue}const n=BigInt(x.balance);if(line.kind!==(n<0n?'liability':'asset')||E.wallets.units(line.expected,x.currency)!==(n<0n?-n:n))issues.push('الرصيد المتوقع لا يطابق سجل المحفظة: '+x.name+' '+x.currency);}return issues;}
-function inspect(s,date,rows){E.parseDate(date);must(date<=E.localToday(),'تاريخ مستقبلي');E.verify(s);const b=bridge(s,date),r=calculate(rows,b.targetCents);const p=E.partnership?.get(s);const pr=p&&date>=p.start?E.partnership.report(s,p.start,date):null;const partnerDifference=pr?safe(BigInt(pr.total)-pr.accounts.reduce((a,x)=>a+BigInt(x.balance),0n)):null;const walletProblems=walletIssues(s,date,r.lines);return {...r,...b,partnerDifference,walletIssues:walletProblems,matched:r.matched&&(partnerDifference===null||partnerDifference===0)&&walletProblems.length===0}}
+function inspect(s,date,rows){E.parseDate(date);must(date<=E.localToday(),'تاريخ مستقبلي');E.verify(s);const b=bridge(s,date),r=calculate(rows,b.targetCents);const partnerDifference=null;const walletProblems=walletIssues(s,date,r.lines);return {...r,...b,partnerDifference,walletIssues:walletProblems,matched:r.matched&&(partnerDifference===null||partnerDifference===0)&&walletProblems.length===0}}
 const list=s=>s.settings.reconciliationsV35||[];
 function save(s,date,rows,note){E.assertWritable(s,date);const r=inspect(s,date,rows);const record={id:E.id(),date,createdAt:new Date().toISOString(),note:String(note||'').slice(0,500),stamp:stamp(s,date),...r};s.settings.reconciliationsV35=[...list(s),record];E.log(s,'reconcile','capital',record.id,date,r.matched?'مطابقة كاملة':'مطابقة مع فروقات',null,{difference:r.difference,matched:r.matched});return record}
 function status(s,date){const r=list(s).filter(x=>x.date===date).at(-1);if(!r)return {state:'missing',record:null};if(r.stamp!==stamp(s,date)||r.capitalCents!==bridge(s,date).targetCents||r.ledgerCapitalCents!==E.capitalAsOf(s,date))return {state:'stale',record:r};return {state:r.matched?'matched':'difference',record:r}}
@@ -66,14 +66,14 @@ function auditLedger(s,date){
 }
 
 
-function partnerStatement(s,from,to){
- const p=E.partnership.get(s);must(p&&to>=p.start,'لا توجد شراكة في الفترة');E.range(from,to);
- const start=from<p.start?p.start:from,r=E.partnership.report(s,start,to),prior=start===p.start?null:E.partnership.report(s,p.start,E.plusDays(start,-1));
- const out=r.accounts.map((a,i)=>{const opening=prior?prior.accounts[i].balance:r.base[i];const period=r.period[i];const delta=safe(r.rows.reduce((n,x)=>n+BigInt(x.ns[i]),0n));must(safe(BigInt(opening)+BigInt(delta))===a.balance,'كشف الشريك غير متطابق');return {name:r.names[i],opening,delta,closing:a.balance,profit:period.profit,expense:period.expense,loss:period.loss,net:period.net,contributions:period.contribution,capitalWithdrawals:period.capitalWithdrawal,profitWithdrawals:period.profitWithdrawal,transfers:period.transfer,other:period.other,retained:a.retained,available:E.partnership.available(a)}});
- return {from:start,to,names:r.names,accounts:out,rows:r.rows,capital:r.total,difference:safe(BigInt(r.total)-out.reduce((n,x)=>n+BigInt(x.closing),0n)),reconciliation:status(s,to).state};
-}
+
+
+
+
+
+
 
 const seal=E.seal;
 E.seal=function(s,from,to,now){const audit=auditLedger(s,to);must(audit.ok,'لا يمكن الإغلاق: توجد أخطاء في ترابط السجلات المالية');const x=status(s,to);must(x.state==='matched','لا يمكن الإغلاق: سجّل مطابقة حديثة بلا فروقات بتاريخ نهاية الفترة');const c=seal(s,from,to,now);c.reconciliationV35=clone(x.record);return c};
-E.reconciliation={scale,calculate,inspect,save,status,list,bridge,auditLedger,partnerStatement,walletIssues};
+E.reconciliation={scale,calculate,inspect,save,status,list,bridge,auditLedger,walletIssues};
 })(typeof module!=='undefined'&&module.exports?require('./accounting.js'):window.MCFinance);

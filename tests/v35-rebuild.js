@@ -15,11 +15,8 @@ assert.ok(E.verify(s));assert.ok(E.preserveClosed(before,s));assert.throws(()=>D
 assert.ok(R.auditLedger(s,day).ok);
 const rejected=D.register(s,[{...q,reference:"002"}])[0];D.reject(s,rejected.id,"not received");
 assert.ok(E.verify(s));
-E.partnership.configure(s,{date:day,first:"A",second:"B",capital:60,profit:70,expense:50,loss:40});
 E.addEntry(s,"expense",day,{amount:"1.01",category:"x"});
-const statement=R.partnerStatement(s,day,day);
-assert.equal(statement.difference,0);
-assert.equal(statement.accounts[0].expense+statement.accounts[1].expense,-101);
+assert.equal(E.partnership,undefined);
 const debt=E.addDebt(s,"receivable",day,{amount:"10",name:"x"});
 assert.equal(R.bridge(s,day).receivableBridgeCents,1000);
 E.repayDebt(s,debt.id,day,"2");assert.equal(R.bridge(s,day).receivableBridgeCents,800);
