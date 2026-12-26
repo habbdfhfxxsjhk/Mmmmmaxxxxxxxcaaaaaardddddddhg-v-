@@ -101,37 +101,33 @@ const navOpen=new Map();
 function styleNavigation(){
  const nav=document.getElementById('nav');if(!nav)return;
  const buttons=[...nav.querySelectorAll('button[data-nav]')];if(!buttons.length||nav.querySelector('.mc-nav-group'))return;
- const paths={daily:'M4 8l8-4 8 4-8 4z M4 12l8 4 8-4 M4 16l8 4 8-4',funds:'M3 6h18v12H3z M3 10h18 M15 14h3',review:'M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6z M8 12l3 3 5-6',reporting:'M3 3v18h18 M7 17v-5 M12 17V6 M17 17v-9',system:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M12 2v3 M12 19v3 M2 12h3 M19 12h3'};
- const sections=[...nav.querySelectorAll('.nav-label[data-group]')].filter(x=>x.dataset.group!=='home').map(x=>({key:x.dataset.group,label:x.textContent,keys:buttons.filter(b=>b.dataset.group===x.dataset.group).map(b=>b.dataset.nav),icon:paths[x.dataset.group]||paths.system}));
- const added=new Set(),out=document.createDocumentFragment();
- for(const b of buttons){
-  b.title=b.textContent.trim();b.setAttribute('aria-label',b.title);if(b.classList.contains('active'))b.setAttribute('aria-current','page');
-  const group=sections.find(s=>s.keys.includes(b.dataset.nav));
-  if(!group){out.append(b);continue}
-  if(added.has(group.key))continue;added.add(group.key);
-  const d=document.createElement('details');d.className='mc-nav-group';d.dataset.group=group.key;d.classList.toggle('has-current',buttons.some(b=>group.keys.includes(b.dataset.nav)&&b.classList.contains('active')));
-  const head=document.createElement('summary');head.title=group.label;head.setAttribute('aria-label',group.label);head.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+group.icon+'"/></svg><span>'+group.label+'</span><svg class="mc-nav-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
-  const sub=document.createElement('div');sub.className='mc-nav-children';
-  const children=buttons.filter(x=>group.keys.includes(x.dataset.nav));
-  for(const x of children){x.title=x.textContent.trim();x.setAttribute('aria-label',x.title);if(x.classList.contains('active'))x.setAttribute('aria-current','page');sub.append(x)}
-  d.append(head,sub);d.open=children.some(x=>x.classList.contains('active'))||(navOpen.get(group.key)??true);
-  d.addEventListener('toggle',()=>{if(d.isConnected&&!nav.querySelector('.mc-nav-search')?.value.trim())navOpen.set(group.key,d.open)});out.append(d);
+ const sections=[...nav.querySelectorAll('.nav-label[data-group]')].map(x=>({key:x.dataset.group,label:x.textContent,keys:buttons.filter(b=>b.dataset.group===x.dataset.group).map(b=>b.dataset.nav)}));
+ const out=document.createDocumentFragment();
+ for(const group of sections){
+  const groupBox=document.createElement('section');groupBox.className=group.key==='home'?'nav-home':'mc-nav-group nav-flat-group';groupBox.dataset.group=group.key;
+  const head=document.createElement('h2');head.className='nav-section-title';head.textContent=group.key==='home'?'نظرة عامة':group.label;groupBox.append(head);
+  const sub=document.createElement('div');sub.className='nav-flat-items';
+  for(const b of buttons.filter(x=>group.keys.includes(x.dataset.nav))){
+   const name=b.textContent.trim();b.title=name;b.setAttribute('aria-label',name);
+   const label=document.createElement('span');label.className='nav-item-label';label.textContent=name;
+   const ic=b.querySelector('svg');b.replaceChildren(...(ic?[ic]:[]),label);
+   if(b.classList.contains('active'))b.setAttribute('aria-current','page');
+   sub.append(b);
+  }
+  groupBox.append(sub);out.append(groupBox);
  }
- nav.replaceChildren(out);
- setupNavSearch(nav);
+ nav.replaceChildren(out);setupNavSearch(nav);
 }
 function setupNavSearch(nav){
- const input=document.createElement('input');input.type='search';input.className='mc-nav-search';input.placeholder='بحث عن قسم…';input.setAttribute('aria-label','بحث عن قسم');
- nav.prepend(input);
+ const wrap=document.createElement('div');wrap.className='nav-search-wrap';
+ const input=document.createElement('input');input.type='search';input.className='mc-nav-search';input.placeholder='ابحث في القائمة';input.setAttribute('aria-label','بحث عن قسم');
+ wrap.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15ZM16 16l5 5"/></svg>';wrap.append(input);nav.prepend(wrap);
  const norm=s=>s.trim().toLocaleLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/[\u064b-\u065f]/g,'');
- const expanded=new Map();let filtering=false;
- input.addEventListener('input',()=>{const q=norm(input.value);const groups=[...nav.querySelectorAll('.mc-nav-group')];
-  if(q&&!filtering){for(const d of groups)expanded.set(d,d.open);filtering=true;}
-  for(const b of nav.querySelectorAll('button[data-nav]'))b.hidden=!!q&&!norm(b.textContent).includes(q)&&!norm(b.closest('.mc-nav-group')?.querySelector('summary')?.textContent||'').includes(q);
-  for(const d of groups){d.hidden=!!q&&![...d.querySelectorAll('button[data-nav]')].some(b=>!b.hidden);if(q&&!d.hidden)d.open=true;else if(!q&&filtering)d.open=expanded.get(d)??true;}
-  if(!q){filtering=false;expanded.clear();}
+ input.addEventListener('input',()=>{const q=norm(input.value);
+  for(const b of nav.querySelectorAll('button[data-nav]'))b.hidden=!!q&&!norm(b.textContent).includes(q)&&!norm(b.closest('section')?.querySelector('h2')?.textContent||'').includes(q);
+  for(const group of nav.querySelectorAll('section[data-group]'))group.hidden=!!q&&![...group.querySelectorAll('button[data-nav]')].some(b=>!b.hidden);
  });
- input.addEventListener('keydown',e=>{if(e.key==='Escape'){input.value='';input.dispatchEvent(new Event('input'));}if(e.key==='Enter'){const b=[...nav.querySelectorAll('button[data-nav]')].find(b=>!b.hidden&&!b.closest('details:not([open])'));if(input.value.trim()&&b){e.preventDefault();b.click();}}});
+ input.addEventListener('keydown',e=>{if(e.key==='Escape'){input.value='';input.dispatchEvent(new Event('input'));}if(e.key==='Enter'){const b=[...nav.querySelectorAll('button[data-nav]')].find(b=>!b.hidden);if(input.value.trim()&&b){e.preventDefault();b.click();}}});
 }
 /* V39 Windows command ribbon: move original commands, never financial handlers. */
 function commandRibbon(main,page){

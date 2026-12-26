@@ -39,3 +39,6 @@ Unified dark/light visual system, quiet page backgrounds, descriptive section he
 
 ## V47 — Clean Signature (fresh start)
 Explicit owner-requested reset of all earlier local financial records and drafts. Workspace, preferences and studio use new V47 keys; prior mc_finance_ keys are deleted when the new app launches. The initial balance and records are zero; earlier-generation JSON restores are rejected. New V47 records persist across reloads. Signature visual design and accounting formulas remain intact. This is not remote deletion of offline devices, downloaded exports, or backups; close all old tabs and open V47 on every device. Unrelated storage is preserved.
+
+## V48 — Navigation Studio
+Rebuilt sidebar from accordion groups to flat labeled sections with independent scrolling, a new two-row header with full search control, grouped quick commands and tabs, and a popover for display utilities. All existing sections remain available, including icon-only rail mode. V47 financial storage and generation are unchanged; no second reset. Service worker asset URLs and cache updated.
