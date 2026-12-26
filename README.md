@@ -12,3 +12,9 @@ Arabic RTL, local single-owner financial workspace. V41 begins at zero, with no 
  
 ## Verification
 Run the existing accounting, analytics, period, clean-workspace, deposit and confirmation tests, and the Playwright browser suites on desktop/tablet/mobile. GitHub Pages deployment is gated by tests. This release is a staged refactor of the existing tested accounting engine, not a ground-up rewrite of every module.
+
+## V42 — workflow layout
+- Five collapsible navigation groups: daily operations, funds and balances, audit and closure, reports and documents, and administration. The dashboard stays separate. Navigation uses the same group definition as preferences.
+- Dashboard leads with grouped financial indicators and operating activity, followed by quick actions, audit readiness, recent transactions and charts. Display order is customizable inside each group.
+- Settings are grouped into accounts/data and appearance/navigation, with accessible expandable sections. Quick-entry dialog is split into daily operations and funds/debts.
+- No financial calculations, storage keys, schema, backup compatibility, or existing V41 records are changed. This release does not reset data.

@@ -211,3 +211,26 @@ dialog{border:1px solid #35c7db70;border-radius:21px;box-shadow:0 0 28px #07c6cf
 :where(button,input,select,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:480px){header .breadcrumb{display:none}header .top-actions{margin-inline-start:auto;min-width:0;gap:4px}header .top-actions .primary{padding-inline:7px;white-space:nowrap;font-size:11px}header .top-actions .quiet{min-width:28px}}
 @media print{.owner-quick,.owner-overview .actions{display:none!important}}
+
+/* V42 workflow-first layout — visual layer only. */
+#sidebar .mc-nav-group>summary{min-height:43px;border-radius:12px;box-shadow:none;background:#102d3b;border-color:#31505c;gap:9px}
+#sidebar .mc-nav-group.has-current>summary{border-color:#6ff4ec;background:#123d49;color:#fff}
+#sidebar .mc-nav-children{margin:2px 3px 6px;padding:3px 6px 5px;border:0;border-inline-start:1px solid #3b6673;border-radius:0;background:transparent}
+#sidebar .mc-nav-children:before{display:none}
+#sidebar .mc-nav-children button{min-height:37px;border-radius:9px}
+#sidebar .mc-nav-children button svg{background:transparent}
+#main[data-section=dashboard] .kpis{gap:10px 14px;padding-top:2px}
+.kpi-group-head{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;justify-content:space-between;min-width:0;padding:10px 2px 2px}
+.kpi-group-head h2,.settings-group-title{font-size:clamp(15px,2vw,18px);margin:0;font-weight:800;color:var(--text)}
+.kpi-group-head small{font-size:11px;color:var(--muted);text-align:end}
+#main[data-section=dashboard] .kpi{border-radius:20px;min-height:110px}
+#main[data-section=dashboard] .owner-overview{margin-top:12px}
+.quick-section{margin-bottom:18px}.quick-section h3{font-size:14px;color:var(--muted);margin:0 0 10px}
+.settings-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:16px}
+.settings-group{min-width:0}.settings-group-title{margin-bottom:12px;padding-inline:3px}.settings-group .mc-fold{margin-bottom:8px}
+.settings-group .mc-fold>summary{min-height:46px;border-radius:12px;color:var(--text)}
+.settings-group .mc-fold[open]>summary{color:var(--accent)}
+.settings-group .form{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:1100px){.settings-workspace{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.kpi-group-head{align-items:flex-start;flex-direction:column;gap:3px;padding-top:7px}#main[data-section=dashboard] .kpi{min-height:103px;border-radius:18px}.settings-group .form{grid-template-columns:minmax(0,1fr)}}
+@media print{.kpi-group-head{break-after:avoid}.settings-workspace{display:block}}

@@ -23,12 +23,14 @@ with sync_playwright() as p:
         assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()")=="#087d82"
         # V39 reference: rounded rectangular bubbles, grouped navigation, ribbon only outside dashboard.
         expect(page.locator("#main .mc-ribbon")).to_have_count(0)
-        assert page.locator("#nav .mc-nav-group").count()==2
+        assert page.locator("#nav .mc-nav-group").count()==5
+        assert page.locator("#nav .mc-nav-group").evaluate_all("(els)=>els.map(e=>e.dataset.group)")==["daily","funds","review","reporting","system"]
+        assert page.locator("#main .kpi-group-head h2").all_text_contents()==["المؤشرات المالية","نشاط العمليات"]
         assert page.locator("#main .kpis .kpi").count()==8
         for card in page.locator("#main .kpis .kpi").all():
             rect=card.bounding_box()
             assert rect and rect["width"]>rect["height"],(width,rect)
-            assert card.evaluate("(el)=>parseFloat(getComputedStyle(el).borderTopLeftRadius)")>=25
+            assert card.evaluate("(el)=>parseFloat(getComputedStyle(el).borderTopLeftRadius)")>=18
         def open_nav():
             if width<=900:
                 if not page.locator("body").evaluate("(el)=>el.classList.contains('drawer')"):
@@ -84,6 +86,7 @@ with sync_playwright() as p:
         page.locator("#mc-sound-toggle").click()
         expect(page.locator("#mc-sound-toggle")).to_have_attribute("aria-pressed","false")
         page.locator("header [data-nav=settings]").click()
+        assert page.locator(".settings-group-title").all_text_contents()[:2]==["الحسابات والبيانات","المظهر والتنقل"]
         page.locator("summary").filter(has_text="التفاعل والصوت").click()
         expect(page.locator("[data-mc-setting=sound]")).not_to_be_checked()
         assert page.evaluate("document.querySelectorAll('[data-mc-preview]').length")==11
