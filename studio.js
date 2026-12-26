@@ -1,7 +1,7 @@
 /* Original synthesized UI sound cues. Local preferences; no external audio. */
 (function(){
 'use strict';
-const KEY='mc_finance_v41_studio',defaults={sound:true,volume:85,motion:true,profile:'soft',muted:[]};
+const KEY='mc_finance_v47_studio',defaults={sound:true,volume:85,motion:true,profile:'soft',muted:[]};
 let prefs={...defaults},ctx=null,last=0,observer;
 try{const old=JSON.parse(localStorage.getItem(KEY)||'{}');prefs={...defaults,...old};if(!old.volumeV38&&old.volume===32)prefs.volume=75;prefs.volumeV38=true}catch{}
 const profiles=['soft','digital','minimal'],events={tap:'ضغط الأزرار',navigate:'التنقل بين الأقسام',open:'فتح النوافذ',close:'إغلاق وإلغاء',review:'طلب التأكيد',confirm:'اعتماد ناجح',success:'الحفظ والنجاح',error:'خطأ أو رفض',select:'تغيير الاختيارات',delete:'حذف أو عكس',export:'تنزيل وتصدير'};

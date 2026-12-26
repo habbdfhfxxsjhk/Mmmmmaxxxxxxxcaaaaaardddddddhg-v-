@@ -1,8 +1,8 @@
-/* MAX CARD FINANCE V41 — isolated local workspace. */
+/* MAX CARD FINANCE V47 — isolated local workspace. */
 (function(root){
 'use strict';
 const E=typeof module!=='undefined'&&module.exports?require('./accounting.js'):root.MCFinance;
-const KEY='mc_finance_v41_workspace',PREF='mc_finance_v41_preferences',STUDIO='mc_finance_v41_studio';
+const KEY='mc_finance_v47_workspace',PREF='mc_finance_v47_preferences',STUDIO='mc_finance_v47_studio';
 const active=new Set([KEY,PREF,STUDIO]);
 function purgeLegacy(storage){
  const removed=[];
@@ -10,10 +10,10 @@ function purgeLegacy(storage){
  for(const k of removed)storage.removeItem(k);
  return removed;
 }
-function create(){const s=E.makeState();s.startingCapitalCents=0;s.settings.defaultSiteFee=0;s.settings.salaryProfitPct=0;s.settings.workspaceGeneration=41;return s}
+function create(){const s=E.makeState();s.startingCapitalCents=0;s.settings.defaultSiteFee=0;s.settings.salaryProfitPct=0;s.settings.workspaceGeneration=47;return s}
 function verify(s){
  E.verify(s);
- if(s.settings.workspaceGeneration!==41)throw Error('هذه نسخة من إصدار سابق؛ مساحة V41 لا تستورد البيانات القديمة');
+ if(s.settings.workspaceGeneration!==47)throw Error('هذه نسخة من إصدار سابق؛ مساحة V47 لا تستورد البيانات القديمة');
  if('partnership' in s.settings||s.entries.some(e=>e.data?.partner)||s.cycles.some(c=>'partnership' in c))throw Error('النسخة تحتوي على بيانات توزيع قديمة غير مدعومة');
  return true;
 }

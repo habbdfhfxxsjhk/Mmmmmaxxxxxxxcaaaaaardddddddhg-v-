@@ -10,10 +10,14 @@ with sync_playwright() as p:
  for width,height in [(1440,900),(900,1100),(390,850)]:
   ctx=b.new_context(viewport={"width":width,"height":height},service_workers="block")
   page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
-  page.add_init_script("""if(!sessionStorage.getItem('seeded')){localStorage.setItem('mc_finance_v36_clean_workspace','old-data');localStorage.setItem('unrelated-app','keep');sessionStorage.setItem('seeded','1')}""")
+  page.add_init_script("""if(!sessionStorage.getItem('seeded')){localStorage.setItem('mc_finance_v36_clean_workspace','old-data');localStorage.setItem('mc_finance_v41_workspace',JSON.stringify({startingCapitalCents:987654,entries:[{id:'OLD'}],settings:{workspaceGeneration:41}}));localStorage.setItem('mc_finance_v41_preferences',JSON.stringify({drafts:{charge:{fields:{sales:'999'}}}}));localStorage.setItem('mc_finance_v41_studio',JSON.stringify({sound:false}));localStorage.setItem('unrelated-app','keep');sessionStorage.setItem('seeded','1')}""")
   page.goto(f"http://127.0.0.1:{server.server_port}/");expect(page.locator("h1")).to_have_text("لوحة التحكم")
-  assert page.evaluate("localStorage.getItem('mc_finance_v36_clean_workspace')===null && localStorage.getItem('unrelated-app')==='keep'")
+  assert page.evaluate("localStorage.getItem('mc_finance_v36_clean_workspace')===null && localStorage.getItem('mc_finance_v41_workspace')===null && localStorage.getItem('mc_finance_v41_preferences')===null && localStorage.getItem('mc_finance_v41_studio')===null && localStorage.getItem('unrelated-app')==='keep'")
   expect(page.locator(".kpi[data-nav=capital] strong")).to_have_text("$0.00")
+  expect(page.locator(".kpi[data-nav=reports] strong")).to_have_text("$0.00")
+  page.locator('.workspace-tools [data-action=work-drafts]').click()
+  expect(page.locator('#modal')).to_contain_text('لا توجد مسودات محفوظة')
+  page.locator('#modal [data-action=close]').click()
   page.locator("[data-action=v36-opening]").click()
   page.locator("#modal [name=amount]").fill("150")
   page.locator("#modal button[type=submit]").click()
@@ -43,7 +47,7 @@ with sync_playwright() as p:
   page.locator("#modal [name=sales]").fill("160")
   page.locator("#modal [name=cost]").fill("120")
   page.locator("[data-draft-save=charge]").click()
-  assert page.evaluate("JSON.parse(localStorage.getItem('mc_finance_v41_workspace')).entries.length")==0
+  assert page.evaluate("JSON.parse(localStorage.getItem('mc_finance_v47_workspace')).entries.length")==0
   page.locator("#modal [data-action=close]").click()
   page.locator("header [data-action=quick]").click()
   page.locator("#modal [data-action=new][data-id=charge]").click()
@@ -109,7 +113,7 @@ with sync_playwright() as p:
   page.locator("#modal button[type=submit]").click()
   expect(page.locator(".period")).to_contain_text("2026-01-01")
   page.reload();expect(page.locator(".period")).to_contain_text("2026-01-01")
-  assert page.evaluate("JSON.parse(localStorage.getItem('mc_finance_v41_workspace')).entries.length") == 4
+  assert page.evaluate("JSON.parse(localStorage.getItem('mc_finance_v47_workspace')).entries.length") == 4
   assert page.evaluate("document.body.scrollWidth<=innerWidth+3")
   assert not errors,errors
   ctx.close()
