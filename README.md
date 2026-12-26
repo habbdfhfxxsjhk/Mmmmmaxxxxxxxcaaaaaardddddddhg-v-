@@ -33,3 +33,6 @@ Drafts are saved only by explicit user action; approval clears only the draft ac
 
 ## V45 — Wide Studio
 Full-width desktop and tablet workspace, redesigned violet sidebar, compact SVG header controls, simplified section ribbons, flatter surfaces and faster motion. New locally synthesized Velvet/Crystal/Minimal sound cues with lower gain and shorter envelopes; existing volume, mute and motion preferences retained. No changes to accounting or V41 storage. Tablet layout is responsive; narrow tablets use a drawer and landscape tablets use a wide grid. No external font or audio asset required.
+
+## V46 — Signature UI
+Unified dark/light visual system, quiet page backgrounds, descriptive section headers, rectangular financial cards with compact icon blocks, consistent controls, polished tables, forms, empty states and status cues. Wide responsive layouts and previous V45 interaction sounds retained. Presentation-only; existing workspace and accounting unchanged.
