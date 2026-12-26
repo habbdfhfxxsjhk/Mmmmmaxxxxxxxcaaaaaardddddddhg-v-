@@ -55,4 +55,41 @@ test('only Sham Cash dollars can turn a positive site fee into a salary loss',()
 test('old percentage-based salary records are not silently recalculated',()=>{const st=fresh();const r=E.addEntry(st,'salary',D,{total:100,providerPct:3.5,profitPct:1.5,sham:0});r.data.calculationVersion=undefined;r.profitCents=-200;r.capitalCents=-200;st.movements[0].profitCents=-200;st.movements[0].capitalCents=-200;const snapshot=JSON.stringify(st);assert(E.validateImport(st));assert.equal(E.ledger(st).profitCents,-200);assert.equal(E.capitalAsOf(st),14800);assert.equal(JSON.stringify(st),snapshot);const updated=E.replaceEntry(st,r.id,D,{total:100,providerPct:3.5,profitPct:1.5,sham:0});assert.equal(updated.profitCents,150);assert.equal(E.ledger(st).profitCents,150);assert.equal(st.entries[0].profitCents,-200);assert(st.entries[0].voided);assert(st.audit.some(x=>x.action==='revise'))});
 test('archived old salary stays unchanged instead of silently rewriting closure',()=>{const st=fresh();E.setCycle(st,'2026-12-01','2026-12-02');const r=E.addEntry(st,'salary',D,{total:100,providerPct:3.5,profitPct:1.5,sham:0});r.data.calculationVersion=undefined;r.profitCents=-200;r.capitalCents=-200;st.movements[0].profitCents=-200;st.movements[0].capitalCents=-200;E.closeCycle(st,'2026-12-03');assert.equal(st.cycles[0].profitCents,-200);assert.throws(()=>E.replaceEntry(st,r.id,'2026-12-03',{total:100,providerPct:3.5,profitPct:1.5,sham:0}));assert.equal(E.ledger(st).profitCents,-200)});
 
+
+// V51 — precision, exclusions and read-only reports.
+test('decimal commission ties round once and match the live result',()=>{
+ const f={total:'10',profitPct:'16.15',providerPct:'16.15',sham:'1.62'};
+ const c=E.analyzeSalary(f);
+ assert.equal(c.providerFeeCents,162);assert.equal(c.siteFeeCents,162);
+ assert.equal(c.breakEvenPct,16.15);assert.equal(c.netProfitCents,0);
+ assert.equal(E.addEntry(fresh(),'salary',D,f).profitCents,0);
+});
+test('daily net and balance bridge retain exclusions exactly once',()=>{
+ const s=fresh(),next='2026-12-03';
+ E.addEntry(s,'charge',D,{sales:60,cost:30});
+ E.addEntry(s,'charge',D,{sales:5,cost:8});
+ E.addEntry(s,'expense',D,{amount:7});
+ E.addEntry(s,'capital',D,{amount:25});
+ E.addDebt(s,'payable',D,{amount:8,name:'supplier'});
+ E.addEntry(s,'expense',next,{amount:4});
+ E.voidEntry(s,E.addEntry(s,'expense',D,{amount:999}).id);
+ const before=JSON.stringify(s),range={from:D,to:next},skip={from:next,to:next};
+ const r=E.performanceReport(s,range,[skip,skip]);
+ assert.equal(r.safe,true);assert.equal(r.daily.length,1);
+ assert.deepEqual(r.totals,{gain:3000,loss:300,expenses:700,net:2000,capital:2500,debt:-800,other:0,excluded:-400,opening:15000,closing:18300,expected:18300,difference:0,entryDifference:0});
+ assert.equal(r.bySource.reduce((n,x)=>n+x.net,0),2000);
+ assert.deepEqual(E.performanceReport(s,range).daily.map(r=>r.running),[2000,1600]);
+ assert.equal(JSON.stringify(s),before);
+ s.movements[0].profitCents++;assert.equal(E.performanceReport(s,range).totals.entryDifference,1);
+});
+test('aging is historical, counts due today within term and subtracts waivers',()=>{
+ const s=fresh(),d=E.addDebt(s,'receivable',D,{amount:70,name:'customer'});d.due=D;
+ E.repayDebt(s,d.id,D,20);E.waiveDebt(s,d.id,'2026-12-03',5);
+ assert.deepEqual(E.debtAge(s.debts,D),[5000,0,0,0,0]);
+ assert.deepEqual(E.debtAge(s.debts,'2026-12-09'),[0,4500,0,0,0]);
+ assert.deepEqual(E.debtAge(s.debts,'2026-12-10'),[0,0,4500,0,0]);
+ assert.deepEqual(E.debtAge(s.debts,'2027-01-02'),[0,0,0,4500,0]);
+ delete d.due;assert.deepEqual(E.debtAge(s.debts,D),[0,0,0,0,5000]);
+});
+
 console.log('\n'+checks+' accounting regression checks passed');
