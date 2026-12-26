@@ -1,0 +1,73 @@
+name: Frost preview screenshots
+on:
+  push:
+    branches: [v50-frost-preview]
+permissions:
+  contents: read
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Capture real UI using isolated demo data
+        run: |
+          mkdir -p preview
+          python - <<'PY'
+          from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+          from threading import Thread
+          from playwright.sync_api import sync_playwright, expect
+          server=ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler)
+          Thread(target=server.serve_forever,daemon=True).start()
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True,args=['--no-sandbox'])
+              ctx=browser.new_context(viewport={'width':1440,'height':1100},device_scale_factor=1.5,service_workers='block')
+              page=ctx.new_page()
+              page.goto(f'http://127.0.0.1:{server.server_port}/')
+              expect(page.locator('h1')).to_have_text('لوحة التحكم')
+              page.locator('[data-action=v36-opening]').click()
+              page.locator('#modal [name=amount]').fill('1250')
+              page.locator('#modal button[type=submit]').click()
+              page.locator('#confirm [data-yes]').click()
+              def add(k,fields):
+                  page.locator('header [data-action=quick]').click()
+                  page.locator('#modal [data-action=new][data-id='+k+']').click()
+                  f=page.locator('#modal form')
+                  for n,v in fields.items():f.locator('[name='+n+']').fill(v)
+                  f.locator('button[type=submit]').click()
+                  page.locator('#confirm [data-yes]').click()
+                  expect(page.locator('#modal')).not_to_be_visible()
+              add('charge',{'sales':'1860','cost':'1470'})
+              add('salary',{'total':'450','providerPct':'3.5','profitPct':'7','sham':'2'})
+              add('expense',{'amount':'90','category':'hosting'})
+              page.locator('header [data-action=quick]').click()
+              page.locator('#modal [data-action=new][data-id=deposit]').click()
+              f=page.locator('#modal form')
+              f.locator('[name=method]').select_option('usdt')
+              for n,v in {'reference':'demo-001','wallet':'Demo','original':'350','siteFee':'0','providerFee':'0','transferFee':'0'}.items():f.locator('[name='+n+']').fill(v)
+              f.locator('button[value=review]').click()
+              page.locator('#confirmDepositBatch').click()
+              page.locator('#confirm [data-yes]').click()
+              page.locator('#modal [data-action=close]').click()
+              page.evaluate('window.scrollTo(0,0)')
+              page.wait_for_timeout(800)
+              page.screenshot(path='preview/MAX_CARD_V50_Desktop.png',animations='disabled')
+              page.locator('.kpi[data-kpi=sales]').click()
+              page.wait_for_timeout(700)
+              page.screenshot(path='preview/MAX_CARD_V50_Operations.png',animations='disabled')
+              page.locator('#nav [data-nav=dashboard]').click()
+              page.set_viewport_size({'width':390,'height':850})
+              page.evaluate('window.scrollTo(0,0)')
+              page.wait_for_timeout(800)
+              page.screenshot(path='preview/MAX_CARD_V50_Mobile.png',animations='disabled')
+              browser.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frost-ui-previews
+          path: preview/*.png
+          retention-days: 3
