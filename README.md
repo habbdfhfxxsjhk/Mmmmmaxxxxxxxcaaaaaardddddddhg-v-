@@ -36,3 +36,6 @@ Full-width desktop and tablet workspace, redesigned violet sidebar, compact SVG 
 
 ## V46 — Signature UI
 Unified dark/light visual system, quiet page backgrounds, descriptive section headers, rectangular financial cards with compact icon blocks, consistent controls, polished tables, forms, empty states and status cues. Wide responsive layouts and previous V45 interaction sounds retained. Presentation-only; existing workspace and accounting unchanged.
+
+## V47 — Clean Signature (fresh start)
+Explicit owner-requested reset of all earlier local financial records and drafts. Workspace, preferences and studio use new V47 keys; prior mc_finance_ keys are deleted when the new app launches. The initial balance and records are zero; earlier-generation JSON restores are rejected. New V47 records persist across reloads. Signature visual design and accounting formulas remain intact. This is not remote deletion of offline devices, downloaded exports, or backups; close all old tabs and open V47 on every device. Unrelated storage is preserved.

@@ -20,7 +20,7 @@ with sync_playwright() as p:
         page.locator("#modal button[type=submit]").click()
         page.locator("#confirm [data-yes]").click()
         expect(page.locator("#confirm")).not_to_be_visible()
-        key="mc_finance_v41_workspace"
+        key="mc_finance_v47_workspace"
         before=page.evaluate("(k)=>localStorage.getItem(k)",key)
         for k in ["charge","salary","deposit","expense","receivable","payable","capital","wallets","auditcenter","reports","monthly","periods","archive","history","documents","settings","help","dashboard"]:
             if width<=900:page.locator("#menu").click()
