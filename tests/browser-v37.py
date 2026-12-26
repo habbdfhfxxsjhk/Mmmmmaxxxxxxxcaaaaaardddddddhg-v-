@@ -22,6 +22,10 @@ with sync_playwright() as p:
         expect(page.locator("html")).to_have_attribute("data-motion","on")
         assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()")=="#7545c9"
         expect(page.locator("#smart-favorites")).to_be_visible()
+        assert page.locator("header #menu svg").count()==1
+        assert page.locator("header [data-action=smart-alerts] svg").count()==1
+        assert page.evaluate("getComputedStyle(document.querySelector('#main')).maxWidth")=="none"
+        if width==900:assert page.evaluate("getComputedStyle(document.querySelector('.kpis')).gridTemplateColumns.split(' ').length")==4
         expect(page.locator("header [data-action=smart-alerts]")).to_be_visible()
         page.locator("header [data-action=smart-alerts]").click()
         expect(page.locator("#modal")).to_contain_text("مركز التنبيهات")
@@ -88,7 +92,7 @@ with sync_playwright() as p:
         page.locator("#modal button[type=submit]").click()
         page.locator("#confirm [data-yes]").click()
         expect(page.locator("#confirm")).not_to_be_visible()
-        assert page.evaluate("window.__audioNotes.includes(784)")
+        assert page.evaluate("window.__audioNotes.includes(880)")
         data_before=page.evaluate("localStorage.getItem('mc_finance_v41_workspace')")
         page.locator("#mc-sound-toggle").click()
         expect(page.locator("#mc-sound-toggle")).to_have_attribute("aria-pressed","false")

@@ -30,3 +30,6 @@ Run the existing accounting, analytics, period, clean-workspace, deposit and con
 - Existing V41 data keys, financial formulas and no-partnership policy unchanged. No full framework rewrite, virtualized ledger, custom column resizing, or cloud sync. Drafts are stored locally in preferences; not a financial backup. The displayed table is paginated, while filtering still scans local records.
 
 Drafts are saved only by explicit user action; approval clears only the draft actually saved/restored in that form. Exported display preferences omit draft contents, and resetting/importing display preferences retains local drafts.
+
+## V45 — Wide Studio
+Full-width desktop and tablet workspace, redesigned violet sidebar, compact SVG header controls, simplified section ribbons, flatter surfaces and faster motion. New locally synthesized Velvet/Crystal/Minimal sound cues with lower gain and shorter envelopes; existing volume, mute and motion preferences retained. No changes to accounting or V41 storage. Tablet layout is responsive; narrow tablets use a drawer and landscape tablets use a wide grid. No external font or audio asset required.
