@@ -16,19 +16,36 @@ with sync_playwright() as p:
             createOscillator(){const o={frequency:{value:0},connect(){},start(){window.__audioNotes.push(o.frequency.value)},stop(){}};return o}
             createGain(){return {gain:{setValueAtTime(){},exponentialRampToValueAtTime(){}},connect(){}}}
         };""")
+        # Simulate a prior V49 appearance; only the presentation should migrate.
+        page.add_init_script("""if(!sessionStorage.getItem('frost_test_seeded')){
+            localStorage.setItem('mc_finance_v47_preferences',JSON.stringify({theme:'light',accent:'#7545c9',target:777}));
+            sessionStorage.setItem('frost_test_seeded','1');
+        }""")
         page.goto(f"http://127.0.0.1:{server.server_port}/")
         expect(page.locator("h1")).to_have_text("لوحة التحكم")
         expect(page.locator(".signature-heading .signature-eyebrow")).to_be_visible()
         expect(page.locator(".horizon-guide")).to_be_visible()
         assert page.locator(".horizon-ambient i").count()==3
         assert page.locator("link[rel=stylesheet]").count()==1
-        assert page.locator("link[href='horizon.css?v=49']").count()==1
+        assert page.locator("link[href='horizon.css?v=50']").count()==1
         expect(page.locator("html")).to_have_attribute("data-theme","dark")
         expect(page.locator("html")).to_have_attribute("data-motion","on")
-        assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()")=="#7545c9"
+        assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()")=="#8fc4df"
+        assert page.evaluate("JSON.parse(localStorage.getItem('mc_finance_v47_preferences')).target===777")
+        assert page.evaluate("JSON.parse(localStorage.getItem('mc_finance_v47_preferences')).frostV50===true")
+        assert page.evaluate("getComputedStyle(document.querySelector('.horizon-ambient'),'::before').backgroundImage.includes('frost-pine.webp')")
+        assert page.evaluate("async()=>{const r=await fetch('assets/frost-pine.webp');return r.ok && (await r.blob()).size>1000}")
+        assert page.locator('.kpi[data-kpi=profit]').get_attribute('data-tone')=='profit'
+        assert page.locator('.kpi[data-kpi=expenses]').get_attribute('data-tone')=='expense'
+        assert page.locator('.kpi[data-kpi=capital]').get_attribute('data-tone')=='balance'
+        assert page.locator('.kpi[data-kpi=payables]').get_attribute('data-tone')=='loss'
+        assert page.evaluate("getComputedStyle(document.querySelector('.kpi[data-kpi=profit]')).getPropertyValue('--tone').trim()!==getComputedStyle(document.querySelector('.kpi[data-kpi=expenses]')).getPropertyValue('--tone').trim()")
+        page.emulate_media(reduced_motion='reduce')
+        assert page.evaluate("getComputedStyle(document.querySelector('.horizon-ambient'),'::before').animationName==='none'")
+        page.emulate_media(reduced_motion='no-preference')
         expect(page.locator("#smart-favorites")).to_be_visible()
         assert page.locator("header #menu svg").count()==1
-        assert page.locator("link[href='horizon.css?v=49']").count()==1
+        assert page.locator("link[href='horizon.css?v=50']").count()==1
         expect(page.locator("header .top-search")).to_be_visible()
         expect(page.locator("header .topbar-work")).to_be_visible()
         for action in ["work-command","work-drafts"]:
@@ -128,6 +145,7 @@ with sync_playwright() as p:
         page.locator("[data-mc-setting=volume]").fill("45")
         page.locator("[data-mc-event=delete]").uncheck()
         expect(page.locator("html")).to_have_attribute("data-motion","off")
+        assert page.evaluate("getComputedStyle(document.querySelector('.horizon-ambient'),'::before').animationName==='none'")
         assert page.evaluate("localStorage.getItem('mc_finance_v47_workspace')")==data_before
         page.reload()
         expect(page.locator("#mc-sound-toggle")).to_have_attribute("aria-pressed","false")
@@ -143,4 +161,4 @@ with sync_playwright() as p:
         context.close()
     browser.close()
 server.shutdown()
-print("V37 visual, sound event, preference persistence and responsive tests passed")
+print("V50 Frost presentation, sound event, preference migration and responsive tests passed")

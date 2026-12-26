@@ -47,3 +47,9 @@ V48.1: fixes the toolbar's inherited fixed icon widths, prevents overlapping act
 
 ## V49 — Neon Horizon
 Independent single-stylesheet RTL presentation rebuild; older CSS layers no longer load. New face-on raised neon financial tiles, ambient animation, refined responsive shell, forms, tables, dialogs and report styling. Local priorities assistant ranks existing alerts; it never modifies financial data or uses external AI. New Web Audio cues for 20 interaction categories with per-action tonal variation, preview, volume, mute and reduced-motion options. V47 data generation and accounting engine remain unchanged. The existing application view/transaction controllers are reused rather than rewriting tested financial logic.
+
+
+## V50 — Frost Glass
+- Original silver-frost conifer wallpaper, charcoal/slate glass surfaces, semantic translucent financial cards, floating navigation, native-inspired spring easing and accessible motion preferences.
+- Dark steel appearance is applied once to existing display preferences; other V47 preferences, records, drafts, workspace keys, accounting engine and confirmation logic are retained. Light mode remains available.
+- Locally hosted WebP wallpaper is included in the offline cache. No external service or network dependency was added.
