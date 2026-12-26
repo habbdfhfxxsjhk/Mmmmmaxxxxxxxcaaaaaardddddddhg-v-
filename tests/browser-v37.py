@@ -48,7 +48,7 @@ with sync_playwright() as p:
         expect(page.locator('#nav [data-nav=charge]')).not_to_be_visible()
         search.press('Escape')
         expect(page.locator('#nav [data-nav=charge]')).to_be_visible()
-        original_state=page.evaluate("localStorage.getItem('mc_finance_v36_clean_workspace')")
+        original_state=page.evaluate("localStorage.getItem('mc_finance_v41_workspace')")
         keys=page.locator("#nav button[data-nav]").evaluate_all("(els)=>els.map(el=>el.dataset.nav)")
         assert len(keys)==18,keys
         for key in keys:
@@ -71,7 +71,7 @@ with sync_playwright() as p:
                 expect(more).to_have_attribute("open","")
                 expect(more.locator(".mc-ribbon-extra button").first).to_be_visible()
                 more.locator("summary").click()
-        assert page.evaluate("localStorage.getItem('mc_finance_v36_clean_workspace')")==original_state
+        assert page.evaluate("localStorage.getItem('mc_finance_v41_workspace')")==original_state
         open_nav()
         page.locator("#nav [data-nav=dashboard]").click()
         page.locator("[data-action=v36-opening]").click()
@@ -80,7 +80,7 @@ with sync_playwright() as p:
         page.locator("#confirm [data-yes]").click()
         expect(page.locator("#confirm")).not_to_be_visible()
         assert page.evaluate("window.__audioNotes.includes(784)")
-        data_before=page.evaluate("localStorage.getItem('mc_finance_v36_clean_workspace')")
+        data_before=page.evaluate("localStorage.getItem('mc_finance_v41_workspace')")
         page.locator("#mc-sound-toggle").click()
         expect(page.locator("#mc-sound-toggle")).to_have_attribute("aria-pressed","false")
         page.locator("header [data-nav=settings]").click()
@@ -95,7 +95,7 @@ with sync_playwright() as p:
         page.locator("[data-mc-setting=volume]").fill("45")
         page.locator("[data-mc-event=delete]").uncheck()
         expect(page.locator("html")).to_have_attribute("data-motion","off")
-        assert page.evaluate("localStorage.getItem('mc_finance_v36_clean_workspace')")==data_before
+        assert page.evaluate("localStorage.getItem('mc_finance_v41_workspace')")==data_before
         page.reload()
         expect(page.locator("#mc-sound-toggle")).to_have_attribute("aria-pressed","false")
         expect(page.locator("html")).to_have_attribute("data-motion","off")
