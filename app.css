@@ -15,3 +15,5 @@
 
 /* V40 operational dashboard */
 .owner-overview{border-inline-start:4px solid var(--accent);background:var(--surface)}.owner-overview .panel-head{gap:12px;align-items:flex-start;flex-wrap:wrap}.owner-overview .panel-head p{margin:.35rem 0 0}.owner-quick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0}.owner-quick button{min-height:44px;white-space:normal}.owner-status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.owner-status .mini{min-width:0;overflow-wrap:anywhere}.owner-status .mini strong{font-size:clamp(14px,2vw,20px)}@media(max-width:900px){.owner-quick{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:480px){.owner-quick,.owner-status{grid-template-columns:repeat(2,minmax(0,1fr))}.owner-status .mini:last-child{grid-column:1/-1}}
+
+#global-query{flex:1;min-width:0}#global-type{max-width:100%}#global-results td{overflow-wrap:anywhere}
