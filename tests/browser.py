@@ -103,6 +103,13 @@ with sync_playwright() as p:
   page.locator(".brand").click()
   page.locator(".kpi[data-nav=reports]").click()
   expect(page.locator("h1")).to_have_text("التقارير")
+  expect(page.locator(".frost-parts")).to_contain_text("$37.00")
+  with page.expect_download() as export:
+   command("daily-csv")
+  import csv
+  with open(export.value.path(),encoding="utf-8-sig") as handle:
+   lines=list(csv.reader(handle))
+  assert float(lines[-1][5])==37 and float(lines[-1][6])==37,lines
   command("plus-custom-report")
   page.locator("#modal button[type=submit]").click()
   expect(page.locator("#modal")).to_contain_text("تقرير مالي مخصص")

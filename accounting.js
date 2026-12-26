@@ -19,13 +19,22 @@ function percent(n){const v=nonNegative(n,100);return v}
    Provider fee is INFORMATIVE ONLY: it does not reduce the site's profit.
    Net = site fee - fixed USD Sham Cash purchase fee.
    Round each actual money leg to cents before netting to prevent floating drift. */
+// Round a positive decimal commission once, in cents, including exact half cents.
+function feeCents(total,pct){
+ const [base,power='0']=String(pct).toLowerCase().split('e');
+ const [whole,frac='']=base.split('.');
+ const places=frac.length+2-Number(power);
+ const numerator=BigInt(total)*BigInt(whole+frac)*10n**BigInt(Math.max(0,-places));
+ const divisor=10n**BigInt(Math.max(0,places));
+ return Number((numerator+divisor/2n)/divisor);
+}
 function calculateSalary(fields){
  const totalCents=cents(fields.total,{allowZero:false});
  const providerPct=percent(fields.providerPct);
  const profitPct=percent(fields.profitPct);
  const shamCents=cents(fields.sham);
- const providerFeeCents=Math.round(totalCents*providerPct/100);
- const siteFeeCents=Math.round(totalCents*profitPct/100);
+ const providerFeeCents=feeCents(totalCents,providerPct);
+ const siteFeeCents=feeCents(totalCents,profitPct);
  const beforeShamCents=siteFeeCents; // Provider fee belongs to provider, not our expenses
  const netProfitCents=beforeShamCents-shamCents;
  if(![providerFeeCents,siteFeeCents,beforeShamCents,netProfitCents].every(Number.isSafeInteger))throw Error('قيمة حساب الرواتب خارج الحدود');
@@ -45,7 +54,7 @@ function analyzeSalary(fields){
  if(neededFeeCents<=c.totalCents){
   let lo=0,hi=10000;
   while(lo<hi){const mid=Math.floor((lo+hi)/2);
-   if(Math.round(c.totalCents*mid/10000)>=neededFeeCents)hi=mid;else lo=mid+1;
+   if(feeCents(c.totalCents,mid/100)>=neededFeeCents)hi=mid;else lo=mid+1;
   }
   breakEvenPct=lo/100;
  }
@@ -174,4 +183,59 @@ function capitalLedger(s,from,to,ex=[]){const r=E.selected(s,{from,to},ex),ids=n
 const verify=E.verify;E.verify=function(s){verify(s);if(s.settings.annotations!==undefined){if(!Array.isArray(s.settings.annotations))throw Error('الملاحظات غير صالحة');const ids=new Set();for(const n of s.settings.annotations){if(!n.id||ids.has(n.id)||typeof n.text!=='string'||!n.text.trim()||!['entry','cycle'].includes(n.kind))throw Error('ملاحظة غير صالحة');ids.add(n.id);E.parseDate(n.date)}}return true};
 const preserve=E.preserveClosed;E.preserveClosed=function(a,b){preserve(a,b);for(const n of a.settings.annotations||[])if(!(b.settings.annotations||[]).some(x=>JSON.stringify(x)===JSON.stringify(n)))throw Error('لا يمكن حذف ملاحظة موثقة')};
 Object.assign(E,{annotate,debtGroup,batchDebt,capitalLedger});
+})(typeof module!=='undefined'&&module.exports?module.exports:window.MCFinance);
+
+/* V51. Derive all totals from the stored, active movements. */
+(function(E){
+ 'use strict';
+ E.performanceReport=function(s,period,excluded=[]){
+  const d=E.selected(s,period,excluded);
+  const days=new Map(),sources=new Map();
+  const totals={gain:0,loss:0,expenses:0,net:0,capital:0,debt:0,other:0,excluded:0};
+  function accumulate(map,key,m){
+   const row=map.get(key)||{key,count:0,gain:0,loss:0,net:0,capital:0};
+   row.count++;row.net+=m.profitCents;row.capital+=m.capitalCents;
+   row.gain+=Math.max(0,m.profitCents);row.loss+=Math.max(0,-m.profitCents);
+   map.set(key,row);
+  }
+  for(const m of d.moves){
+   accumulate(days,m.date,m);accumulate(sources,m.source,m);
+   if(m.source==='expense')totals.expenses-=m.profitCents;
+   else if(m.profitCents<0)totals.loss-=m.profitCents;
+   else totals.gain+=m.profitCents;
+   const extra=m.capitalCents-m.profitCents;
+   if(m.source==='capital')totals.capital+=extra;
+   else if(['payable_create','repayment','debt_waiver'].includes(m.source))totals.debt+=extra;
+   else totals.other+=extra;
+  }
+  for(const m of s.movements){
+   if(!m.voided&&m.date>=period.from&&m.date<=period.to&&excluded.some(x=>m.date>=x.from&&m.date<=x.to))totals.excluded+=m.capitalCents;
+  }
+  totals.net=totals.gain-totals.loss-totals.expenses;
+  totals.opening=d.opening;totals.closing=d.capital;
+  totals.expected=d.opening+totals.net+totals.capital+totals.debt+totals.other+totals.excluded;
+  totals.difference=d.capital-totals.expected;
+  totals.entryDifference=totals.net-d.rows.reduce((a,e)=>a+e.profitCents,0);
+  const daily=[...days.values()].sort((a,b)=>a.key.localeCompare(b.key));
+  let running=0;
+  for(const r of daily){running+=r.net;r.running=running}
+  const bySource=[...sources.values()];
+  const safe=Object.values(totals).every(Number.isSafeInteger)&&[...daily,...bySource].every(r=>Object.entries(r).every(([k,v])=>k==='key'||Number.isSafeInteger(v)));
+  return {totals,daily,bySource,safe};
+ };
+ E.debtAge=function(debts,date){
+  E.parseDate(date);
+  const groups=[0,0,0,0,0];
+  for(const d of debts){
+   if(d.date>date)continue;
+   const left=d.amountCents-[...d.payments,...d.waivers].reduce((n,x)=>n+(x.date<=date?x.amountCents:0),0);
+   if(left<=0)continue;
+   let bucket=4;
+   if(d.due){
+    try{const late=E.diffDays(d.due,date)-1;bucket=late<=0?0:late<=7?1:late<=30?2:3}catch{}
+   }
+   groups[bucket]+=left;
+  }
+  return groups;
+ };
 })(typeof module!=='undefined'&&module.exports?module.exports:window.MCFinance);

@@ -27,7 +27,7 @@ with sync_playwright() as p:
         expect(page.locator(".horizon-guide")).to_be_visible()
         assert page.locator(".horizon-ambient i").count()==3
         assert page.locator("link[rel=stylesheet]").count()==1
-        assert page.locator("link[href='horizon.css?v=50']").count()==1
+        assert page.locator("link[href='horizon.css?v=51']").count()==1
         expect(page.locator("html")).to_have_attribute("data-theme","dark")
         expect(page.locator("html")).to_have_attribute("data-motion","on")
         assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()")=="#8fc4df"
@@ -43,9 +43,10 @@ with sync_playwright() as p:
         page.emulate_media(reduced_motion='reduce')
         assert page.evaluate("getComputedStyle(document.querySelector('.horizon-ambient'),'::before').animationName==='none'")
         page.emulate_media(reduced_motion='no-preference')
+        expect(page.locator(".frost-parts")).to_be_visible()
         expect(page.locator("#smart-favorites")).to_be_visible()
         assert page.locator("header #menu svg").count()==1
-        assert page.locator("link[href='horizon.css?v=50']").count()==1
+        assert page.locator("link[href='horizon.css?v=51']").count()==1
         expect(page.locator("header .top-search")).to_be_visible()
         expect(page.locator("header .topbar-work")).to_be_visible()
         for action in ["work-command","work-drafts"]:
@@ -111,6 +112,9 @@ with sync_playwright() as p:
             assert page.evaluate("document.body.scrollWidth<=innerWidth+3"),(width,key)
             if key in ("charge","salary","deposit","expense"):
                 expect(page.locator("#main .mc-ribbon-primary [data-action=new][data-id="+key+"]")).to_be_visible()
+            if key=="reports":
+                expect(page.locator(".frost-ledger")).to_be_visible()
+                assert page.locator("[data-action=daily-csv]").count()==1
             if key=="deposit":
                 expect(page.locator("#main .mc-ribbon-primary [data-action=v35-deposit-pending]")).to_be_visible()
             more=page.locator("#main .mc-ribbon-more")
@@ -161,4 +165,4 @@ with sync_playwright() as p:
         context.close()
     browser.close()
 server.shutdown()
-print("V50 Frost presentation, sound event, preference migration and responsive tests passed")
+print("V51 Frost presentation, sound event, preference migration and responsive tests passed")
