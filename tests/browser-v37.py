@@ -27,13 +27,13 @@ with sync_playwright() as p:
         expect(page.locator(".horizon-guide")).to_be_visible()
         assert page.locator(".horizon-ambient i").count()==3
         assert page.locator("link[rel=stylesheet]").count()==1
-        assert page.locator("link[href='horizon.css?v=51']").count()==1
+        assert page.locator("link[href='horizon.css?v=52']").count()==1
         expect(page.locator("html")).to_have_attribute("data-theme","dark")
         expect(page.locator("html")).to_have_attribute("data-motion","on")
-        assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()")=="#8fc4df"
+        assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()")=="#54e5b0"
         assert page.evaluate("JSON.parse(localStorage.getItem('mc_finance_v47_preferences')).target===777")
         assert page.evaluate("JSON.parse(localStorage.getItem('mc_finance_v47_preferences')).frostV50===true")
-        assert page.evaluate("getComputedStyle(document.querySelector('.horizon-ambient'),'::before').backgroundImage.includes('frost-pine.webp')")
+        assert page.evaluate("getComputedStyle(document.querySelector('.horizon-ambient'),'::before').backgroundImage.includes('radial-gradient')")
         assert page.evaluate("async()=>{const r=await fetch('assets/frost-pine.webp');return r.ok && (await r.blob()).size>1000}")
         assert page.locator('.kpi[data-kpi=profit]').get_attribute('data-tone')=='profit'
         assert page.locator('.kpi[data-kpi=expenses]').get_attribute('data-tone')=='expense'
@@ -44,9 +44,11 @@ with sync_playwright() as p:
         assert page.evaluate("getComputedStyle(document.querySelector('.horizon-ambient'),'::before').animationName==='none'")
         page.emulate_media(reduced_motion='no-preference')
         expect(page.locator(".frost-parts")).to_be_visible()
+        expect(page.locator(".mix-ring")).to_be_visible()
+        assert page.locator(".kpis > .panels").count()==1
         expect(page.locator("#smart-favorites")).to_be_visible()
         assert page.locator("header #menu svg").count()==1
-        assert page.locator("link[href='horizon.css?v=51']").count()==1
+        assert page.locator("link[href='horizon.css?v=52']").count()==1
         expect(page.locator("header .top-search")).to_be_visible()
         expect(page.locator("header .topbar-work")).to_be_visible()
         for action in ["work-command","work-drafts"]:
@@ -165,4 +167,4 @@ with sync_playwright() as p:
         context.close()
     browser.close()
 server.shutdown()
-print("V51 Frost presentation, sound event, preference migration and responsive tests passed")
+print("V52 Mint presentation, sound event, preference migration and responsive tests passed")
