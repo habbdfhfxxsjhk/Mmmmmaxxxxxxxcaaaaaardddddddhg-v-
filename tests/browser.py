@@ -69,6 +69,8 @@ with sync_playwright() as p:
   page.locator("#confirm [data-yes]").click()
   page.locator("#modal [data-action=close]").click()
   expect(page.locator(".kpi[data-nav=reports] strong")).to_have_text("$37.00")
+  expect(page.locator(".mix-ring .money")).to_have_text("$37.00")
+  expect(page.locator(".profit-column").first).to_be_visible()
   expect(page.locator(".kpi[data-nav=capital] strong")).to_have_text("$187.00")
   page.locator("header [data-action=global-search]").click()
   page.locator("#global-query").fill("test-001")

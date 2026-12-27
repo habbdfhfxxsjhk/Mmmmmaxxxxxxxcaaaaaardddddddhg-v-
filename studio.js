@@ -76,7 +76,11 @@ function orderDashboard(main){
  const quick=main.querySelector(':scope > .owner-overview'),audit=heading('حالة الجرد'),latest=heading('آخر العمليات'),graphs=main.querySelector(':scope > .panels');
  if(quick&&audit)quick.after(audit);
  if(audit&&latest)audit.after(latest);
- if(latest&&graphs)latest.after(graphs);
+ const cards=main.querySelector('.kpis');
+ if(cards&&graphs){
+  const second=cards.querySelectorAll('.kpi-group-head')[1];
+  cards.insertBefore(graphs,second||null);
+ }
 }
 function organizeSettings(main){
  const sections=[...main.querySelectorAll(':scope > .panel')],title=p=>p.querySelector('.panel-head h2')?.textContent||'';
