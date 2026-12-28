@@ -82,8 +82,26 @@ function addEntry(st,kind,date,fields){assertWritable(st,date);let data,profit=0
  else if(kind==='capital'){const adjustmentCents=cents(fields.amount,{allowNegative:true,allowZero:false});if(adjustmentCents===0)throw Error('التعديل لا يمكن أن يكون صفراً');data={adjustmentCents,note:String(fields.note||'').slice(0,300)};capital=adjustmentCents;label=adjustmentCents>0?'إضافة رأس مال':'سحب رأس مال';}
  else throw Error('نوع العملية غير مدعوم');
  const item={id:id(),kind,date,data,profitCents:profit,capitalCents:capital,createdAt:isoNow(),updatedAt:null,voided:false};st.entries.push(item);movement(st,kind,item.id,date,label,profit,capital);audit(st,'create',kind,item.id,date,'إنشاء '+label,null,item);return item}
-const METHOD_LABEL={syriatel:'سيريتل كاش',sham_syp:'شام كاش ليرة',sham_usd:'شام كاش دولار',usdt:'USDT'};
-function calculateDeposit(f){const method=String(f.method||'');const original=positive(f.original);let data={method,original,methodLabel:METHOD_LABEL[method]||'',currency:'',mode:'',siteRate:null,buyRate:null,conversionRate:null,siteFee:null,providerFee:null,usdtBuyRate:null,equivalentCents:0};let profitUSD=0,equiv=0;
+const METHOD_LABEL={syriatel:'سيريتل كاش',sham_syp:'شام كاش سوري',sham_usd:'شام كاش دولار',usdt:'USDT'};
+// Exact decimal conversion. Round the signed spread once, half away from zero.
+function spread(f){
+ const decimal=x=>{
+  const t=String(x).trim();
+  if(!/^\d{1,13}(?:\.\d{1,8})?$/.test(t))throw Error('أدخل رقماً موجباً بدقة حتى ٨ منازل');
+  positive(t);
+  return BigInt(t.replace('.',''))*10n**BigInt(8-(t.split('.')[1]||'').length)
+ };
+ const centsOf=(a,b)=>{
+  const n=Number(((a<0n?-a:a)*200n+b)/(2n*b))*(a<0n?-1:1);
+  if(!Number.isSafeInteger(n)||Math.abs(n)>1e12)throw Error('قيمة التحويل خارج الحدود');
+  return n
+ };
+ const a=decimal(f.original),x=decimal(f.siteRate),y=decimal(f.buyRate);
+ const currency=f.exactUSDT?'USDT':f.method==='other'?validCurrency(f.currency):'SYP';
+ const data={method:f.method,methodLabel:METHOD_LABEL[f.method]||currency,currency,original:Number(f.original),mode:'exchange',siteRate:Number(f.siteRate),buyRate:Number(f.buyRate),equivalentCents:centsOf(a,x)};
+ return {data,profitCents:centsOf(a*(x-y),x*y)}
+}
+function calculateDeposit(f){if(f.exact53||f.exactUSDT)return spread(f.exactUSDT?{...f,currency:'USDT',siteRate:1,buyRate:1}:f);const method=String(f.method||'');const original=positive(f.original);let data={method,original,methodLabel:METHOD_LABEL[method]||'',currency:'',mode:'',siteRate:null,buyRate:null,conversionRate:null,siteFee:null,providerFee:null,usdtBuyRate:null,equivalentCents:0};let profitUSD=0,equiv=0;
  if(['syriatel','sham_syp'].includes(method)||(method==='other'&&f.mode==='exchange')){const siteRate=positive(f.siteRate),buyRate=positive(f.buyRate);data.siteRate=siteRate;data.buyRate=buyRate;data.currency=method==='other'?validCurrency(f.currency):'SYP';data.mode='exchange';data.methodLabel=method==='other'?data.currency:METHOD_LABEL[method];equiv=original/siteRate;profitUSD=(original/buyRate)-equiv;}
  else if(method==='usdt'){data.currency='USDT';data.mode='percent';equiv=original;data.siteFee=percent(f.siteFee);data.providerFee=percent(f.providerFee);profitUSD=equiv*(data.siteFee-data.providerFee)/100;}
  else if(method==='sham_usd'){data.currency='USD';data.mode='percent';equiv=original;data.siteFee=percent(f.siteFee);data.providerFee=percent(f.providerFee);data.usdtBuyRate=positive(f.usdtBuyRate,1000);profitUSD=equiv*(data.siteFee-data.providerFee)/100-equiv*(data.usdtBuyRate-1);}

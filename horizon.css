@@ -338,3 +338,96 @@ html[data-motion=off] *,html[data-motion=off] *:before,html[data-motion=off] *:a
  .kpi-group-head{flex-direction:row;align-items:center;flex-wrap:wrap}
  .panel{padding:12px}
 }
+
+#mcStart[open]{position:fixed;inset:0;margin:auto;border:0;max-width:none;max-height:none;width:100%;height:100%;background:radial-gradient(ellipse at 50% 75%,#14332c,#101315 60%,#0b0c0e);color:white;display:flex;align-items:center;justify-content:center;gap:24px;flex-direction:column;border-radius:0}
+#mcStart small,#mcStart div{color:#61ecc0;letter-spacing:5px;font:600 13px system-ui}
+#mcStart strong{font-size:clamp(24px,6vw,54px);text-align:center;line-height:1.6}
+#mcStart button{position:absolute;bottom:9%;background:transparent;color:#b4cdc5;border:0}
+#depositPreview{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.mcBatch{display:grid;gap:12px}
+.mcBatch article{padding:14px;border:1px solid #848d953f;border-radius:16px;overflow-wrap:anywhere}
+.mcBatch article>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
+.mcBatch p{margin:6px 0}
+
+/* V53 Mint Desk. Keep the same workspace and reading order across sections. */
+@media screen {
+ :root[data-theme=dark]{--bg:#101012;--surface:#1a1b1d;--soft:#242529;--glass:#191a1df7;--line:#ffffff17;--elev:inset 0 1px #ffffff05,0 2px 6px #0002}
+ html{scrollbar-color:var(--muted) transparent;scrollbar-width:thin}
+ #main,#main .panel,.deskWork>*{min-width:0}
+ #main .panel,.mc-ribbon,.period,.mini,dialog{border-color:var(--line);box-shadow:var(--elev)}
+ #main>.page-head{row-gap:8px}
+ .mc-ribbon{background:var(--glass);padding:6px}
+ .mc-ribbon-primary{flex-wrap:wrap}
+ .mc-ribbon .mc-command,.periodChoices button,.mcBatch button{font-size:13px}
+ .kpi .money,.mini .money,.deskTasks,.batchStatus,.period-row>span,td{font-variant-numeric:tabular-nums}
+ .kpi .money,.mini .money,.batchStatus .money{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+ .period-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+ .period-row>span{direction:ltr;unicode-bidi:isolate}
+ .periodChoices{display:inline-flex;padding:3px;background:var(--soft);border-radius:11px;gap:2px}
+ .periodChoices button{border:0;padding:5px 12px;background:transparent;color:var(--muted);border-radius:8px;min-height:30px}
+ .periodChoices [aria-pressed=true]{background:var(--surface);color:var(--good);box-shadow:0 1px 4px #0002}
+ .deskTasks,.deskWork{display:grid;gap:10px;margin-bottom:12px}
+ .deskTasks{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .deskTasks button,.batchStatus,.mcBatch article{border:1px solid var(--line);border-radius:15px;background:var(--glass);box-shadow:var(--elev)}
+ .deskTasks button{display:flex;align-items:center;gap:10px;padding:12px;min-width:0;text-align:start;color:var(--text)}
+ .deskTasks button:hover,.mcBatch article:hover,table tbody tr:hover{background:var(--soft)}
+ .deskTasks i{display:grid;place-items:center;background:color-mix(in srgb,var(--good) 10%,transparent);color:var(--good);border-radius:10px;width:36px;height:36px;flex-shrink:0}
+ .deskTasks svg{height:18px;width:18px}
+ .deskTasks b{margin-inline-start:auto;color:var(--muted);font-size:19px}
+ .deskTasks small,.batchStatus small{display:block;font-size:12px}
+ .deskTasks .desk-warn{color:var(--warn)}
+ .deskTasks .desk-ok{color:var(--good)}
+ .deskWork{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+ .deskWork>.panel{margin:0;display:block}
+ .deskWork .guide-title{margin-bottom:10px}
+ .deskWork .owner-quick{grid-template-columns:repeat(3,minmax(0,1fr));margin:8px 0}
+ .deskWork .owner-overview{border-inline-start:1px solid var(--line)}
+ .deskWork .guide-items{display:grid;grid-template-columns:1fr;gap:6px}
+ .batchStatus{background:linear-gradient(110deg,color-mix(in srgb,var(--good) 12%,var(--surface)),var(--glass));padding:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+ .batchStatus small,.pendingCount{color:var(--muted)}
+ .pendingCount{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px}
+ .pendingCount b{border-radius:9px;min-width:30px;text-align:center;background:var(--soft);color:var(--good)}
+ .mc-deposit-form .field{min-width:0}
+ .mc-deposit-form input,.mc-deposit-form select{max-width:100%;min-width:0}
+ .mcBatch article{border-inline-start:3px solid var(--good)}
+ .mcBatch article p,.mcBatch article small{color:var(--muted);font-size:12px}
+ .mcBatch [data-action=v35-deposit-remove]{color:var(--bad)}
+ .mcBatch>.actions{position:sticky;bottom:0;padding:10px 0;background:var(--surface);border-top:1px solid var(--line)}
+ body.privacy .mcBatch article,body.privacy .mc-deposit-form input,body.privacy .deskTasks small{filter:blur(6px)}
+ #main .table-wrap td{max-width:34ch;white-space:normal;overflow-wrap:anywhere}
+ #main th{font-weight:600;color:var(--muted)}
+ #main .table-wrap .money{white-space:nowrap}
+ #main .chart{direction:ltr}
+ #main .track .loss{background:var(--bad)}
+}
+@media screen and (min-width:1200px){
+ :root{--side:244px}
+ .nav-flat-items button{min-height:34px}
+ .kpi-group-head>small{color:var(--muted)}
+ #main .period{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+ #main .period>small{max-width:48ch;line-height:1.6}
+}
+@media screen and (max-width:1100px){
+ .deskWork{grid-template-columns:1fr}
+ .deskTasks button{gap:7px;padding:10px}
+ .deskTasks i{height:29px;width:29px}
+}
+@media screen and (max-width:680px){
+ .deskTasks{grid-template-columns:1fr;gap:6px}
+ .deskTasks button{min-height:48px}
+ .deskTasks span{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+ .deskWork .owner-quick{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .period-row>*{flex:1 1 100%;justify-content:center}
+ .periodChoices button{flex:1;min-height:37px}
+ .period-row>span{text-align:center}
+ .period>small{line-height:1.5}
+ .batchStatus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .batchStatus>div:first-child,.batchStatus button{grid-column:1/-1}
+ .mc-deposit-form{grid-template-columns:minmax(0,1fr)}
+ .mc-deposit-form input,.mc-deposit-form select,.mc-deposit-form button,.mcBatch button{min-height:44px;font-size:16px}
+ #main .premium-records .table-wrap td{max-width:none}
+ .mcBatch article>div{font-size:13px}
+ .mcBatch .actions button{flex:1 1 110px}
+ dialog .modal-body{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+}
+@media print{.periodChoices,.deskTasks,.pendingCount,#mcStart,.batchStatus button{display:none!important}}

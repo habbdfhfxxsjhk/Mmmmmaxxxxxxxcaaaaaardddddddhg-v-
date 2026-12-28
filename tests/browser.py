@@ -12,7 +12,7 @@ with sync_playwright() as p:
   page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
   page.add_init_script("""if(!sessionStorage.getItem('seeded')){localStorage.setItem('mc_finance_v36_clean_workspace','old-data');localStorage.setItem('mc_finance_v41_workspace',JSON.stringify({startingCapitalCents:987654,entries:[{id:'OLD'}],settings:{workspaceGeneration:41}}));localStorage.setItem('mc_finance_v41_preferences',JSON.stringify({drafts:{charge:{fields:{sales:'999'}}}}));localStorage.setItem('mc_finance_v41_studio',JSON.stringify({sound:false}));localStorage.setItem('unrelated-app','keep');sessionStorage.setItem('seeded','1')}""")
   page.goto(f"http://127.0.0.1:{server.server_port}/");expect(page.locator("h1")).to_have_text("لوحة التحكم")
-  assert page.evaluate("localStorage.getItem('mc_finance_v36_clean_workspace')===null && localStorage.getItem('mc_finance_v41_workspace')===null && localStorage.getItem('mc_finance_v41_preferences')===null && localStorage.getItem('mc_finance_v41_studio')===null && localStorage.getItem('unrelated-app')==='keep'")
+  assert page.evaluate("localStorage.getItem('mc_finance_v36_clean_workspace')==='old-data' && localStorage.getItem('mc_finance_v41_workspace')!==null && localStorage.getItem('unrelated-app')==='keep'")
   expect(page.locator(".kpi[data-nav=capital] strong")).to_have_text("$0.00")
   expect(page.locator(".kpi[data-nav=reports] strong")).to_have_text("$0.00")
   page.locator('.workspace-tools [data-action=work-drafts]').click()
@@ -62,12 +62,23 @@ with sync_playwright() as p:
   page.locator("header [data-action=quick]").click()
   page.locator("#modal [data-action=new][data-id=deposit]").click()
   f=page.locator("#modal form")
+  expect(f.locator("[name=wallet],[name=reference],[name=time]")).to_have_count(0)
+  assert f.locator("[name=method] option").evaluate_all("os=>os.map(o=>o.value)")==["syriatel","sham_syp","usdt","other"]
   f.locator("[name=method]").select_option("usdt")
-  for n,v in {"reference":"test-001","wallet":"Test wallet","original":"100","siteFee":"0","providerFee":"0","transferFee":"0"}.items():f.locator("[name="+n+"]").fill(v)
+  expect(f.locator("[name=buyRate]")).not_to_be_visible()
+  f.locator("[name=original]").fill("100")
+  f.locator("[name=note]").fill("test-001")
+  f.locator("button[type=submit]").first.click()
+  expect(f.locator("[name=original]")).to_have_value("")
+  f.locator("[name=method]").select_option("sham_syp")
+  for n,v in {"original":"100000","siteRate":"10000","buyRate":"10000"}.items():
+   f.locator("[name="+n+"]").fill(v)
   f.locator("button[value=review]").click()
-  page.locator("#confirmDepositBatch").click()
+  expect(page.locator(".mcBatch article")).to_have_count(2)
+  assert page.evaluate("JSON.parse(localStorage.getItem('mc_finance_v47_workspace')).entries.length")==3
+  page.locator("[data-action=v35-approve-batch]").click()
   page.locator("#confirm [data-yes]").click()
-  page.locator("#modal [data-action=close]").click()
+  expect(page.locator("#modal")).not_to_be_visible()
   expect(page.locator(".kpi[data-nav=reports] strong")).to_have_text("$37.00")
   expect(page.locator(".mix-ring .money")).to_have_text("$37.00")
   expect(page.locator(".profit-column").first).to_be_visible()
@@ -122,7 +133,7 @@ with sync_playwright() as p:
   page.locator("#modal button[type=submit]").click()
   expect(page.locator(".period")).to_contain_text("2026-01-01")
   page.reload();expect(page.locator(".period")).to_contain_text("2026-01-01")
-  assert page.evaluate("JSON.parse(localStorage.getItem('mc_finance_v47_workspace')).entries.length") == 4
+  assert page.evaluate("JSON.parse(localStorage.getItem('mc_finance_v47_workspace')).entries.length") == 5
   assert page.evaluate("document.body.scrollWidth<=innerWidth+3")
   assert not errors,errors
   ctx.close()
