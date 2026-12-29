@@ -176,7 +176,7 @@ dialog::backdrop{background:#07131e99;backdrop-filter:blur(8px);-webkit-backdrop
 .mc-page-enter{animation:frost-enter .36s var(--spring) both}
 @keyframes frost-enter{from{opacity:.55;transform:translate3d(0,9px,0) scale(.995)}to{opacity:1;transform:none}}
 @keyframes frost-dialog{0%{opacity:0;transform:translate3d(0,20px,0) scale(.965)}75%{opacity:1;transform:translate3d(0,-1px,0) scale(1.002)}100%{opacity:1;transform:none}}
-.mc-ripple{background:#c9e8f8;opacity:.16;animation-duration:.48s}
+.mc-ripple{background:#c9e8f8;opacity:.16;animation-duration:.28s}
 .mc-fold[open]>.panel,.mc-fold[open]>.mc-insight{animation:frost-reveal .25s var(--spring)}
 @keyframes frost-reveal{from{opacity:.5;transform:translateY(-4px)}to{opacity:1;transform:none}}
 #mobile-nav{box-shadow:0 8px 24px #030b174f}
@@ -518,23 +518,23 @@ html[data-motion=off] *,html[data-motion=off] *:before,html[data-motion=off] *:a
  .mc-ripple{background:currentColor;pointer-events:none}
  button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
  button:not(.brand),.mc-fold>summary{transition:transform .25s var(--press),color .2s,background-color .2s,border-color .2s,box-shadow .2s,filter .2s}
- button:not(.brand):active,.mc-fold>summary:active{transform:scale(.958);transition-duration:80ms}
- .mc-pulse{animation:desk-press .29s var(--press)}
- #main.mc-page-enter{animation:desk-turn .43s var(--spring);transform-origin:center 110px}
+ button:not(.brand):active,.mc-fold>summary:active{transform:scale(.958);transition-duration:55ms}
+ .mc-pulse{animation:desk-press .16s var(--press)}
+ #main.mc-page-enter{animation:desk-turn .22s var(--spring);transform-origin:center 110px}
  #main.mc-page-enter :is(.kpis>.kpi,.kpis>.panels>.panel,.deskTasks>button,.deskWork>.panel),
  #main.mc-page-enter>.panel,#main.mc-page-enter>.mini-grid>.mini{
-  animation:desk-tile .4s var(--spring) var(--stage,0ms) backwards
+  animation:desk-tile .21s var(--spring) var(--stage,0ms) backwards
  }
- .mc-page-enter .chart polyline{stroke-dasharray:1;animation:desk-line .78s var(--ease) .23s backwards}
- .mc-page-enter .profit-column{animation:desk-column .48s var(--spring) calc(.17s + var(--lag,0ms)) backwards}
- .mc-page-enter .track i{transform-origin:left;animation:meter-in .62s var(--spring) .24s backwards}
- .mc-page-enter .mix-ring{animation:desk-ring .7s var(--spring) .18s backwards}
- .mc-page-enter tbody tr:nth-child(-n+8){animation:desk-row .36s var(--ease) .14s backwards}
- #nav .nav-flat-items button.active,#mobile-nav button.active{animation:desk-select .32s var(--spring)}
- dialog:not(#mcStart)[open]{animation:desk-window .32s var(--spring)}
+ .mc-page-enter .chart polyline{stroke-dasharray:1;animation:desk-line .42s var(--ease) .08s backwards}
+ .mc-page-enter .profit-column{animation:desk-column .28s var(--spring) calc(.08s + var(--lag,0ms)) backwards}
+ .mc-page-enter .track i{transform-origin:left;animation:meter-in .32s var(--spring) .09s backwards}
+ .mc-page-enter .mix-ring{animation:desk-ring .35s var(--spring) .07s backwards}
+ .mc-page-enter tbody tr:nth-child(-n+8){animation:desk-row .18s var(--ease) .05s backwards}
+ #nav .nav-flat-items button.active,#mobile-nav button.active{animation:desk-select .16s var(--spring)}
+ dialog:not(#mcStart)[open]{animation:desk-window .18s var(--spring)}
  @keyframes desk-select{from{opacity:.6;transform:scale(.94)}}
  @keyframes desk-turn{from{opacity:.68;transform:perspective(1400px) rotateY(calc(var(--turn,1)*1.8deg)) scale(.974)}}
- @keyframes desk-tile{from{opacity:.18;translate:0 13px;scale:.984}}
+ @keyframes desk-tile{from{opacity:.58;translate:0 6px;scale:.984}}
  @keyframes desk-row{from{opacity:0}}
  @keyframes desk-ring{from{opacity:.2;transform:scale(.81) rotate(-14deg)}}
  @keyframes desk-press{0%{transform:scale(.964)}62%{transform:scale(1.012);filter:brightness(1.09)}100%{transform:none}}
@@ -552,4 +552,12 @@ html[data-motion=off] *,html[data-motion=off] *:before,html[data-motion=off] *:a
  @keyframes desk-mobile{from{opacity:.65;transform:translateY(8px) scale(.99)}}
  #mobile-nav button{min-height:44px;border-radius:12px}
  #mobile-nav .mobile-add{border-radius:14px}
+}
+
+/* Reuse translucent surfaces instead of continuously filtering the moving wallpaper per card. */
+@media screen{
+ .panel,.period,.mc-fold,.mc-ribbon,.kpi,#premium-snapshot{backdrop-filter:none;-webkit-backdrop-filter:none}
+ header,#sidebar,#mobile-nav{-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+ #shell,#sidebar{transition-duration:.2s}
+ .mc-fold[open]>.panel,.mc-fold[open]>.mc-insight{animation-duration:.16s}
 }

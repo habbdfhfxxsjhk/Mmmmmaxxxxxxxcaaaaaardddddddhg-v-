@@ -17,6 +17,8 @@ const lines=[
 'خسارتك مو قيمتك','أنت أكبر منها','ابدأ صفحة جديدة'
 ];
 const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Damascus'}).format(new Date());
+const seenKey='mc_finance_welcome_day';
+try{if(localStorage.getItem(seenKey)===date)return}catch{}
 const start=3*(Date.parse(date)/86400000%(lines.length/3));
 const d=document.createElement('dialog');
 d.id='mcStart';
@@ -31,6 +33,6 @@ function next(){
 }
 d.onclose=()=>{clearTimeout(t);d.remove()};
 d.querySelector('button').onclick=()=>d.close();
-function open(){if(document.hidden)return;document.removeEventListener('visibilitychange',open);d.showModal();next()}
+function open(){if(document.hidden)return;document.removeEventListener('visibilitychange',open);d.showModal();try{localStorage.setItem(seenKey,date)}catch{}next()}
 document.addEventListener('visibilitychange',open);open();
 })();
