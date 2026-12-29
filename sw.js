@@ -1,5 +1,5 @@
-const CACHE='mc-finance-v54-dawn';
-const FILES=['./','./index.html','./horizon.css?v=54','./welcome.js?v=54','./studio.js?v=54','./accounting.js?v=54','./reconciliation.js?v=54','./deposit-register.js?v=54','./wallet-ledger.js?v=54','./monthly.js?v=54','./excel.js?v=54','./workspace.js?v=54','./app.js?v=54','./assets/dawn.webp','./manifest.webmanifest','./assets/mc-inventory-192.png','./assets/mc-inventory-512.png'];
+const CACHE='mc-finance-v55-dawn';
+const FILES=['./','./index.html','./horizon.css?v=55','./welcome.js?v=55','./studio.js?v=55','./accounting.js?v=55','./reconciliation.js?v=55','./deposit-register.js?v=55','./wallet-ledger.js?v=55','./monthly.js?v=55','./excel.js?v=55','./workspace.js?v=55','./app.js?v=55','./assets/dawn.webp','./manifest.webmanifest','./assets/mc-inventory-192.png','./assets/mc-inventory-512.png'];
 const assets=new Set(FILES.map(path=>new URL(path,self.registration.scope).href));
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{

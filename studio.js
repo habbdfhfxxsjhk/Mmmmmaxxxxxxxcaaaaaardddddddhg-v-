@@ -22,7 +22,29 @@ function play(kind,force=false,variant=''){
 function kind(b){const a=b.dataset.action||'',t=b.textContent.trim();if(b.hasAttribute('data-yes'))return null;if(b.hasAttribute('data-no')||a==='close')return 'close';if(b.dataset.draftSave||b.dataset.draftRestore||b.dataset.draftDiscard||/draft/.test(a))return 'draft';if(/work-(open|close|page)/.test(a))return 'tab';if(b.dataset.nav||b.id==='menu')return 'navigate';if(/remove|delete|void|reverse|reject|waive/.test(a)||/حذف|عكس|إلغاء العملية/.test(t))return 'delete';if(/export|download|print|backup|csv/.test(a)||/تصدير|طباعة|تنزيل/.test(t))return 'export';if(b.type==='submit'||/confirm|seal|approve/.test(a))return 'review';if(/search|command/.test(a))return 'search';if(/filter|sort|period|columns/.test(a)||b.classList.contains('smart-sort'))return 'filter';if(/edit|repeat/.test(a))return 'edit';if(/new|quick|create|opening/.test(a))return 'add';if(/focus|rail|split|favorite|undo|timeline/.test(a)||b.id==='privacy')return 'toggle';if(/detail|wallet|deposit|form|preview|alerts/.test(a))return 'open';return 'tap'}
 function iconKind(b){const a=b.dataset.action||'',t=b.textContent.trim();if(b.hasAttribute('data-yes')||/تأكيد|اعتماد|حفظ/.test(t))return 'check';if(b.hasAttribute('data-no')||/إلغاء|إغلاق/.test(t))return null;if(/remove|delete|void|reject|reverse/.test(a)||/حذف|عكس/.test(t))return 'delete';if(/export|download|print|backup|csv/.test(a)||/تصدير|طباعة|تنزيل/.test(t))return 'export';if(/edit/.test(a)||/تعديل/.test(t))return 'edit';if(/new|create|quick/.test(a)||/إضافة|عملية جديدة/.test(t))return 'add';if(/period|date/.test(a)||/الفترة/.test(t))return 'calendar';if(/detail|view|statement/.test(a)||/عرض|كشف|تفاصيل/.test(t))return 'view';return null}
 function decorate(root=document){for(const b of root.querySelectorAll('button:not([data-studio-icon])')){if(b.querySelector('svg')||b.id==='mc-sound-toggle'||b.closest('#nav')||b.classList.contains('kpi')||b.classList.contains('brand'))continue;b.dataset.studioIcon='1';const k=iconKind(b);if(k){const label=document.createElement('span');while(b.firstChild)label.append(b.firstChild);b.insertAdjacentHTML('beforeend',svg(k));b.append(label)}}}
-function enter(){const m=document.getElementById('main');if(!m||!prefs.motion||matchMedia('(prefers-reduced-motion: reduce)').matches)return;m.classList.remove('mc-page-enter');void m.offsetWidth;m.classList.add('mc-page-enter')}
+let entranceTimer,previousSection;
+function enter(){
+ const m=document.getElementById('main');
+ if(!m)return;
+ const section=m.dataset.section;
+ const items=[...document.querySelectorAll('#nav button[data-nav]')].map(b=>b.dataset.nav);
+ const direction=items.indexOf(section)<items.indexOf(previousSection)?-1:1;
+ previousSection=section;
+ clearTimeout(entranceTimer);
+ m.classList.remove('mc-page-enter');
+ if(!prefs.motion||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ m.style.setProperty('--turn',direction);
+ const cards=m.querySelectorAll(':scope > .panel,:scope > .mini-grid > .mini,.kpis > .kpi,.kpis > .panels > .panel,.deskTasks > button,.deskWork > .panel');
+ cards.forEach((card,i)=>card.style.setProperty('--stage',Math.min(i,8)*28+'ms'));
+ for(const line of m.querySelectorAll('.chart polyline'))line.setAttribute('pathLength','1');
+ m.querySelectorAll('.profit-column').forEach((bar,i)=>{
+  bar.style.setProperty('--lag',Math.min(i,30)*12+'ms');
+  bar.style.transformOrigin=bar.getAttribute('fill')==='var(--bad)'?'center top':'center bottom';
+ });
+ void m.offsetWidth;
+ m.classList.add('mc-page-enter');
+ entranceTimer=setTimeout(()=>m.classList.remove('mc-page-enter'),1350);
+}
 function panel(){return '<section class="panel"><div class="panel-head"><h2>التفاعل والصوت</h2></div><div class="form"><label class="check"><input type="checkbox" data-mc-setting="sound" '+(prefs.sound?'checked':'')+'> الأصوات التفاعلية</label><label class="check"><input type="checkbox" data-mc-setting="motion" '+(prefs.motion?'checked':'')+'> التأثيرات الحركية</label><label class="field"><span>نمط الصوت</span><select data-mc-setting="profile">'+[['soft','Aurora · زجاجي ناعم'],['digital','Pulse · رقمي'],['minimal','Silent touch · خافت']].map(([k,v])=>'<option value="'+k+'" '+(prefs.profile===k?'selected':'')+'>'+v+'</option>').join('')+'</select></label><label class="field"><span>مستوى الصوت <output id="mc-volume-label">'+prefs.volume+'%</output></span><input class="mc-range" type="range" min="0" max="100" value="'+prefs.volume+'" data-mc-setting="volume"></label><div class="wide mc-audio-grid">'+Object.entries(events).map(([k,v])=>'<div class="mini"><label class="check"><input type="checkbox" data-mc-event="'+k+'" '+(!prefs.muted.includes(k)?'checked':'')+'> '+v+'</label><button class="secondary" type="button" data-mc-preview="'+k+'">استماع</button></div>').join('')+'</div></div><p class="muted">تُحفظ خيارات التفاعل على جهازك. الأصوات تعمل بعد أول تفاعل مع الصفحة.</p></section>'}
 
 /* V38 view-only organization and local table filters. */
@@ -207,6 +229,9 @@ function ripple(e){
 }
 
 function init(){
+ // Replay the first entrance once the daily greeting releases the dashboard.
+ document.getElementById('mcStart')?.addEventListener('close',enter,{once:true});
+
  if(!Array.isArray(prefs.muted))prefs.muted=[];prefs.volume=Math.max(0,Math.min(100,Number(prefs.volume)||0));apply();save();decorate();desktopMenu();document.addEventListener('pointerdown',e=>{ripple(e);if(e.pointerType==='touch'&&!e.target.closest('button,summary'))play('touch')},{passive:true});document.addEventListener('focusin',e=>{if(e.target.matches('input:not([type=checkbox]):not([type=radio]),textarea,select'))play('field')});document.addEventListener('click',e=>{if(e.target.closest('summary'))play('toggle')},true);
  observer=new MutationObserver(rs=>{if(rs.some(r=>r.addedNodes.length)){decorate();const entry=document.getElementById('entryList');if(entry)labelCards(entry);const modal=document.getElementById('modal');if(modal?.open){decorateTables(modal);depositStages()}}});observer.observe(document.body,{childList:true,subtree:true});
  document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;

@@ -28,7 +28,7 @@ with sync_playwright() as p:
         expect(page.locator(".horizon-guide")).to_be_visible()
         assert page.locator(".horizon-ambient i").count()==3
         assert page.locator("link[rel=stylesheet]").count()==1
-        assert page.locator("link[href='horizon.css?v=54']").count()==1
+        assert page.locator("link[href='horizon.css?v=55']").count()==1
         expect(page.locator("html")).to_have_attribute("data-theme","dark")
         expect(page.locator("html")).to_have_attribute("data-motion","on")
         assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()")=="#b7def8"
@@ -43,7 +43,15 @@ with sync_playwright() as p:
         assert page.locator('.kpi[data-kpi=capital]').get_attribute('data-tone')=='balance'
         assert page.locator('.kpi[data-kpi=payables]').get_attribute('data-tone')=='loss'
         assert page.evaluate("getComputedStyle(document.querySelector('.kpi[data-kpi=profit]')).getPropertyValue('--tone').trim()!==getComputedStyle(document.querySelector('.kpi[data-kpi=expenses]')).getPropertyValue('--tone').trim()")
+        assert page.evaluate("""() => {
+            const style=s=>getComputedStyle(document.querySelector(s));
+            return style('.kpis [data-kpi=capital]').backgroundImage.includes('255, 255, 255') &&
+                   style('.kpis [data-kpi=profit]').backgroundImage.includes('56, 221, 166') &&
+                   style('#nav button.active').backgroundColor==='rgb(246, 246, 247)' &&
+                   style('#nav button.active').animationName==='desk-select'
+        }""")
         page.emulate_media(reduced_motion='reduce')
+        assert page.evaluate("getComputedStyle(document.querySelector('#nav button.active')).animationName==='none'")
         assert page.evaluate("getComputedStyle(document.querySelector('.horizon-ambient'),'::before').animationName==='none'")
         page.emulate_media(reduced_motion='no-preference')
         expect(page.locator(".frost-parts")).to_be_visible()
@@ -51,7 +59,7 @@ with sync_playwright() as p:
         assert page.locator(".kpis > .panels").count()==1
         expect(page.locator("#smart-favorites")).to_be_visible()
         assert page.locator("header #menu svg").count()==1
-        assert page.locator("link[href='horizon.css?v=54']").count()==1
+        assert page.locator("link[href='horizon.css?v=55']").count()==1
         expect(page.locator("header .top-search")).to_be_visible()
         expect(page.locator("header .topbar-work")).to_be_visible()
         for action in ["work-command","work-drafts"]:
@@ -170,4 +178,4 @@ with sync_playwright() as p:
         context.close()
     browser.close()
 server.shutdown()
-print("V54 Dawn presentation, sound event, preference migration and responsive tests passed")
+print("V55 Dawn presentation, sound event, preference migration and responsive tests passed")
