@@ -25,8 +25,14 @@ with sync_playwright() as p:
         for k in ["charge","salary","deposit","expense","receivable","payable","capital","wallets","auditcenter","reports","monthly","periods","archive","history","documents","settings","help","dashboard"]:
             if width<=900:page.locator("#menu").click()
             page.locator("#nav [data-nav="+k+"]").click()
-            page.locator("summary").filter(has_text="تحليلات إضافية").click()
-            expect(page.locator(".mc-insight")).to_be_visible()
+            if k=="deposit":
+                metrics=page.locator("#main > .mini-grid").first
+                expect(metrics).to_be_visible()
+                for label in ("الإيداعات المؤكدة","رصيد العملاء","صافي فرق الصرف"):
+                    expect(metrics).to_contain_text(label)
+            else:
+                page.locator("summary").filter(has_text="تحليلات إضافية").click()
+                expect(page.locator(".mc-insight")).to_be_visible()
             assert page.evaluate("document.body.scrollWidth<=innerWidth+3"),(width,k)
         expect(page.locator(".mc-ribbon")).to_have_count(0)
         if width<=900:page.locator("#menu").click()
