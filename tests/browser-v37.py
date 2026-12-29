@@ -28,7 +28,7 @@ with sync_playwright() as p:
         expect(page.locator(".horizon-guide")).to_be_visible()
         assert page.locator(".horizon-ambient i").count()==3
         assert page.locator("link[rel=stylesheet]").count()==1
-        assert page.locator("link[href='horizon.css?v=55']").count()==1
+        assert page.locator("link[href='horizon.css?v=56']").count()==1
         expect(page.locator("html")).to_have_attribute("data-theme","dark")
         expect(page.locator("html")).to_have_attribute("data-motion","on")
         assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()")=="#b7def8"
@@ -59,7 +59,7 @@ with sync_playwright() as p:
         assert page.locator(".kpis > .panels").count()==1
         expect(page.locator("#smart-favorites")).to_be_visible()
         assert page.locator("header #menu svg").count()==1
-        assert page.locator("link[href='horizon.css?v=55']").count()==1
+        assert page.locator("link[href='horizon.css?v=56']").count()==1
         expect(page.locator("header .top-search")).to_be_visible()
         expect(page.locator("header .topbar-work")).to_be_visible()
         for action in ["work-command","work-drafts"]:
@@ -117,6 +117,7 @@ with sync_playwright() as p:
             open_nav()
             page.locator("#nav [data-nav="+key+"]").click()
             expect(page.locator("#main")).to_have_attribute("data-section",key)
+            expect(page.locator("#nav button.active")).to_have_attribute("data-nav",key)
             if key=="dashboard":
                 expect(page.locator("#main .mc-ribbon")).to_have_count(0)
             else:
@@ -165,6 +166,7 @@ with sync_playwright() as p:
         assert page.evaluate("getComputedStyle(document.querySelector('.horizon-ambient'),'::before').animationName==='none'")
         assert page.evaluate("localStorage.getItem('mc_finance_v47_workspace')")==data_before
         page.reload()
+        expect(page.locator("#mcStart")).to_have_count(0)
         expect(page.locator("#mc-sound-toggle")).to_have_attribute("aria-pressed","false")
         expect(page.locator("html")).to_have_attribute("data-motion","off")
         page.locator("header [data-nav=settings]").click()
@@ -178,4 +180,4 @@ with sync_playwright() as p:
         context.close()
     browser.close()
 server.shutdown()
-print("V55 Dawn presentation, sound event, preference migration and responsive tests passed")
+print("V56 Dawn presentation, sound event, preference migration and responsive tests passed")
