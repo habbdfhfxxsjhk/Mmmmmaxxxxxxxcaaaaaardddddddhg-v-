@@ -6,7 +6,7 @@ const legacy=E.makeState();assert.throws(()=>W.verify(legacy));const old=structu
 const bad=structuredClone(s);bad.settings.partnership={};assert.throws(()=>W.verify(bad));
 const store=new Map([['mc_finance_v36_clean_workspace','old'],['mc_finance_v36_clean_preferences','old'],['mc_finance_studio_v37','old'],['mc_finance_v41_workspace',JSON.stringify(old)],['mc_finance_v41_preferences','{"drafts":{"charge":{"fields":{"sales":"99"}}}}'],['mc_finance_v41_studio','{"sound":false}'],['other-app','keep']]);
 const storage={get length(){return store.size},key:i=>[...store.keys()][i]??null,getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
-const initial=W.read(storage);assert.equal(initial.raw,null);assert.equal(store.get('other-app'),'keep');assert.equal(store.has('mc_finance_v36_clean_workspace'),false);assert.equal(store.has('mc_finance_studio_v37'),false);for(const k of ['workspace','preferences','studio'])assert.equal(store.has('mc_finance_v41_'+k),false);assert.equal(E.capitalAsOf(initial.state),0);
+const beforeRead=new Map(store);const initial=W.read(storage);assert.equal(initial.raw,null);assert.equal(store.get('other-app'),'keep');assert.deepEqual(store,beforeRead);assert.equal(E.capitalAsOf(initial.state),0);
 E.addEntry(initial.state,'capital',E.localToday(),{amount:50,note:'new opening'});
 const raw=W.save(storage,null,initial.state);assert.equal(W.read(storage).raw,raw);assert.equal(E.capitalAsOf(W.read(storage).state),5000);
 assert.throws(()=>W.save(storage,null,initial.state));assert.equal(W.csvCell('  =1+1'),'"\'  =1+1"');assert.equal(W.csvCell(-12),'"-12"');

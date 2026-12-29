@@ -16,7 +16,7 @@
  --elev:0 12px 30px #10212a13,inset 0 1px 0 #fff9;
 }
 *{box-sizing:border-box}html{scroll-padding-top:148px}body{margin:0;min-height:100dvh;background:var(--bg);color:var(--text);isolation:isolate}button,input,select,textarea{font:inherit;color:inherit}button,summary{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.45;cursor:not-allowed}[hidden]{display:none!important}button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #b2d3e9;outline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,2.4vw,36px);line-height:1.35;font-weight:800}h2{font-size:1.15rem;line-height:1.5;font-weight:750}h3{font-size:1rem}p{line-height:1.8}small,.muted{font-size:.84rem;color:var(--muted)}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}button svg{pointer-events:none}.num{display:inline-block;direction:ltr;unicode-bidi:isolate;font:inherit;font-family:Inter,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.good{color:var(--good)}.bad,.locked,.warning{color:var(--bad)}.wide{grid-column:1/-1}.section-space{margin-bottom:14px}.horizon-ambient{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#111d25}
-.horizon-ambient:before{content:"";position:absolute;inset:-2%;background:url("assets/frost-pine.webp") center center/cover no-repeat;transform:translate3d(0,0,0) scale(1.02);animation:frost-drift 36s ease-in-out infinite alternate;will-change:transform}
+.horizon-ambient:before{content:"";position:absolute;inset:-2%;background:url("assets/dawn.webp") center center/cover no-repeat;transform:translate3d(0,0,0) scale(1.02);animation:frost-drift 36s ease-in-out infinite alternate;will-change:transform}
 .horizon-ambient:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07131b14,#0d19252b 46%,#101d28a1),linear-gradient(0deg,#09141dc0,transparent 52%);pointer-events:none}
 .horizon-ambient i{position:absolute;inset:-18%;pointer-events:none;opacity:.6;transform:translate3d(0,0,0);background:radial-gradient(ellipse at 20% 24%,#a8c9dc26,transparent 48%);animation:frost-mist 29s ease-in-out infinite alternate}
 .horizon-ambient i:nth-child(2){background:radial-gradient(ellipse at 80% 68%,#7fa9c427,transparent 48%);animation-duration:41s;animation-direction:alternate-reverse}
@@ -236,21 +236,18 @@ html[data-motion=off] *,html[data-motion=off] *:before,html[data-motion=off] *:a
 
 /* Mint Desk — RTL workspace with a left utility rail */
 @media screen{
- :root{--side:244px;--radius:16px;--gutter:clamp(12px,1.45vw,25px);--accent:#54e5b0;--elev:inset 0 1px #ffffff07,0 5px 15px #0002}
+ :root{--side:244px;--radius:16px;--gutter:clamp(12px,1.45vw,25px);--accent:#b7def8;--elev:inset 0 1px #ffffff07,0 5px 15px #0002}
  :root[data-theme=dark]{--bg:#0e0e10;--surface:#1b1b1e;--text:#f6f6f6;--muted:#b8b9c1;--line:#ffffff19;--soft:#262629;--glass:#1a1a1de8;--glass-edge:#ffffff1c;--glass-soft:#ffffff09;--blue:#a8cafa;--good:#54e5b0;--cyan:#79dbc9;--warn:#f7c567;--bad:#ff928d;--expense:#ffc078;--glow:#54e5b01a}
- .horizon-ambient{background:#0d0d0f}
- .horizon-ambient:before{background:radial-gradient(ellipse at 20% 30%,#34343888,transparent 45%),radial-gradient(ellipse at 93% 85%,#22584826,transparent 48%)}
- .horizon-ambient:after{background:linear-gradient(150deg,transparent 50%,#ffffff05 50.1%,transparent 68%)}
  .horizon-ambient i,.horizon-ambient i:nth-child(2),.horizon-ambient i:nth-child(3){background:radial-gradient(ellipse at 36% 40%,#ffffff07,transparent 53%)}
- #sidebar{background:linear-gradient(165deg,#29292c,#19191c 60%);border-color:#fff2;border-radius:18px;box-shadow:0 10px 25px #0003}
- #nav .mc-nav-search,.sidebottom{background:#11111388;border-color:#fff1}
+ #sidebar{background:linear-gradient(165deg,#273e51f2,#091b29ed 60%);border-color:#fff2;border-radius:18px;box-shadow:0 10px 25px #0003}
+ #nav .mc-nav-search,.sidebottom{background:#09172499;border-color:#fff1}
  .brand small,.nav-caption,.nav-section-title,.sidebottom small,.nav-search-wrap svg,#nav .mc-nav-search::placeholder{color:#bababe}
  .brand img{width:38px;height:38px}
  .nav-flat-items button,.nav-flat-items button svg,.rail-control{color:#dddde2}
  .nav-flat-items button{min-height:36px;border-radius:9px;padding:7px 10px}
- .nav-flat-items button.active{background:#fafafa;color:#151517;border-color:#fff;box-shadow:0 3px 9px #0002}
+ .nav-flat-items button.active{background:#dbeefb;color:#102333;border-color:#fff;box-shadow:0 3px 9px #0002}
  .nav-flat-items button.active svg{color:#151517}
- .nav-orbit,.topbar-kicker i{background:#54e5b0}
+ .nav-orbit,.topbar-kicker i{background:var(--accent)}
  header,.topbar-work,.panel,.period,.mc-ribbon,.mc-fold,dialog,.mini,.note,.table-wrap{border-radius:15px}
  header{top:6px;margin-top:6px}
  .topbar-main{min-height:52px;padding:6px 12px}
@@ -276,11 +273,6 @@ html[data-motion=off] *,html[data-motion=off] *:before,html[data-motion=off] *:a
  .kpi:after{display:none}
  .kpi strong{font-size:clamp(20px,2vw,29px)}
  .kpi-label svg{width:17px;height:17px;padding:4px;border:0;border-radius:7px}
- .kpi[data-kpi=capital]{background:#f4f5f5;--tone:#151518}
- .kpi[data-kpi=profit][data-tone=profit]{background:linear-gradient(125deg,#62ebba,#36d69e);--tone:#0c3022}
- .kpi[data-kpi=profit][data-tone=loss]{background:#ffaba3;--tone:#481419}
- .kpi:is([data-kpi=capital],[data-kpi=profit]) :is(.kpi-label,small,strong,.bad){color:var(--tone)}
- .kpi[data-kpi=capital] .money.bad{color:#9d2429}
  .kpis>.panels{grid-column:1/-1;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:10px}
  .kpis>.panels>.panel{margin:0;min-width:0;padding:13px}
  .kpis>.panels>.panel:first-child{background:linear-gradient(125deg,color-mix(in srgb,var(--good) 12%,var(--surface)),var(--surface) 82%)}
@@ -339,10 +331,10 @@ html[data-motion=off] *,html[data-motion=off] *:before,html[data-motion=off] *:a
  .panel{padding:12px}
 }
 
-#mcStart[open]{position:fixed;inset:0;margin:auto;border:0;max-width:none;max-height:none;width:100%;height:100%;background:radial-gradient(ellipse at 50% 75%,#14332c,#101315 60%,#0b0c0e);color:white;display:flex;align-items:center;justify-content:center;gap:24px;flex-direction:column;border-radius:0}
-#mcStart small,#mcStart div{color:#61ecc0;letter-spacing:5px;font:600 13px system-ui}
+#mcStart[open]{position:fixed;inset:0;margin:auto;border:0;max-width:none;max-height:none;width:100%;height:100%;background:linear-gradient(#0b1b3066,#081826b8),url("assets/dawn.webp") center/cover;color:white;display:flex;align-items:center;justify-content:center;gap:24px;flex-direction:column;border-radius:0}
+#mcStart small,#mcStart div{color:#ffdecb;letter-spacing:5px;font:600 13px system-ui}
 #mcStart strong{font-size:clamp(24px,6vw,54px);text-align:center;line-height:1.6}
-#mcStart button{position:absolute;bottom:9%;background:transparent;color:#b4cdc5;border:0}
+#mcStart button{position:absolute;bottom:9%;background:transparent;color:#e2edf6;border:0}
 #depositPreview{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
 .mcBatch{display:grid;gap:12px}
 .mcBatch article{padding:14px;border:1px solid #848d953f;border-radius:16px;overflow-wrap:anywhere}
@@ -431,3 +423,44 @@ html[data-motion=off] *,html[data-motion=off] *:before,html[data-motion=off] *:a
  dialog .modal-body{padding-bottom:max(16px,env(safe-area-inset-bottom))}
 }
 @media print{.periodChoices,.deskTasks,.pendingCount,#mcStart,.batchStatus button{display:none!important}}
+
+/* Mountain Dawn. Keep the sky visible above the ridge, with a shaded reading layer. */
+@media screen {
+ :root[data-theme=dark]{
+  --bg:#091927;--surface:#172e40;--soft:#243e52;--text:#f6fbff;--muted:#c6d6e3;
+  --glass:#102638df;--glass-soft:#b9d9f012;--glass-edge:#e9f6ff38;--line:#c3def12c;
+  --blue:#b7def8;--cyan:#9be3ea;--good:#83efbd;--bad:#ffa79f;--expense:#ffbc90;--warn:#ffda9d;
+  --glow:#b7def823;--elev:inset 0 1px #ffffff12,0 6px 20px #03142026;
+ }
+ .horizon-ambient{background:#142b3d}
+ .horizon-ambient:before{background:url("assets/dawn.webp") 50% center/cover no-repeat}
+ .horizon-ambient:after{background:linear-gradient(#0c203367,#0a1d3066 44%,#06152333 80%)}
+ :root[data-theme=light] .horizon-ambient:after{background:linear-gradient(#eaf3fa7a,#e4eff8ad 55%,#e9f1fbe0)}
+ #mcStart strong{text-shadow:0 2px 14px #061728aa}
+ .nav-flat-items button.active svg{color:#183548}
+ .primary,#mobile-nav .mobile-add,.settings-tabs [aria-selected=true]{color:#0b2435}
+ :root[data-theme=dark] :is(.signature-eyebrow,.topbar-kicker){color:#ffdbca}
+ :root[data-theme=dark] :is(.page-head,.kpi-group-head){text-shadow:0 1px 5px #071622}
+ :root[data-theme=dark] .kpi-group-head small{color:#f2f8ff}
+ :root[data-theme=dark] :is(.heading-emblem,.guide-emblem,.deskTasks i){color:var(--blue);background:#b7def819}
+ :root[data-theme=dark] :is(.panel,.period,.mc-ribbon,.deskTasks button){background:var(--glass)}
+ .kpi[data-kpi=capital]{--tint:#a8daff;--ink:#123959}
+ .kpi[data-kpi=profit]{--tint:#78efba;--ink:#094734}
+ .kpi[data-kpi=profit][data-tone=loss]{--tint:#ff998d;--ink:#6f201e}
+ .kpi[data-kpi=receivables]{--tint:#81e4e9;--ink:#114952}
+ .kpi[data-kpi=payables]{--tint:#ffabb7;--ink:#6b2639}
+ .kpi[data-kpi=sales]{--tint:#c5bcff;--ink:#3f367c}
+ .kpi[data-kpi=deposits]{--tint:#96beff;--ink:#183f78}
+ .kpi[data-kpi=expenses]{--tint:#ffbb91;--ink:#673310}
+ .kpi[data-kpi=cost]{--tint:#f5d591;--ink:#5b4211}
+ .kpis .kpi[data-kpi]{
+  --tone:var(--tint);border-color:color-mix(in srgb,var(--tint) 38%,transparent);
+  background:linear-gradient(120deg,color-mix(in srgb,var(--tint) 26%,#0a1e30eb),#0b2033e6);
+  box-shadow:inset 0 1px #ffffff21,0 5px 18px #05182729;
+ }
+ :root[data-theme=light] .kpis .kpi[data-kpi]{--tone:var(--ink);background:linear-gradient(120deg,color-mix(in srgb,var(--tint) 50%,#ffffffee),#ffffffed)}
+ .kpis .kpi[data-kpi] :is(.kpi-label,strong,.money,svg){color:var(--tone)}
+ .kpis .kpi[data-kpi] svg{background:color-mix(in srgb,var(--tone) 14%,transparent)}
+ .kpis .kpi[data-kpi=capital] .money.bad{color:var(--bad)}
+ .kpis .kpi[data-kpi]:hover{border-color:var(--tone)}
+}

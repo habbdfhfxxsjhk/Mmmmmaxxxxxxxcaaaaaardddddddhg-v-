@@ -28,14 +28,16 @@ with sync_playwright() as p:
         expect(page.locator(".horizon-guide")).to_be_visible()
         assert page.locator(".horizon-ambient i").count()==3
         assert page.locator("link[rel=stylesheet]").count()==1
-        assert page.locator("link[href='horizon.css?v=53']").count()==1
+        assert page.locator("link[href='horizon.css?v=54']").count()==1
         expect(page.locator("html")).to_have_attribute("data-theme","dark")
         expect(page.locator("html")).to_have_attribute("data-motion","on")
-        assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()")=="#54e5b0"
+        assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()")=="#b7def8"
         assert page.evaluate("JSON.parse(localStorage.getItem('mc_finance_v47_preferences')).target===777")
         assert page.evaluate("JSON.parse(localStorage.getItem('mc_finance_v47_preferences')).frostV50===true")
-        assert page.evaluate("getComputedStyle(document.querySelector('.horizon-ambient'),'::before').backgroundImage.includes('radial-gradient')")
-        assert page.evaluate("async()=>{const r=await fetch('assets/frost-pine.webp');return r.ok && (await r.blob()).size>1000}")
+        assert page.evaluate("getComputedStyle(document.querySelector('.horizon-ambient'),'::before').backgroundImage.includes('dawn.webp')")
+        assert page.evaluate("async()=>{const r=await fetch('assets/dawn.webp');return r.ok && (await r.blob()).size>1000}")
+        assert page.evaluate("async()=>{const img=new Image();img.src='assets/dawn.webp';await img.decode();return img.naturalWidth===3840 && img.naturalHeight===2160}")
+        assert page.evaluate("new Set(Array.from(document.querySelectorAll('.kpi[data-kpi]'),el=>getComputedStyle(el).backgroundImage)).size===8")
         assert page.locator('.kpi[data-kpi=profit]').get_attribute('data-tone')=='profit'
         assert page.locator('.kpi[data-kpi=expenses]').get_attribute('data-tone')=='expense'
         assert page.locator('.kpi[data-kpi=capital]').get_attribute('data-tone')=='balance'
@@ -49,7 +51,7 @@ with sync_playwright() as p:
         assert page.locator(".kpis > .panels").count()==1
         expect(page.locator("#smart-favorites")).to_be_visible()
         assert page.locator("header #menu svg").count()==1
-        assert page.locator("link[href='horizon.css?v=53']").count()==1
+        assert page.locator("link[href='horizon.css?v=54']").count()==1
         expect(page.locator("header .top-search")).to_be_visible()
         expect(page.locator("header .topbar-work")).to_be_visible()
         for action in ["work-command","work-drafts"]:
@@ -168,4 +170,4 @@ with sync_playwright() as p:
         context.close()
     browser.close()
 server.shutdown()
-print("V53 Mint presentation, sound event, preference migration and responsive tests passed")
+print("V54 Dawn presentation, sound event, preference migration and responsive tests passed")
