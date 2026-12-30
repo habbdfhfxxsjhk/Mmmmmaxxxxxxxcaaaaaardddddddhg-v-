@@ -33,6 +33,7 @@ jobs:
       - run: python tests/browser-v36.py
       - run: python tests/browser-v37.py
       - run: python tests/browser-v38.py
+      - run: cd v57 && node tests/ledger.cjs && python tests/check.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
