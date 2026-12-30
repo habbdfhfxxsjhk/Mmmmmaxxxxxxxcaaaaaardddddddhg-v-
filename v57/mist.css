@@ -1,6 +1,6 @@
-*{box-sizing:border-box}html{color-scheme:dark;--mint:#70f6c5;--red:#ff96a2;--line:#e6ffff20}body{margin:0;background:#0b1925;color:#f4fbff;font:15px/1.6 Tahoma,Arial,sans-serif}body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#12243673,#0718228a),url(assets/mist.webp) center/cover}
+*{box-sizing:border-box}html{color-scheme:dark;--mint:#70f6c5;--red:#ff96a2;--line:#e6ffff20}body{margin:0;background:#0b1925;color:#f4fbff;font:15px/1.6 Tahoma,Arial,sans-serif}body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#12243673,#0718228a),url(assets/dawn-4k.webp) center/cover}
 #layout{display:flex;align-items:start;max-width:1680px;margin:auto;padding:2vw;gap:1.6vw}
-aside,section,dialog,header{background:linear-gradient(135deg,#172938df,#081520db);border:1px solid var(--line);box-shadow:0 16px 40px #020d1c22,inset 0 1px #ffffff10;backdrop-filter:blur(15px);border-radius:22px;padding:20px;min-width:0}
+aside,section,dialog,header{background:linear-gradient(135deg,#172938bf,#081520cf);border:1px solid var(--line);box-shadow:0 16px 40px #020d1c22,inset 0 1px #ffffff10;backdrop-filter:blur(7px);border-radius:22px;padding:20px;min-width:0}
 aside,#pad{position:sticky;top:2vw;width:215px;padding:14px;max-height:95vh;overflow:auto;flex:none}
 strong{display:flex;gap:10px;align-items:center;justify-content:center;letter-spacing:1px;padding:10px 0 22px}i{font:bold italic 17px Arial;background:var(--mint);color:#103830;padding:8px;border-radius:12px;box-shadow:0 0 20px #6effc533}
 nav{display:grid;gap:5px;margin-bottom:22px}button,input,select{border:1px solid var(--line);border-radius:12px;font:inherit;background:#ffffff09;color:inherit;padding:9px 13px;max-width:100%}button{cursor:pointer;transition:transform .18s,background .2s,box-shadow .2s;touch-action:manipulation}nav button{text-align:right;border-color:transparent;background:none;display:flex;align-items:center;gap:12px}svg{vertical-align:middle}button:hover{background:#ffffff22;box-shadow:0 5px 15px #07111b22}button:active{scale:.96}button.active,.primary{background:var(--mint);color:#07342e;font-weight:bold}.primary:hover{background:#abffdf}
@@ -22,9 +22,9 @@ dialog[open]{animation:pop .26s cubic-bezier(.2,.9,.25,1.2);border-color:#70f6c5
  content:"";position:absolute;left:-45%;width:190%;top:38%;height:33%;
  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22240%22%20viewBox%3D%220%200%201200%20240%22%20preserveAspectRatio%3D%22none%22%3E%3Cfilter%20id%3D%22fog%22%20color-interpolation-filters%3D%22sRGB%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.006%20.024%22%20numOctaves%3D%225%22%20seed%3D%2237%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.85%200%200%200%200%20.92%200%200%200%200%201%202.4%200%200%200%20-.77%22%2F%3E%3CfeGaussianBlur%20stdDeviation%3D%222%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23fog)%22%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat;
  mask-image:linear-gradient(transparent 2%,#0009 34%,black 51%,#0005 70%,transparent 97%);
- animation:drift 61s ease-in-out -23s infinite alternate;
+ animation:drift 53s ease-in-out -23s infinite alternate;
 }
-.valley:after{top:48%;height:39%;left:-52%;animation:lowFog 39s ease-in-out -16s infinite alternate}
+.valley:after{top:48%;height:39%;left:-52%;animation:lowFog 33s ease-in-out -16s infinite alternate}
 @keyframes drift{
  0%{transform:translate3d(-17%,2%,0);opacity:.19}
  54%{opacity:.42}
