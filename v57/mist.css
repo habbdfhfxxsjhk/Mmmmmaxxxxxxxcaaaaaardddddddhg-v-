@@ -14,3 +14,26 @@ section{opacity:0;transform:translateY(22px);transition:opacity .45s,transform .
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .still *{transition:none!important}.still button{transform:none!important}.still section{opacity:1;transform:none}#records .grow{min-width:160px}.day:focus-visible{outline:1px solid var(--mint)}
 dialog[open]{animation:pop .26s cubic-bezier(.2,.9,.25,1.2);border-color:#70f6c564;box-shadow:0 24px 85px #020b14aa}dialog[open]:before{content:'MAX CARD';display:block;color:var(--mint);font:bold 12px Arial;letter-spacing:2px;margin-bottom:18px}dialog p{overflow-wrap:anywhere;line-height:2}dialog::backdrop{backdrop-filter:blur(6px)}@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.95)}}.still dialog{animation:none}
+
+/* Two translucent cloud banks behind the glass. Rasterize the noise once,
+   then animate only the layer transforms and opacity. */
+.valley{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1;contain:strict}
+.valley:before,.valley:after{
+ content:"";position:absolute;left:-45%;width:190%;top:38%;height:33%;
+ background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22240%22%20viewBox%3D%220%200%201200%20240%22%20preserveAspectRatio%3D%22none%22%3E%3Cfilter%20id%3D%22fog%22%20color-interpolation-filters%3D%22sRGB%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.006%20.024%22%20numOctaves%3D%225%22%20seed%3D%2237%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.85%200%200%200%200%20.92%200%200%200%200%201%202.4%200%200%200%20-.77%22%2F%3E%3CfeGaussianBlur%20stdDeviation%3D%222%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23fog)%22%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat;
+ mask-image:linear-gradient(transparent 2%,#0009 34%,black 51%,#0005 70%,transparent 97%);
+ animation:drift 61s ease-in-out -23s infinite alternate;
+}
+.valley:after{top:48%;height:39%;left:-52%;animation:lowFog 39s ease-in-out -16s infinite alternate}
+@keyframes drift{
+ 0%{transform:translate3d(-17%,2%,0);opacity:.19}
+ 54%{opacity:.42}
+ 100%{transform:translate3d(18%,-4%,0) scaleY(1.13);opacity:.26}
+}
+@keyframes lowFog{
+ 0%{transform:translate3d(-14%,5%,0) scaleX(-1);opacity:.32}
+ 63%{opacity:.47}
+ 100%{transform:translate3d(23%,-6%,0) scale(-1.09,.84);opacity:.18}
+}
+.still .valley{display:none}
+@media(prefers-reduced-motion:reduce){.valley{display:none}}

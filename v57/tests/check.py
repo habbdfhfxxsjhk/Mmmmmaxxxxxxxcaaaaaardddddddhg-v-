@@ -15,6 +15,13 @@ with sync_playwright() as pw:
  p.reload()
  assert p.evaluate("localStorage.other==='keep' && localStorage.mc_finance_v47_workspace==='old'")
  p.wait_for_timeout(1100)
+ fog=p.locator('.valley')
+ assert fog.evaluate("e=>getComputedStyle(e,'::before').animationName")=='drift'
+ assert fog.evaluate("e=>getComputedStyle(e,'::after').animationName")=='lowFog'
+ assert fog.evaluate("e=>getComputedStyle(e).pointerEvents")=='none'
+ p.emulate_media(reduced_motion='reduce')
+ assert not fog.is_visible()
+ p.emulate_media(reduced_motion='no-preference')
  p.screenshot(path='/tmp/home.png')
  click=p.click
  def go(k):click('nav [data-page='+k+']')

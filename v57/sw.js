@@ -1,4 +1,4 @@
-const current='mc-finance-v57-mist2'
+const current='mc-finance-v57-mist3'
 self.oninstall=e=>e.waitUntil((async()=>{
  const c=await caches.open(current)
  await c.addAll(['./','index.html','mist.css','ledger.js','panel.js','assets/mist.webp','manifest.webmanifest','assets/mc-inventory-192.png','assets/mc-inventory-512.png'].map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'})))
