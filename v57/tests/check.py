@@ -13,7 +13,7 @@ with sync_playwright() as pw:
  p.goto('http://127.0.0.1:%s/'%server.server_port)
  p.evaluate("localStorage.mc_finance_v47_workspace='old';localStorage.mc_v53_before_deposits='old';localStorage.other='keep'")
  p.reload()
- assert p.evaluate('Object.keys(localStorage)')==['other']
+ assert p.evaluate("localStorage.other==='keep' && localStorage.mc_finance_v47_workspace==='old'")
  p.wait_for_timeout(1100)
  p.screenshot(path='/tmp/home.png')
  click=p.click
@@ -22,8 +22,8 @@ with sync_playwright() as pw:
   for k,v in args.items():p.fill('[name='+k+']',v)
  def submit():
   click('form .primary');click('#yes')
- go('add');fill(a='1500',rate='150');submit()
- go('charge');fill(a='1500',rate='150',b='7',site='160')
+ go('settings');click('article [data-page=add]');fill(a='1500',rate='150');submit()
+ go('charge');fill(a='10',b='7')
  p.wait_for_timeout(450)
  assert p.inner_text('#answer')=='3.00 $',p.inner_text('#answer')
  submit()
@@ -50,5 +50,13 @@ with sync_playwright() as pw:
   go('add');fill(a='1500',rate='150');click('form .primary')
   if w==820:p.screenshot(path='/tmp/tab.png')
   click('#no');go('home')
+ go('salary');fill(b='100',provider='2',commission='5',rate='10000',client='9900')
+ click('#pay')
+ assert p.input_value('[name=a]')=='920700.00'
+ p.wait_for_timeout(500)
+ assert p.inner_text('#answer')=='5.93 $'
+ submit()
+ go('home');p.wait_for_timeout(1300)
+ assert p.inner_text('.metric b')=='17.93 $'
  assert not errors,errors
  print('Browser passed')
